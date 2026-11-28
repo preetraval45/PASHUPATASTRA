@@ -1,11 +1,11 @@
 {
-  "as_of": "2026-11-27T16:42:17+00:00",
+  "as_of": "2026-11-28T15:34:39+00:00",
   "kev": {
     "ok": true,
     "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-    "catalog_version": "2026.11.25",
-    "total": 1805,
-    "added_last_30_days": 45,
+    "catalog_version": "2026.11.27",
+    "total": 1808,
+    "added_last_30_days": 46,
     "known_ransomware_use": 362,
     "by_month": [
       {
@@ -58,7 +58,7 @@
       },
       {
         "label": "2026-11",
-        "value": 39
+        "value": 42
       }
     ],
     "top_vendors": [
@@ -104,6 +104,30 @@
       }
     ],
     "latest": [
+      {
+        "cve": "CVE-2026-120705",
+        "vendor": "OSGeo",
+        "product": "GeoServer",
+        "name": "OSGeo GeoServer XML Injection Vulnerability",
+        "added": "2026-11-27",
+        "ransomware": false
+      },
+      {
+        "cve": "CVE-2026-129243",
+        "vendor": "OSGeo",
+        "product": "GeoServer",
+        "name": "OSGeo GeoServer Incorrect Authorization Vulnerability",
+        "added": "2026-11-27",
+        "ransomware": false
+      },
+      {
+        "cve": "CVE-2026-136716",
+        "vendor": "Drupal",
+        "product": "Core",
+        "name": "Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability",
+        "added": "2026-11-27",
+        "ransomware": false
+      },
       {
         "cve": "CVE-2026-103406",
         "vendor": "Hewlett Packard Enterprise (HPE)",
@@ -175,30 +199,6 @@
         "name": "Mitel MiCollab XML Injection Vulnerability",
         "added": "2026-11-25",
         "ransomware": false
-      },
-      {
-        "cve": "CVE-2026-133323",
-        "vendor": "Mitel",
-        "product": "MiCollab",
-        "name": "Mitel MiCollab OS Command Injection Vulnerability",
-        "added": "2026-11-25",
-        "ransomware": false
-      },
-      {
-        "cve": "CVE-2026-132224",
-        "vendor": "Optimizely",
-        "product": "Web Experimentation",
-        "name": "Optimizely Web Experimentation External Control of Critical State Data Vulnerability",
-        "added": "2026-11-24",
-        "ransomware": false
-      },
-      {
-        "cve": "CVE-2026-131914",
-        "vendor": "Idunno",
-        "product": "AntiCsrf",
-        "name": "Idunno AntiCsrf Deserialization of Untrusted Data Vulnerability",
-        "added": "2026-11-24",
-        "ransomware": false
       }
     ]
   },
@@ -212,16 +212,8 @@
         "value": 1
       },
       {
-        "label": "2026-11-20",
-        "value": 1
-      },
-      {
-        "label": "2026-11-24",
-        "value": 11
-      },
-      {
         "label": "2026-11-25",
-        "value": 48
+        "value": 44
       },
       {
         "label": "2026-11-26",
@@ -229,7 +221,11 @@
       },
       {
         "label": "2026-11-27",
-        "value": 8
+        "value": 19
+      },
+      {
+        "label": "2026-11-28",
+        "value": 5
       }
     ],
     "by_group": [
@@ -242,19 +238,15 @@
         "value": 7
       },
       {
-        "label": "PixelLeaks",
-        "value": 7
-      },
-      {
-        "label": "SilentRansomGroup",
-        "value": 7
-      },
-      {
-        "label": "Inception",
+        "label": "iah6477",
         "value": 6
       },
       {
-        "label": "aurora",
+        "label": "PixelLeaks",
+        "value": 6
+      },
+      {
+        "label": "Inception",
         "value": 6
       },
       {
@@ -270,25 +262,33 @@
         "value": 5
       },
       {
-        "label": "qilin",
+        "label": "aurora",
         "value": 4
+      },
+      {
+        "label": "incransom",
+        "value": 3
       }
     ],
     "by_country": [
       {
         "label": "US",
-        "value": 34
-      },
-      {
-        "label": "DE",
-        "value": 6
+        "value": 35
       },
       {
         "label": "CA",
+        "value": 6
+      },
+      {
+        "label": "DE",
         "value": 5
       },
       {
-        "label": "IN",
+        "label": "IT",
+        "value": 4
+      },
+      {
+        "label": "GB",
         "value": 3
       },
       {
@@ -296,34 +296,30 @@
         "value": 3
       },
       {
-        "label": "IT",
-        "value": 3
-      },
-      {
-        "label": "ES",
+        "label": "IN",
         "value": 2
       },
       {
-        "label": "GB",
+        "label": "BE",
         "value": 2
       },
       {
-        "label": "CH",
+        "label": "ZA",
         "value": 1
       }
     ],
     "by_sector": [
       {
         "label": "Not Found",
-        "value": 30
+        "value": 27
       },
       {
         "label": "Professional Services",
-        "value": 12
+        "value": 14
       },
       {
         "label": "Manufacturing",
-        "value": 10
+        "value": 11
       },
       {
         "label": "Technology",
@@ -331,14 +327,10 @@
       },
       {
         "label": "Financial Services",
-        "value": 7
+        "value": 8
       },
       {
-        "label": "Education",
-        "value": 6
-      },
-      {
-        "label": "Retail & E-Commerce",
+        "label": "Other",
         "value": 6
       },
       {
@@ -346,11 +338,15 @@
         "value": 5
       },
       {
-        "label": "Other",
-        "value": 4
+        "label": "Education",
+        "value": 5
       },
       {
-        "label": "Energy & Utilities",
+        "label": "Retail & E-Commerce",
+        "value": 5
+      },
+      {
+        "label": "Hospitality",
         "value": 3
       }
     ]
