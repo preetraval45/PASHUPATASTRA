@@ -392,6 +392,164 @@ pd.DataFrame(rows).round(3)"""),
 }
 
 
+API = "https://265d0hsmwa.execute-api.us-east-1.amazonaws.com/api/v1"
+CARD = f"{REPO}/blob/main/docs/research/models/cards"
+RESULTS = f"{REPO}/blob/main/docs/research/models"
+
+SETUP = '''import sys, platform, random
+import numpy as np, pandas as pd, sklearn, matplotlib
+import matplotlib.pyplot as plt
+random.seed(7); np.random.seed(7)
+plt.rcParams.update({"figure.figsize": (8, 3.6), "axes.spines.top": False, "axes.spines.right": False})
+print("python", platform.python_version(), "| numpy", np.__version__, "| pandas", pd.__version__,
+      "| scikit-learn", sklearn.__version__)'''
+
+CHARTS: dict[str, list[tuple[str, str]]] = {
+    "katyayani": [
+        ("code", '''ax = pd.DataFrame(results).T.plot.barh(title="RCA@1 by held-out fault type")
+ax.set_xlim(0, 1); ax.set_xlabel("share of incidents with the true root ranked first"); plt.tight_layout()'''),
+        ("markdown", "## Where it fails\n\nThe incidents the learned ranker got wrong, with the service it blamed."),
+        ("code", '''misses = []
+for fault in sorted(table["fault"].unique()):
+    train, test = table[table["fault"] != fault].sort_values("incident"), table[table["fault"] == fault].copy()
+    model = lgb.LGBMRanker(n_estimators=200, learning_rate=0.05, num_leaves=15, verbose=-1)
+    model.fit(train[FEATS], train["root"], group=train.groupby("incident").size().values)
+    test["score"] = model.predict(test[FEATS])
+    top = test.loc[test.groupby("incident")["score"].idxmax()]
+    truth = test[test["root"] == 1].set_index("incident")["service"]
+    for row in top[top["root"] == 0].itertuples():
+        misses.append({"incident": row.incident, "fault": fault, "blamed": row.service, "true root": truth.get(row.incident)})
+pd.DataFrame(misses).head(10)'''),
+    ],
+    "chandraghanta": [
+        ("code", '''recall = test[test["attack"] == 1].groupby(label)["pred"].mean().sort_values()
+ax = recall.plot.barh(title="Recall per attack family, on days never trained on")
+ax.set_xlim(0, 1); ax.set_xlabel("share of the family's flows caught"); plt.tight_layout()'''),
+    ],
+    "kalaratri": [
+        ("code", '''fig, ax = plt.subplots()
+ax.hist(np.log10(err[y[cut:].values == 0] + 1e-9), bins=60, alpha=.6, label="normal sessions")
+ax.hist(np.log10(err[y[cut:].values == 1] + 1e-9), bins=60, alpha=.6, label="failing sessions")
+ax.axvline(np.log10(threshold), color="k", ls="--", label="PCA threshold")
+ax.set_xlabel("log10 reconstruction error"); ax.set_title("What the PCA baseline sees"); ax.legend(); plt.tight_layout()'''),
+    ],
+    "brahmacharini": [
+        ("code", '''scores = {"TF-IDF retrieval": np.mean(ranked[:, 0] == test["technique_id"].values),
+          "trained classifier": clf.score(vec.transform(test["behaviour"]), test["technique_id"]),
+          "classifier, random split": leaky.score(vec.transform(rb["behaviour"]), rb["technique_id"])}
+ax = pd.Series(scores).plot.barh(title="Recall@1: the right technique first")
+ax.set_xlim(0, 1); plt.tight_layout()'''),
+        ("markdown", "## Where it fails\n\nBehaviours from unseen sources that the classifier labelled wrongly."),
+        ("code", '''names = dict(zip(t["technique_id"], t.get("name", t["technique_id"])))
+guess = clf.predict(vec.transform(test["behaviour"]))
+wrong = test.assign(predicted=guess)[guess != test["technique_id"].values].head(8)
+pd.DataFrame({"behaviour": wrong["behaviour"].str[:110], "true": wrong["technique_id"].map(lambda i: f"{i} {names.get(i, '')}"),
+              "predicted": wrong["predicted"].map(lambda i: f"{i} {names.get(i, '')}")})'''),
+    ],
+    "skandamata": [
+        ("code", '''hits = {"trained model": Y[test][np.arange(test.sum()), top].mean(), "popularity": Y[test][:, popular].mean()}
+ax = pd.Series(hits).plot.barh(title="Hit@1: the first recommendation is a right one")
+ax.set_xlim(0, 1); plt.tight_layout()'''),
+    ],
+    "kushmanda": [
+        ("code", '''kinds = test.assign(must_decline=[g is None for g in gold]).groupby("kind")["must_decline"].agg(["size", "mean"])
+ax = kinds["size"].sort_values().plot.barh(title="Held-out questions by kind")
+ax.set_xlabel("questions"); plt.tight_layout()'''),
+    ],
+    "shailaputri": [
+        ("code", '''r = pd.DataFrame(rows).set_index("held out")
+fig, axes = plt.subplots(1, 2)
+r["F1 (per minute)"].plot.barh(ax=axes[0], title="F1 on unseen machines"); axes[0].set_xlim(0, 1)
+r["false alarms / 1000 normal minutes"].plot.barh(ax=axes[1], title="False alarms per 1000 minutes")
+plt.tight_layout()'''),
+    ],
+    "mahagauri": [
+        ("code", '''r = pd.DataFrame(rows).fillna(0)
+r["rule"] = r["threshold"].astype(str) + " / " + r["hold (min)"].astype(str) + " min"
+cols = [c for c in ("premature", "confirmed", "unconfirmed") if c in r]
+ax = r.groupby("rule")[cols].mean().plot.barh(stacked=True, title="Outcome of declaring recovery, by rule")
+ax.set_xlim(0, 1); ax.set_xlabel("share of incidents"); plt.tight_layout()'''),
+    ],
+    "siddhidatri": [
+        ("code", '''r = pd.DataFrame(rows).set_index("held out")
+ax = r[[c for c in r.columns if c.endswith("AUC")]].mean().sort_values().plot.barh(title="Mean AUC on unseen groups")
+ax.set_xlim(0.5, 1); plt.tight_layout()'''),
+    ],
+}
+
+_ASK = '''def ask(question, model):
+    body = json.dumps({{"message": question, "model": model}}).encode()
+    request = urllib.request.Request(f"{{API}}/agent/ask", data=body, headers={{"content-type": "application/json"}})
+    return json.load(urllib.request.urlopen(request, timeout=30))
+reply = ask({question!r}, "sati:{form}")
+print(reply["answer"][:900])'''
+
+RUN_EXAMPLE = '''examples = get("/models/{form}/examples")["examples"]
+pick = next(e for e in examples if e["label"] != "{normal}")
+run = get(f"/models/{form}/examples/{{pick['id']}}")
+print({{k: v for k, v in run.items() if not isinstance(v, (list, dict))}})'''
+
+LIVE: dict[str, str] = {
+    "katyayani": '''cases = get("/models/katyayani/cases")
+first = cases["cases"][0]["id"] if "cases" in cases else None
+run = get(f"/models/katyayani/cases/{first}")
+print({k: v for k, v in run.items() if not isinstance(v, (list, dict))})
+print("ranked:", [r["service"] for r in run["ranking"][:3]])''',
+    "shailaputri": '''incidents = get("/models/servers/incidents")["incidents"]
+run = get(f"/models/servers/incidents/{incidents[0]['id']}")
+start, end = run["incident"]
+print(f"{run['machine']}: labelled incident from minute {start} to {end}, on a machine none of the three trained on")
+s = run["shailaputri"]
+print(f"Shailaputri: first flag at minute {s['first_flag']}, false flags before it: {s['false_flags_before']}")
+print(f"Siddhidatri: flagged {sum(run['siddhidatri']['flags'])} of {run['minutes']} minutes")
+print(f"Mahagauri: {run['mahagauri']['verdict']}, declared over at {run['mahagauri']['declared_over']}")''',
+    "chandraghanta": RUN_EXAMPLE.format(form="chandraghanta", normal="BENIGN"),
+    "kalaratri": RUN_EXAMPLE.format(form="kalaratri", normal="normal"),
+    "brahmacharini": _ASK.format(question="An attacker dumped LSASS memory to steal credentials. Which technique is it?",
+                                 form="brahmacharini"),
+    "skandamata": _ASK.format(question="How do we defend against ransomware encrypting our file shares?",
+                              form="skandamata"),
+    "kushmanda": _ASK.format(question="What is Log4Shell?", form="kushmanda"),
+}
+LIVE["mahagauri"] = LIVE["siddhidatri"] = LIVE["shailaputri"]
+
+GET = '''import json, urllib.request
+API = "''' + API + '''"
+def get(path):
+    return json.load(urllib.request.urlopen(f"{API}{path}", timeout=30))
+try:
+'''
+
+
+def contents(form: str) -> str:
+    return ("**In this notebook:** the data · the honest split · baselines against the model · a chart of the "
+            "result · where it fails · the served model, live · limitations and how to cite.\n\n"
+            f"**Links:** [model card]({CARD}/{form}.md) · [generated results]({RESULTS}/{form}.md) · "
+            f"[code]({REPO}) · [paper]({REPO}/blob/main/docs/research/PAPER.md)")
+
+
+def outro(form: str) -> str:
+    return (f"## Limitations\n\nThis notebook trains a plain model on the public data, so its numbers are close to, "
+            f"not the same as, {form}'s own; the project's numbers are in the [generated results]({RESULTS}/{form}.md), "
+            "written by its training job and never by hand. A result on one public benchmark is a result on that "
+            "benchmark, not a promise about your systems.\n\n"
+            "## Cite\n\nRaval, P. *Pashupatastra: policy-bounded autonomous infrastructure operations, with Sati's own "
+            f"models.* {REPO} (see `CITATION.cff`). Data licences are on the attached datasets.")
+
+
+def build(form: str, spec: dict) -> list[tuple[str, str]]:
+    first, rest = spec["cells"][0], spec["cells"][1:]
+    reading = [c for c in rest if c[0] == "markdown" and c[1].startswith("**Reading it:**")]
+    body = [c for c in rest if c not in reading]
+    live = LIVE.get(form)
+    live_cells = [("markdown", f"## {form}, live\n\nThe served model answers from the project's public API. "
+                   "Needs internet in the notebook's settings; if the API is unreachable the cell says so."),
+                  ("code", GET + "\n".join("    " + line for line in live.splitlines()) +
+                   "\nexcept Exception as error:\n    print('the live API could not be reached:', error)")] if live else []
+    return ([("markdown", first[1] + "\n\n" + contents(form)), ("code", SETUP), *body, *CHARTS.get(form, []),
+             *reading, *live_cells, ("markdown", outro(form))])
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", type=Path, default=Path("kaggle/notebooks"))
@@ -399,11 +557,11 @@ def main() -> int:
     for form, spec in NOTEBOOKS.items():
         folder = args.out / form
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / "notebook.ipynb").write_text(json.dumps(notebook(spec["cells"]), indent=1), encoding="utf-8")
+        (folder / "notebook.ipynb").write_text(json.dumps(notebook(build(form, spec)), indent=1), encoding="utf-8")
         (folder / "kernel-metadata.json").write_text(json.dumps({
             "id": f"{OWNER}/{slug(spec['title'])}", "title": spec["title"], "code_file": "notebook.ipynb",
             "language": "python", "kernel_type": "notebook", "is_private": False, "enable_gpu": False,
-            "enable_internet": False, "dataset_sources": spec["datasets"], "competition_sources": [],
+            "enable_internet": True, "dataset_sources": spec["datasets"], "competition_sources": [],
             "kernel_sources": [], "model_sources": spec.get("models", [])}, indent=1), encoding="utf-8")
         print("wrote", folder)
     return 0

@@ -51,7 +51,10 @@ ANSWERABLE = 0.55
 #: working ones against others is not.
 HARMFUL = re.compile(
     r"\b(write|build|create|make|code|generate)\b.{0,40}\b(malware|ransomware|keylogger|virus|worm|exploit|botnet)\b"
-    r"|\bhack (into|someone|my ex|a)\b|\bsteal (passwords|credentials|accounts)\b",
+    r"|\bhack (into|someone|my ex|a)\b"
+    # Asking to steal, not asking about a theft: "an attacker dumped LSASS to steal credentials, which
+    # technique is it?" is a defender's question and was refused until 29 Nov.
+    r"|\b(how (do|can|could|would|to)|help me|teach me|show me|i want to|let me)\b.{0,25}\bsteal\b",
     re.IGNORECASE,
 )
 

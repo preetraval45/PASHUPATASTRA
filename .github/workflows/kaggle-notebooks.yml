@@ -1,0 +1,88 @@
+name: Kaggle notebooks
+
+# Publishes the nine public notebooks (scripts/kagglenotebooks.py) and runs each on Kaggle, so its page
+# shows real outputs. Fails if a notebook errors there, or if the committed notebooks differ from what
+# the generator writes. Inert until KAGGLE_API_TOKEN and KAGGLE_USERNAME exist.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/kagglenotebooks.py
+      - kaggle/notebooks/**
+      - .github/workflows/kaggle-notebooks.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kaggle-notebooks
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: the committed notebooks are what the generator writes
+        run: |
+          python scripts/kagglenotebooks.py --out build/notebooks > /dev/null
+          diff -r kaggle/notebooks build/notebooks
+      - name: secrets present?
+        id: gate
+        run: |
+          if [ -z "$KAGGLE_API_TOKEN" ] || [ -z "$KAGGLE_USERNAME" ]; then
+            echo "::warning::KAGGLE_API_TOKEN and KAGGLE_USERNAME are not set — notebooks were not published"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.gate.outputs.ready == 'true'
+        run: pip install "kaggle==2.2.4" six
+      - name: push all nine
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          for dir in kaggle/notebooks/*/; do
+            if ! kaggle kernels push -p "$dir" > /tmp/push.log 2>&1; then
+              echo "::error title=Kaggle push failed for $dir::$(tail -c 800 /tmp/push.log | tr '\n\r' '  ')"
+              exit 1
+            fi
+            tail -2 /tmp/push.log
+            sleep 5
+          done
+      - name: wait for every run on Kaggle
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          ids=$(python -c "import json,glob; print(' '.join(json.load(open(f))['id'] for f in sorted(glob.glob('kaggle/notebooks/*/kernel-metadata.json'))))")
+          pending="$ids"; failed=""
+          for i in $(seq 1 60); do
+            still=""
+            for id in $pending; do
+              status=$(kaggle kernels status "$id" 2>&1 | tail -1)
+              case "$(echo "$status" | tr '[:upper:]' '[:lower:]')" in
+                *complete*) echo "ok     $id" ;;
+                *error*|*cancel*) echo "FAILED $id: $status"; failed="$failed $id" ;;
+                *) still="$still $id" ;;
+              esac
+            done
+            pending="$still"
+            [ -z "$pending" ] && break
+            sleep 120
+          done
+          if [ -n "$pending" ]; then echo "::error::still running after two hours:$pending"; exit 1; fi
+          if [ -n "$failed" ]; then
+            for id in $failed; do
+              mkdir -p "out/$id" && kaggle kernels output "$id" -p "out/$id" > /dev/null 2>&1 || true
+              log=$(find "out/$id" -name "*.log" | head -1)
+              echo "::error title=$id errored on Kaggle::$( [ -n "$log" ] && grep -o '"data": "[^"]*Error[^"]*"' "$log" | tail -3 | tr '\n' ' ')"
+            done
+            exit 1
+          fi

@@ -24,6 +24,7 @@ version, never tuned on):
 |---|---|---|---|
 | Live API before this change | 0.057 (0.016–0.186) | 0.889 (0.565–0.980) | 0.227 (0.128–0.370) |
 | Web reading, hand-set ranking | **0.857** (0.706–0.937) | 0.889 (0.565–0.980) | **0.864** (0.733–0.936) |
+| Production, 29 Nov: trained passage ranker served | **0.857** (0.706–0.937) | 0.889 (0.565–0.980) | **0.864** (0.733–0.936) |
 
 **test** (46 questions): the live API scored 0.033 general, 0.875 security, 0.326 overall. The first
 web version, reading introductions only, scored 0.800, 0.875 and 0.826. That set was then read while
@@ -33,11 +34,18 @@ was named after), so its later numbers are not clean and it is not used again.
 Known scorer strictness: on test2, "What is a computer worm?" was answered with NIST's definition
 ("can propagate itself"), which none of its accepted strings match. It counts as wrong.
 
+The trained ranker beats the hand-set score on Natural Questions (answer@1 0.200 against 0.175 on 800
+held-out questions, sign test p = 0.035; [brahmacharini-ranker.md](models/brahmacharini-ranker.md)), but
+on test2's 44 questions the end result is the same. Production was first measured on 29 Nov, because CI
+had been red since 2 Nov and nothing deployed.
+
 ## What limits it
 
 - **Reading, not finding.** The passage is chosen by keyword coverage, title fit and phrase overlap.
   "What is the capital of France?" still picks *Capital punishment in France*. The next step is
   Brahmacharini's passage ranker, trained on Natural Questions (`sati.webqa`), which is served only
   if it beats the hand-set score on held-out questions.
+- **The knowledge base still wins some general questions.** "What does a CPU do?" and "What is the
+  human body's largest organ?" were answered with CAPEC attack patterns in production.
 - **Only Wikipedia by default.** A self-hosted SearXNG instance (`PASHU_WEB_SEARCH_URL`) adds the
   general web; it needs a host.
