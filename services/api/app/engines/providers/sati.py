@@ -713,7 +713,9 @@ class SatiProvider:
         try:
             matches = web.rank(question, web.fetch(question, sources, settings.web_search_url))
         except web.Unreachable:
-            if against is not None:
+            # Unreachable, the knowledge base answers only with an entry named for what was asked: its nearest
+            # entry otherwise ("Integer Attacks" for "what is the largest planet?") is a confident wrong answer.
+            if against is not None and web.quality(web.query_terms(question), against["title"], against["text"])[1] > 0:
                 return None
             return {"answer": "I couldn't reach my web sources just now, so I can't answer that from them. "
                     "Try again in a minute.", "topic": "general", "area": "brahmacharini", "declined": False}

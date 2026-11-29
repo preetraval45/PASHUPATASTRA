@@ -171,7 +171,9 @@ def test_the_client_cannot_post_its_own_score() -> None:
     from app.api.routes import AnswerRequest
 
     fields = set(AnswerRequest.model_fields)
-    assert fields == {"diagnosis_id", "action_id", "investigated", "player_id"}
+    # `hints` is the grade of hint asked for (RP-118). It can only take points away, so a client that
+    # under-reports it gains no more than one that never asked.
+    assert fields == {"diagnosis_id", "action_id", "investigated", "hints", "player_id"}
     for forbidden in ("total", "score", "grade", "points"):
         assert forbidden not in fields
 
