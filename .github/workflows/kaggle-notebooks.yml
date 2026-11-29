@@ -32,10 +32,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: the committed notebooks are what the generator writes
+      - run: pip install "ruff==0.12.4"  # the generator formats with it; pinned so output is identical
+      - name: the committed notebooks are what the generator writes, and lint clean
         run: |
           python scripts/kagglenotebooks.py --out build/notebooks > /dev/null
           diff -r kaggle/notebooks build/notebooks
+          ruff check kaggle/notebooks
       - name: secrets present?
         id: gate
         run: |

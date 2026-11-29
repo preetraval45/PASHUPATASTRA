@@ -17,8 +17,7 @@ from pathlib import Path
 OWNER = "preetraval4518071604"
 REPO = "https://github.com/preetraval45/PASHUPATASTRA"
 
-FIND = '''import glob, os
-def find(pattern):
+FIND = '''def find(pattern):
     hits = glob.glob(f"/kaggle/input/**/{pattern}", recursive=True)
     assert hits, f"{pattern} not found under /kaggle/input"
     return hits[0]'''
@@ -54,7 +53,7 @@ NOTEBOOKS: dict[str, dict] = {
              "the injected root comes first. Two rankers: the **loudest service** (largest metric shift, no learning) "
              "and a **learned ranker** tested leave-one-fault-out, so it never trains on the fault type it is "
              "scored on.")),
-            ("code", FIND + '''
+            ("code", '''
 import numpy as np, pandas as pd
 incidents = pd.read_csv(find("incidents.csv"))
 metrics = pd.read_parquet(find("metrics.parquet"))
@@ -115,7 +114,8 @@ pd.DataFrame(results).T.round(3)'''),
              "CIC-IDS2017, attached from its public Kaggle copy (it is not redistributed here). The usual protocol "
              "splits flows at random and reports near-perfect scores. Here the split is **by day**: train on "
              "Monday–Wednesday, test on Thursday–Friday, so every test attack family is one the model never saw.")),
-            ("code", FIND + '''
+            ("code", '''
+import os
 import pandas as pd, numpy as np
 frames = []
 for path in sorted(glob.glob("/kaggle/input/**/*-no-metadata.parquet", recursive=True)):
@@ -128,6 +128,7 @@ data["attack"] = (data[label].astype(str).str.upper() != "BENIGN").astype(int)
 print(data.shape); data.groupby("day")["attack"].mean().round(3)'''),
             ("code", '''import lightgbm as lgb
 from sklearn.metrics import f1_score
+from sklearn.model_selection import train_test_split
 features = [c for c in data.columns if c not in (label, "day", "attack") and pd.api.types.is_numeric_dtype(data[c])]
 X = data[features].replace([np.inf, -np.inf], np.nan)
 train = data["day"].isin(["Monday", "Tuesday", "Wednesday"])
@@ -136,7 +137,6 @@ model.fit(X[train], data.loc[train, "attack"])
 pred = model.predict(X[~train])
 print(f"F1 on unseen days: {f1_score(data.loc[~train, 'attack'], pred):.3f}")
 
-from sklearn.model_selection import train_test_split
 xa, xb, ya, yb = train_test_split(X, data["attack"], test_size=0.2, random_state=7)
 print(f"F1 on a random split: {f1_score(yb, lgb.LGBMClassifier(n_estimators=300, verbose=-1).fit(xa, ya).predict(xb)):.3f}")'''),
             ("code", '''test = data[~train].assign(pred=pred)
@@ -157,7 +157,7 @@ test[test["attack"] == 1].groupby(label)["pred"].agg(["mean", "size"]).rename(co
              "LogHub HDFS, attached from its public Kaggle copy (research use; not redistributed here). Each block "
              "is a session of log events; its label says whether it failed. Train on the earlier 80% of sessions and "
              "test on the later 20%, so the model is tested on the future, never on a shuffled past.")),
-            ("code", FIND + '''
+            ("code", '''
 import pandas as pd, numpy as np
 m = pd.read_csv(find("Event_occurrence_matrix.csv"))
 label = next(c for c in m.columns if c.lower() == "label")
@@ -193,7 +193,7 @@ print(f"PCA baseline F1: {f1_score(y[cut:], err > threshold):.3f}")'''),
              "Real attacker behaviours from MITRE ATT&CK, each labelled with its technique. The test split holds "
              "groups, malware and tools never seen in training. Below: a TF-IDF retriever, a trained classifier, "
              "and what a random split would have claimed.")),
-            ("code", FIND + """
+            ("code", """
 import pandas as pd, numpy as np
 b = pd.read_csv(find("behaviours.csv")); t = pd.read_csv(find("techniques.csv"))
 print(b["split"].value_counts().to_dict(), len(t), "techniques")"""),
@@ -226,7 +226,7 @@ print(f"same classifier on a random split: {leaky.score(vec.transform(rb['behavi
             ("markdown", intro("Skandamata", "which defences stop what the attacker did?",
              "Each behaviour is labelled with every ATT&CK mitigation linked to its technique (2.8 on average). "
              "Rank the 44 mitigations; the split is by source, so test behaviours describe unseen attackers.")),
-            ("code", FIND + """
+            ("code", """
 import pandas as pd, numpy as np
 b = pd.read_csv(find("behaviours.csv")); mit = pd.read_csv(find("mitigations.csv"))
 ids = list(mit["mitigation_id"])
@@ -260,7 +260,7 @@ print(f"popularity hit@1 {Y[test][:, popular].mean():.3f}  (always recommend the
              "Each question comes with three passages. A good answer is written from one passage and ends with its "
              "citation, e.g. `[2]`; when no passage answers, the right reply is `The context does not answer "
              "this.` Below: the data, and the baselines any model must beat.")),
-            ("code", FIND + """
+            ("code", """
 import json, re, pandas as pd
 def load(name):
     return pd.DataFrame([json.loads(line) for line in open(find(name), encoding="utf-8")])
@@ -300,7 +300,7 @@ print(f"share of questions that must be declined: {1 - sum(answerable) / len(tes
              "28 real servers (SMD), one row per minute with causal features. Hold out one machine group at a time: "
              "the model is always tested on servers it never saw. The false-alarm rate is reported beside F1, "
              "because an alert stream nobody reads is the real failure.")),
-            ("code", FIND + """
+            ("code", """
 import pandas as pd, numpy as np
 d = pd.read_parquet(find("minutes.parquet"))
 feats = [c for c in d.columns if c not in ("machine", "group", "minute", "anomaly")]
@@ -330,7 +330,7 @@ pd.DataFrame(rows).round(3)"""),
              "327 real server incidents, minute by minute from onset to an hour after. Declare the incident over "
              "once the model says 'recovered' for several minutes running. The dangerous error is declaring it "
              "over while it is still going.")),
-            ("code", FIND + """
+            ("code", """
 import pandas as pd, numpy as np
 d = pd.read_parquet(find("recovery.parquet"))
 feats = [c for c in d.columns if c not in ("incident", "group", "recovered")]
@@ -367,7 +367,7 @@ pd.DataFrame(rows).fillna(0)"""),
              "Per-minute scores from a learned detector (trained without the minute's machine group) and two "
              "statistical ones. Fuse them with logistic regression, held out by group, and check whether fusion "
              "beats the best single detector and whether its probabilities mean what they say.")),
-            ("code", FIND + """
+            ("code", """
 import pandas as pd, numpy as np
 d = pd.read_parquet(find("detector_scores.parquet")).fillna(0)
 S = ["shailaputri", "max_robust_z", "pca"]
@@ -396,13 +396,24 @@ API = "https://265d0hsmwa.execute-api.us-east-1.amazonaws.com/api/v1"
 CARD = f"{REPO}/blob/main/docs/research/models/cards"
 RESULTS = f"{REPO}/blob/main/docs/research/models"
 
-SETUP = '''import sys, platform, random
-import numpy as np, pandas as pd, sklearn, matplotlib
+SETUP = '''import glob
+import platform
+import random
+
+import matplotlib
 import matplotlib.pyplot as plt
-random.seed(7); np.random.seed(7)
+import numpy as np
+import pandas as pd
+import sklearn
+
+random.seed(7)
+np.random.seed(7)
 plt.rcParams.update({"figure.figsize": (8, 3.6), "axes.spines.top": False, "axes.spines.right": False})
 print("python", platform.python_version(), "| numpy", np.__version__, "| pandas", pd.__version__,
-      "| scikit-learn", sklearn.__version__)'''
+      "| scikit-learn", sklearn.__version__, "| matplotlib", matplotlib.__version__)
+
+
+''' + FIND
 
 CHARTS: dict[str, list[tuple[str, str]]] = {
     "katyayani": [
@@ -550,6 +561,15 @@ def build(form: str, spec: dict) -> list[tuple[str, str]]:
              *reading, *live_cells, ("markdown", outro(form))])
 
 
+def tidy(folder: Path) -> None:
+    """Format and lint the written notebooks with ruff (pinned in CI), so Kaggle readers get clean code."""
+    import subprocess
+    import sys
+
+    for args in (["format", "--quiet"], ["check", "--fix", "--quiet", "--select", "E,F,I", "--exit-zero"]):
+        subprocess.run([sys.executable, "-m", "ruff", *args, str(folder)], check=True)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", type=Path, default=Path("kaggle/notebooks"))
@@ -564,6 +584,7 @@ def main() -> int:
             "enable_internet": True, "dataset_sources": spec["datasets"], "competition_sources": [],
             "kernel_sources": [], "model_sources": spec.get("models", [])}, indent=1), encoding="utf-8")
         print("wrote", folder)
+    tidy(args.out)
     return 0
 
 
