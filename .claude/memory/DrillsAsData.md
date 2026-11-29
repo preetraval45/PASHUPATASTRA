@@ -31,4 +31,6 @@ went stale (Katyayani's card, fixed). Touch `sources/` only when a retrain is in
 
 ## Next session should
 
-- RP-113: the security scenario generator next to Kaal, emitting `drills.Drill` with decoys and benign look-alikes, deterministic by seed.
+- RP-113 done the same day (`pashupatastra.kaal.security`). Decoys carry `fits`: a decoy on an attack it does not imitate teaches nothing.
+- RP-115 needs `seed.seed_security` to accept drills other than the five (it loads `demoincidents.scenarios()` only), and negatives (no chain) are not playable until `game.opening_alert` stops reading only chain evidence.
+- RP-112 (licences) and the three Block J decisions wait on the owner.
