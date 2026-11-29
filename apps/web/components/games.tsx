@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 
 import {
+  FIRST_MOVE,
+  LOG_DETECTIVE,
   MATCH_PAIRS,
   PASSWORD_DUELS,
   PHISH_OR_LEGIT,
@@ -16,18 +18,22 @@ import {
  * every answer, and a best score kept in this browser.
  *
  * Phish or legit (spot the scam), URL detective (find the real domain),
- * Password duel (pick the stronger) and Match up (pair terms with meanings).
+ * Password duel (pick the stronger), Match up (pair terms with meanings), Log
+ * detective (read a log line, say what it shows) and First move (the first
+ * thing to do in an incident).
  * Content is in lib/games.ts; nothing typed here leaves the page.
  */
 const BEST_KEY = "pashu.games.best";
 
-type GameId = "phish" | "url" | "password" | "match";
+type GameId = "phish" | "url" | "password" | "match" | "log" | "move";
 
 const GAMES: { id: GameId; title: string; blurb: string; level: string; icon: string; hue: string }[] = [
   { id: "phish", title: "Phish or legit?", blurb: "Ten messages. Call each one.", level: "Beginner", icon: "✉", hue: "236 72 153" },
   { id: "url", title: "URL detective", blurb: "Where does the link really go?", level: "Beginner", icon: "⌕", hue: "14 165 233" },
   { id: "password", title: "Password duel", blurb: "Pick the stronger of two.", level: "Beginner", icon: "⚿", hue: "245 158 11" },
   { id: "match", title: "Match up", blurb: "Pair each term with its meaning.", level: "Beginner", icon: "◇", hue: "139 92 246" },
+  { id: "log", title: "Log detective", blurb: "Read a log line. What happened?", level: "Analyst", icon: "≡", hue: "16 185 129" },
+  { id: "move", title: "First move", blurb: "An incident in two lines. What first?", level: "Analyst", icon: "➜", hue: "239 68 68" },
 ];
 
 function readBest(): Record<string, number> {
@@ -60,7 +66,7 @@ export function Games() {
 
   return (
     <div className="space-y-4">
-      <div role="tablist" aria-label="Games" className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+      <div role="tablist" aria-label="Games" className="grid grid-cols-2 gap-2.5 lg:grid-cols-3">
         {GAMES.map((g) => (
           <button
             key={g.id}
@@ -95,6 +101,31 @@ export function Games() {
         {open === "url" && <UrlGame seed={round + 1} onDone={(s) => finished("url", s)} onAgain={restart} />}
         {open === "password" && <PasswordGame seed={round + 1} onDone={(s) => finished("password", s)} onAgain={restart} />}
         {open === "match" && <MatchGame seed={round + 7} onDone={(s) => finished("match", s)} onAgain={restart} />}
+        {open === "log" && (
+          <ChoiceGame
+            rounds={LOG_DETECTIVE}
+            seed={round + 3}
+            ask="What does this log line show?"
+            show={(r) => (
+              <>
+                <span className="label block pb-1">{r.source}</span>
+                <span className="mono break-all">{r.log}</span>
+              </>
+            )}
+            onDone={(s) => finished("log", s)}
+            onAgain={restart}
+          />
+        )}
+        {open === "move" && (
+          <ChoiceGame
+            rounds={FIRST_MOVE}
+            seed={round + 5}
+            ask="What do you do first?"
+            show={(r) => r.situation}
+            onDone={(s) => finished("move", s)}
+            onAgain={restart}
+          />
+        )}
       </div>
     </div>
   );
@@ -217,7 +248,7 @@ function Message({ m }: { m: PhishRound }) {
 }
 
 function PhishGame({ seed, onDone, onAgain }: GameProps) {
-  const rounds = useMemo(() => shuffled(PHISH_OR_LEGIT, seed), [seed]);
+  const rounds = useMemo(() => shuffled(PHISH_OR_LEGIT, seed).slice(0, 10), [seed]);
   const g = useRounds(rounds.length, onDone);
   if (g.done) return <Finish score={g.score} of={rounds.length} onAgain={onAgain} lines={VERDICTS} />;
   const m = rounds[g.at];
@@ -291,6 +322,54 @@ function Choices({
           </button>
         );
       })}
+    </div>
+  );
+}
+
+type ChoiceRound = { options: string[]; answer: number; why: string };
+
+/** A multiple-choice game: show the round, pick one, read why. Log detective and First move. */
+function ChoiceGame<R extends ChoiceRound>({
+  rounds: all,
+  seed,
+  ask,
+  show,
+  onDone,
+  onAgain,
+}: GameProps & { rounds: readonly R[]; ask: string; show: (round: R) => ReactNode }) {
+  const rounds = useMemo(() => shuffled(all, seed), [all, seed]);
+  const g = useRounds(rounds.length, onDone);
+  const [chosen, setChosen] = useState<number | null>(null);
+  if (g.done) return <Finish score={g.score} of={rounds.length} onAgain={onAgain} lines={VERDICTS} />;
+  const r = rounds[g.at];
+  return (
+    <div>
+      <Progress at={g.at} of={rounds.length} score={g.score} streak={g.streak} />
+      <p className="text-sm text-[rgb(var(--muted))]">{ask}</p>
+      <div className="mt-2 rounded-xl border border-[rgb(var(--edge-strong))] bg-[rgb(var(--ground))] px-4 py-3 text-sm">
+        {show(r)}
+      </div>
+      <Choices
+        options={r.options}
+        answer={r.answer}
+        chosen={chosen}
+        onPick={(i) => {
+          setChosen(i);
+          g.answer(i === r.answer);
+        }}
+      />
+      {g.picked !== null && (
+        <>
+          <Feedback right={g.picked}>{r.why}</Feedback>
+          <NextButton
+            onClick={() => {
+              setChosen(null);
+              g.next();
+            }}
+            last={g.at + 1 >= rounds.length}
+          />
+        </>
+      )}
     </div>
   );
 }

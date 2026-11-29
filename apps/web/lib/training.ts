@@ -67,6 +67,21 @@ export const MODULES: Module[] = [
           "Every containment action should say how to undo it and what 'fixed' will look like, before it runs. That is how you avoid an outage you caused yourself.",
         ],
       },
+      {
+        heading: "Evidence before it disappears",
+        body: [
+          "Some evidence lasts minutes. RFC 3227, the classic guide to evidence collection, sets an order of volatility: CPU and memory state first, then network connections and running processes, then temporary files, then disk, then remote logs and backups. Switching a machine off first destroys the memory, which is often where the attacker's tools and keys are.",
+          "Record a cryptographic hash (SHA-256) of every image you take, and keep a chain of custody: who collected it, when, how, and everyone who handled it since. That is what lets you, or a court, trust the evidence later.",
+        ],
+      },
+      {
+        heading: "Roles and communication",
+        body: [
+          "One person leads: the incident commander coordinates and decides, and does not get lost in hands-on work. Others investigate, contain, keep the timeline and handle communication with leadership, legal and, when required, regulators and customers.",
+          "Assume the attacker may be reading your email or chat. Coordinate on a channel they cannot see, such as a phone bridge or a separate system, until you know which accounts are safe.",
+          "NIST's Cybersecurity Framework 2.0 (2024) adds a sixth function, Govern, to Identify, Protect, Detect, Respond and Recover: who decides, who is accountable, and how risk is managed before anything goes wrong.",
+        ],
+      },
     ],
     realLife: [
       "Keep a running timeline: time, what was observed, where, and who saw it.",
@@ -81,6 +96,11 @@ export const MODULES: Module[] = [
       { q: "Why decide the rollback before running a containment action?", options: ["It is a legal requirement", "So a wrong or harmful action can be undone safely", "It makes the action faster", "Attackers cannot see it"], answer: 1, why: "Containment changes production. If it was wrong, or broke something, you need a known way back." },
       { q: "What is the main output of Post-Incident Activity?", options: ["A new firewall", "Lessons that improve preparation and detection", "Blame for the person on call", "Deleting the logs"], answer: 1, why: "The lifecycle loops: lessons learned feed the next round of preparation." },
       { q: "Which is the most dangerous mistake during analysis?", options: ["Taking notes", "Acting on a conclusion no evidence supports", "Asking a colleague", "Checking a second log source"], answer: 1, why: "Everything after the conclusion acts on it. An unsupported conclusion sends the whole response in the wrong direction." },
+      { q: "By RFC 3227's order of volatility, what do you collect first?", options: ["A full disk image", "Memory, running processes and network connections", "Backup tapes", "Printed router configuration"], answer: 1, why: "Memory and live state vanish when the machine is switched off or as time passes. Disk and backups last; collect them after." },
+      { q: "Why record a SHA-256 hash of a forensic image?", options: ["To compress it", "To prove later that the evidence has not changed", "To encrypt it", "To make it load faster"], answer: 1, why: "Any change to the image changes its hash. Matching hashes show the copy you analyse is the copy you took." },
+      { q: "The attacker may be reading company email. How should the response team coordinate?", options: ["Reply-all on the incident thread", "On a separate channel the attacker cannot see, such as a phone bridge", "By posting in the company chat", "They should not coordinate"], answer: 1, why: "If email or chat is compromised, discussing the response there tells the attacker what you know and what you will do next." },
+      { q: "What is the incident commander's job?", options: ["To do every investigation step personally", "To coordinate the response and make decisions", "To write the press release", "To restore the backups"], answer: 1, why: "The commander keeps the big picture, sets priorities and decides. Doing hands-on work as well is how the big picture gets lost." },
+      { q: "Which function did NIST's Cybersecurity Framework 2.0 add?", options: ["Detect", "Recover", "Govern", "Protect"], answer: 2, why: "CSF 2.0 (February 2024) added Govern to the original five functions: Identify, Protect, Detect, Respond and Recover." },
     ],
   },
   {
@@ -117,6 +137,20 @@ export const MODULES: Module[] = [
           "Search for the same sender or link across all mailboxes. Phishing rarely goes to one person.",
         ],
       },
+      {
+        heading: "SPF, DKIM and DMARC",
+        body: [
+          "SPF publishes which mail servers may send for a domain. DKIM adds a signature, made with the domain's key, that proves a message was not altered. DMARC ties them to the address you actually see: it tells receivers what to do when a message claiming to be from the domain fails both (none, quarantine or reject), and sends the domain owner reports.",
+          "Together they stop someone sending as your exact domain. They do not stop look-alike domains: northwind-support.example can have perfect SPF, DKIM and DMARC of its own. That is why reading the domain still matters.",
+        ],
+      },
+      {
+        heading: "Beyond the inbox",
+        body: [
+          "Phishing now arrives by text message (smishing), phone call (vishing), QR code and collaboration chat. QR codes hide the address from email filters and move the victim to a phone outside company protections.",
+          "Some kits sit in the middle: the fake page relays your sign-in to the real site, MFA included, and keeps the session cookie the real site issues (Adversary-in-the-Middle, T1557). Others simply flood you with MFA prompts until you approve one (Multi-Factor Authentication Request Generation, T1621). Phishing-resistant MFA, such as FIDO2 keys and passkeys, defeats both, because it only answers the real site.",
+        ],
+      },
     ],
     realLife: [
       "Read the domain from right to left: the part before the top-level domain is the real owner.",
@@ -131,6 +165,11 @@ export const MODULES: Module[] = [
       { q: "A message passes SPF and DKIM. What can you conclude?", options: ["It is safe", "The sending domain authorised it, which may still be an attacker's domain", "It came from your company", "It has no links"], answer: 1, why: "Authentication proves the message came from the domain it claims, not that the domain is trustworthy." },
       { q: "A user entered their password on a phishing page. What is the right first response?", options: ["Reset the password only", "Reset the password and revoke active sessions", "Wait to see if anything happens", "Delete the email"], answer: 1, why: "A reset alone leaves a session the attacker already opened still working." },
       { q: "Which ATT&CK technique ID is Phishing?", options: ["T1110", "T1566", "T1071", "T1486"], answer: 1, why: "T1566 is Phishing. T1110 is Brute Force, T1071 is Application Layer Protocol, and T1486 is Data Encrypted for Impact." },
+      { q: "What does a DMARC policy of p=reject ask receiving servers to do?", options: ["Deliver everything", "Reject messages that claim the domain but fail DMARC's checks", "Encrypt every message", "Send copies to the sender"], answer: 1, why: "p=reject tells receivers to refuse mail that uses the domain in the From address but fails SPF and DKIM alignment. p=none only monitors." },
+      { q: "An attacker sends from northwind-support.example with valid SPF and DKIM. Does DMARC on northwind.example stop it?", options: ["Yes, always", "No: DMARC protects the exact domain, not look-alikes", "Only on Fridays", "Yes, if the user has MFA"], answer: 1, why: "DMARC applies to the domain that publishes it. A different, look-alike domain passes its own checks, so users still have to read the domain." },
+      { q: "Thirty MFA prompts arrive at 2 a.m. and the user approves one to make them stop. Which technique is this?", options: ["T1621 Multi-Factor Authentication Request Generation", "T1486 Data Encrypted for Impact", "T1053.005 Scheduled Task", "T1046 Network Service Discovery"], answer: 0, why: "MFA fatigue floods a user who already lost their password with prompts. Number matching and phishing-resistant MFA make it fail." },
+      { q: "Why do phishing messages use QR codes?", options: ["They are more secure", "Email filters often do not read them, and they move the victim to a phone", "They expire faster", "They prove the sender is real"], answer: 1, why: "The link is inside an image, which many filters skip, and the phone that opens it is often outside company protections." },
+      { q: "Which ATT&CK technique ID is Spearphishing Attachment?", options: ["T1566.001", "T1566.002", "T1110.003", "T1071.001"], answer: 0, why: "T1566.001 is Spearphishing Attachment; T1566.002 is Spearphishing Link. Both are sub-techniques of Phishing, T1566." },
     ],
   },
   {
@@ -168,6 +207,13 @@ export const MODULES: Module[] = [
           "Multi-factor authentication defeats a stolen password alone; phishing-resistant MFA (FIDO2 or passkeys) also resists real-time phishing. Rate limiting and lockouts slow brute force. Checking passwords against known-breached lists blocks reused ones.",
         ],
       },
+      {
+        heading: "After the password: tokens, hashes and tickets",
+        body: [
+          "Attackers do not always need the password. A stolen session cookie (Steal Web Session Cookie, T1539) is already past MFA. On Windows, a password hash can be used directly to sign in (Pass the Hash, T1550.002), and service accounts' Kerberos tickets can be requested and cracked offline (Kerberoasting, T1558.003).",
+          "Most of these start with OS Credential Dumping (T1003), often from LSASS memory (T1003.001), the Windows process that holds signed-in users' secrets. That is why tools reading LSASS are alerted on, and why admin accounts should never sign in to ordinary workstations.",
+        ],
+      },
     ],
     realLife: [
       "Turn on MFA for every account that supports it, and prefer passkeys or security keys.",
@@ -182,6 +228,11 @@ export const MODULES: Module[] = [
       { q: "During a stuffing attack, which event matters most?", options: ["The first failure", "The total number of failures", "A successful sign-in among the failures", "The attacker's country"], answer: 2, why: "The success gives the attacker a valid account (T1078), and from then on they look like a legitimate user." },
       { q: "Which control best defeats a stolen password used on its own?", options: ["Longer session timeouts", "Multi-factor authentication", "Changing the login page colour", "Disabling logging"], answer: 1, why: "With MFA, a password alone is no longer enough to sign in." },
       { q: "Why prefer phishing-resistant MFA such as FIDO2 or passkeys?", options: ["It is cheaper", "It resists real-time phishing that relays one-time codes", "It removes the need for passwords to be secret", "It works without a device"], answer: 1, why: "Code-based MFA can be relayed by a phishing proxy. FIDO2 binds the login to the real site's origin." },
+      { q: "An adversary-in-the-middle phishing page relays the real sign-in. What does it steal that gets past ordinary MFA?", options: ["The username", "The session cookie issued after MFA", "The user's photo", "The browser history"], answer: 1, why: "The cookie proves the session already passed MFA. With it the attacker is signed in without ever answering a prompt." },
+      { q: "Which technique dumps credentials from LSASS memory?", options: ["T1003.001", "T1566.002", "T1486", "T1021.001"], answer: 0, why: "T1003.001 is OS Credential Dumping: LSASS Memory. LSASS holds the secrets of signed-in users." },
+      { q: "Pass the hash lets an attacker…", options: ["Guess passwords faster", "Sign in using a stolen NTLM hash, without knowing the password", "Read encrypted email", "Disable MFA"], answer: 1, why: "NTLM authentication accepts the hash itself, so cracking it is unnecessary (T1550.002)." },
+      { q: "What does Windows event 4625 record?", options: ["A successful logon", "A failed logon", "A new service", "A cleared log"], answer: 1, why: "4625 is an account that failed to log on; 4624 is a successful logon." },
+      { q: "Why does password spraying often avoid account lockout?", options: ["It uses only the correct password", "It tries a few passwords per account, staying under the lockout threshold", "Lockout does not exist", "It only targets disabled accounts"], answer: 1, why: "Spraying tries one or two common passwords across many accounts, so no single account hits its lockout limit. Watch failures by source and across accounts." },
     ],
   },
   {
@@ -218,6 +269,14 @@ export const MODULES: Module[] = [
           "Isolating the first host stops the beacon. But if the attacker has already moved, the other hosts matter too. Scope first, then contain everything in scope, or the attacker simply uses the host you missed.",
         ],
       },
+      {
+        heading: "Persistence: how attackers stay",
+        body: [
+          "Once in, attackers make sure a reboot or a password reset does not throw them out. Common ways on Windows: a scheduled task (T1053.005), a Run key or the Startup folder (T1547.001), a new service (T1543.003, which Windows logs as event 7045), and new or changed accounts (T1136, T1098).",
+          "Command and control does not always use the web. DNS can carry it too (T1071.004): long, random-looking subdomains queried at a steady rhythm. Many C2 tools add random jitter to their timing, so look for regularity, not perfect clockwork.",
+          "Eradication means finding every persistence mechanism. Miss one and the attacker returns, often more carefully.",
+        ],
+      },
     ],
     realLife: [
       "Look for periodic outbound connections to rare destinations, not just known-bad lists.",
@@ -232,6 +291,11 @@ export const MODULES: Module[] = [
       { q: "A host opens SMB to two machines it has never contacted, then a scheduled task appears on one. This most likely indicates…", options: ["A backup job", "Lateral movement with persistence", "A printer update", "Normal patching"], answer: 1, why: "New SMB peers (T1021.002) followed by a scheduled task (T1053.005) is the movement-then-persistence chain." },
       { q: "Why scope before containing?", options: ["Containment is slow", "If the attacker holds another host, containing only one alerts them and leaves them inside", "Scoping is required by law", "It saves money"], answer: 1, why: "Partial containment tips the attacker off while leaving them a foothold." },
       { q: "What is the purpose of a scheduled task in an intrusion?", options: ["Speed up the network", "Persistence: running again after a reboot", "Encrypting traffic", "Hiding the IP address"], answer: 1, why: "A scheduled task is a common persistence mechanism (T1053.005)." },
+      { q: "Windows event 7045 in the System log means…", options: ["A user logged off", "A new service was installed", "The firewall started", "A file was deleted"], answer: 1, why: "7045 records a newly installed service. Services that run from user-writable folders are a classic persistence trick (T1543.003)." },
+      { q: "Which of these is a persistence technique?", options: ["Registry Run Keys / Startup Folder (T1547.001)", "Network Service Discovery (T1046)", "Data Encrypted for Impact (T1486)", "Exfiltration to Cloud Storage (T1567.002)"], answer: 0, why: "Run keys and the Startup folder start a program at every sign-in, so the attacker survives a reboot." },
+      { q: "C2 that hides in long, random-looking subdomain lookups uses which protocol?", options: ["SMTP", "DNS (T1071.004)", "FTP", "NTP"], answer: 1, why: "DNS tunnelling encodes commands and data in queries and answers. Look for random labels, odd record types like TXT, and steady volume to one domain." },
+      { q: "In a Windows 4624 logon event, logon type 10 means…", options: ["A console logon at the keyboard", "A remote interactive logon, such as RDP", "A service account starting", "A failed logon"], answer: 1, why: "Type 10 is RemoteInteractive (Remote Desktop). Type 2 is interactive at the console; type 3 is a network logon." },
+      { q: "Why don't analysts require perfectly regular timing to call something beaconing?", options: ["Beacons never repeat", "Many C2 tools add random jitter to look less regular", "Clocks are always wrong", "Only humans beacon"], answer: 1, why: "Jitter spreads the callbacks out. Statistical regularity and a rare destination still give it away." },
     ],
   },
   {
@@ -262,6 +326,14 @@ export const MODULES: Module[] = [
           "CISA's Known Exploited Vulnerabilities (KEV) catalogue lists vulnerabilities with evidence of exploitation in the wild. Severity scores say how bad a flaw could be; KEV says attackers are using it now. Patch KEV entries first.",
         ],
       },
+      {
+        heading: "Sharing rules and models",
+        body: [
+          "FIRST's Traffic Light Protocol (TLP 2.0) says how far shared intelligence may travel: TLP:RED, named recipients only; TLP:AMBER, their organisation and its clients as needed; TLP:AMBER+STRICT, their organisation only; TLP:GREEN, the wider community; TLP:CLEAR, no restriction.",
+          "STIX is a standard format for describing threats (indicators, malware, groups, relationships); TAXII is the protocol for exchanging STIX over the network. The Diamond Model describes any intrusion by four parts: adversary, capability, infrastructure and victim.",
+          "David Bianco's Pyramid of Pain ranks indicators by how much detecting them costs an attacker: hashes and IP addresses at the bottom are trivial to change; tools and TTPs (tactics, techniques and procedures) at the top are expensive. Detect behaviour where you can.",
+        ],
+      },
     ],
     realLife: [
       "When an indicator matches, check when it was reported and by whom before acting.",
@@ -274,6 +346,12 @@ export const MODULES: Module[] = [
       { q: "Which is a correctly defanged URL?", options: ["http://evil.com", "hxxp://evil[.]com", "evil.com/", "https://evil.com"], answer: 1, why: "hxxp and [.] stop the link from being clickable or resolvable." },
       { q: "What does CISA's KEV catalogue tell you?", options: ["Every possible vulnerability", "Vulnerabilities known to be exploited in the wild", "Vulnerabilities fixed last year", "Only Windows flaws"], answer: 1, why: "KEV lists vulnerabilities with evidence of active exploitation, which is why they go first." },
       { q: "Why do indicators expire?", options: ["They don't", "Infrastructure is reused and changes hands, so old indicators can point at innocent systems", "Feeds delete them for fun", "IP addresses are random"], answer: 1, why: "Attackers abandon infrastructure, and it is reassigned. An old indicator can mislead." },
+      { q: "Under TLP 2.0, information marked TLP:CLEAR may be shared…", options: ["Only with named people", "Freely, with no restriction", "Only inside your team", "Never"], answer: 1, why: "TLP:CLEAR (formerly TLP:WHITE) carries no limit on disclosure." },
+      { q: "TLP:AMBER+STRICT allows sharing with…", options: ["Anyone", "Only the recipient's own organisation", "The organisation and its clients", "Only government agencies"], answer: 1, why: "AMBER+STRICT keeps it inside the recipient organisation; plain AMBER also allows its clients on a need-to-know basis." },
+      { q: "STIX and TAXII are…", options: ["Two malware families", "A format for threat intelligence, and a protocol to exchange it", "Firewall vendors", "Encryption algorithms"], answer: 1, why: "STIX describes threat information in a structured way; TAXII carries STIX between systems." },
+      { q: "The four parts of the Diamond Model are…", options: ["Adversary, capability, infrastructure, victim", "Detect, respond, recover, learn", "Red, amber, green, clear", "Hash, IP, domain, tool"], answer: 0, why: "Every intrusion event connects an adversary using a capability over infrastructure against a victim." },
+      { q: "What sits at the top of the Pyramid of Pain?", options: ["File hashes", "IP addresses", "TTPs: tactics, techniques and procedures", "Domain names"], answer: 2, why: "Behaviour is the hardest thing for an attacker to change, so detecting it hurts them most." },
+      { q: "A CVSS base score of 9.8 tells you…", options: ["The flaw is being exploited now", "How severe the flaw itself is, not whether it is being exploited", "That a patch is available", "The attacker's name"], answer: 1, why: "CVSS measures technical severity (9.0–10.0 is critical). Exploitation in the wild is what CISA's KEV catalogue tracks." },
     ],
   },
   {
@@ -298,6 +376,14 @@ export const MODULES: Module[] = [
           "Map your detections to techniques, and the gaps become visible: the techniques nothing would catch. The ATT&CK coverage page on this site does this for the incident library.",
         ],
       },
+      {
+        heading: "Other models you will meet",
+        body: [
+          "ATT&CK's Enterprise matrix has 14 tactics, from Reconnaissance and Resource Development through Initial Access, Execution, Persistence, Privilege Escalation, Defense Evasion, Credential Access, Discovery, Lateral Movement, Collection, Command and Control and Exfiltration, to Impact. Each tactic has an ID too: TA0008 is Lateral Movement.",
+          "Lockheed Martin's Cyber Kill Chain is older and simpler: seven steps from reconnaissance to actions on objectives. It is good for explaining an attack to leadership; ATT&CK is better for detection work because real attacks skip and repeat steps.",
+          "MITRE D3FEND is the defensive counterpart: a catalogue of defensive techniques, each linked to the ATT&CK techniques it counters. Each ATT&CK technique page also lists procedure examples: documented uses by named groups and malware.",
+        ],
+      },
     ],
     realLife: [
       "Tag incidents and detections with ATT&CK technique IDs.",
@@ -310,6 +396,12 @@ export const MODULES: Module[] = [
       { q: "T1566.002 is a sub-technique of…", options: ["T1110 Brute Force", "T1566 Phishing", "T1071 Application Layer Protocol", "T1021 Remote Services"], answer: 1, why: "The suffix marks a sub-technique: T1566.002 is Spearphishing Link under Phishing." },
       { q: "Why describe attacks by technique rather than tool name?", options: ["Tools are illegal to name", "Tools change while behaviour repeats, so techniques transfer across attacks", "Techniques are shorter", "Tool names are secret"], answer: 1, why: "Detections built on behaviour still work when the attacker switches tools." },
       { q: "Mapping detections to ATT&CK mainly helps you…", options: ["Speed up servers", "See which techniques you cannot detect", "Avoid writing documentation", "Encrypt logs"], answer: 1, why: "Coverage mapping makes the gaps visible." },
+      { q: "How many tactics does the ATT&CK Enterprise matrix list?", options: ["7", "10", "14", "21"], answer: 2, why: "Fourteen: Reconnaissance, Resource Development, Initial Access, Execution, Persistence, Privilege Escalation, Defense Evasion, Credential Access, Discovery, Lateral Movement, Collection, Command and Control, Exfiltration and Impact." },
+      { q: "Tactic TA0008 is…", options: ["Initial Access", "Lateral Movement", "Impact", "Exfiltration"], answer: 1, why: "TA0008 is Lateral Movement. TA0001 is Initial Access and TA0040 is Impact." },
+      { q: "Data Encrypted for Impact (T1486) belongs to which tactic?", options: ["Impact", "Collection", "Persistence", "Discovery"], answer: 0, why: "Ransomware encryption is the attacker's end goal of disrupting the victim: the Impact tactic." },
+      { q: "What is the last step of the Cyber Kill Chain?", options: ["Delivery", "Command and control", "Actions on objectives", "Installation"], answer: 2, why: "The seven steps end with actions on objectives: what the attacker came to do, such as stealing or encrypting data." },
+      { q: "What does MITRE D3FEND catalogue?", options: ["Malware samples", "Defensive techniques, linked to the attacks they counter", "Phishing domains", "Job roles"], answer: 1, why: "D3FEND maps defences such as process isolation or credential hardening to the ATT&CK techniques they address." },
+      { q: "A technique's 'procedure examples' in ATT&CK are…", options: ["Training exercises", "Documented real uses of it by named groups or software", "Vendor product names", "Legal procedures"], answer: 1, why: "They show how specific groups and malware actually used the technique, with references." },
     ],
   },
   {
@@ -342,6 +434,14 @@ export const MODULES: Module[] = [
           "Sigma is an open, generic format for detection rules. A rule written once converts to the query language of many SIEMs. Test a rule against known-bad and known-good activity before trusting it, and map it to an ATT&CK technique so coverage is visible.",
         ],
       },
+      {
+        heading: "The Windows events every analyst knows",
+        body: [
+          "Security log: 4624 successful logon and 4625 failed logon (with a logon type: 2 console, 3 network, 10 Remote Desktop); 4672 special privileges assigned; 4688 process created, which records the full command line once that auditing is turned on; 4720 user account created; 4732 member added to a local security group; 4769 Kerberos service ticket requested; 1102 audit log cleared. System log: 7045 a service was installed.",
+          "Sysmon, Microsoft's free system monitor, adds detail Windows does not log by default: event 1 process creation with hashes, 3 network connections, 10 one process opening another (how LSASS dumping shows up) and 22 DNS queries.",
+          "A rule is only good if it is measured. Precision is the share of its alerts that are real; recall is the share of real attacks it catches. Test every rule against benign data as well as attack data before it goes live.",
+        ],
+      },
     ],
     realLife: [
       "Make sure authentication, process, network and DNS logs reach one place with synced clocks.",
@@ -356,6 +456,11 @@ export const MODULES: Module[] = [
       { q: "What is alert fatigue?", options: ["Servers overheating", "So many low-value alerts that real ones get missed", "Analysts working at night", "A type of malware"], answer: 1, why: "Noise trains people to ignore alerts. Fewer, better alerts protect the ones that matter." },
       { q: "What is Sigma?", options: ["A SIEM product", "An open, generic format for detection rules that converts to many SIEM queries", "A malware family", "A log shipper"], answer: 1, why: "Sigma rules are written once and translated to each SIEM's query language." },
       { q: "Why does an anomaly depend on a baseline?", options: ["It doesn't", "Unusual only means something relative to what is normal for that system and time", "Baselines are required by law", "Anomalies are always attacks"], answer: 1, why: "The same activity can be routine or alarming depending on the system's normal pattern." },
+      { q: "Windows event 4688 records…", options: ["A logon", "A new process being created", "A password change", "A printer job"], answer: 1, why: "4688 is process creation. With command-line auditing on, it also shows the exact command, which is where malicious PowerShell shows up." },
+      { q: "Event 1102 in the Security log means…", options: ["A backup finished", "The audit log was cleared", "A user locked their screen", "A service stopped"], answer: 1, why: "Clearing the Security log is a deliberate act, usually to hide activity (Clear Windows Event Logs, T1070.001). Alert on it." },
+      { q: "Which Sysmon event ID shows one process opening another's memory, as credential dumpers do with LSASS?", options: ["1", "3", "10", "22"], answer: 2, why: "Sysmon event 10 is ProcessAccess. Unusual programs opening lsass.exe is a strong sign of credential dumping." },
+      { q: "A detection's precision is…", options: ["How fast it runs", "The share of its alerts that turn out to be real attacks", "How many rules you have", "The size of its log"], answer: 1, why: "Precision answers 'when it fires, is it right?'. Recall answers 'of the attacks that happened, how many did it catch?'." },
+      { q: "Why test a detection rule on benign data as well as attack data?", options: ["To make it slower", "To measure how often it fires on normal activity before it goes live", "Benign data is easier to get", "It is required by law"], answer: 1, why: "A rule that catches every attack but fires a hundred times a day on normal work will be ignored. Measure both." },
     ],
   },
   {
@@ -387,6 +492,14 @@ export const MODULES: Module[] = [
           "Recovery is finished when the observed state matches the expected state: services healthy, the indicators gone, no beacon, no new persistence. Keep watching for a while, because re-infection often shows up days later. Close the incident only once that is verified.",
         ],
       },
+      {
+        heading: "Recovery objectives and the restore order",
+        body: [
+          "Two numbers decide a recovery plan. The Recovery Time Objective (RTO) is how long a service may be down. The Recovery Point Objective (RPO) is how much data, measured in time, you can afford to lose: a four-hour RPO means backups at least every four hours.",
+          "Restore in dependency order: identity first (domain controllers, the identity provider), then core infrastructure, then business applications. Rebuild compromised systems from known-good images instead of cleaning them, because you cannot prove every persistence mechanism was removed.",
+          "After an Active Directory compromise, reset the krbtgt account's password twice, with time for replication in between. Domain controllers accept tickets signed with the current and the previous password, so one reset leaves forged 'golden tickets' working.",
+        ],
+      },
     ],
     realLife: [
       "Keep at least one offline or immutable backup, and test a restore every quarter.",
@@ -401,6 +514,11 @@ export const MODULES: Module[] = [
       { q: "What must happen before restoring a compromised host?", options: ["Nothing; restore immediately", "Remove persistence, close the entry point and reset credentials", "Email the attacker", "Delete all logs"], answer: 1, why: "Otherwise the attacker returns through what they left behind." },
       { q: "When is recovery complete?", options: ["When the server reboots", "When the observed state is verified to match the expected state", "When the ticket is closed", "After 24 hours"], answer: 1, why: "Verification compares what is actually observed with what 'fixed' was defined to mean." },
       { q: "What is an untested backup worth?", options: ["The same as a tested one", "Unknown; you don't know whether it restores", "More, because it is newer", "Nothing; delete it"], answer: 1, why: "Only a successful restore proves a backup works." },
+      { q: "The Recovery Point Objective (RPO) measures…", options: ["How long a restore takes", "How much data, in time, you can afford to lose", "How many backups you keep", "The cost of the backup system"], answer: 1, why: "An RPO of four hours means losing up to four hours of data is acceptable, so backups must run at least that often." },
+      { q: "The Recovery Time Objective (RTO) measures…", options: ["How long a service may be down before the impact is unacceptable", "How old the backup is", "How much storage is needed", "The time of day backups run"], answer: 0, why: "RTO is the target for getting the service back. It decides what to restore first and how." },
+      { q: "After a domain compromise, why reset the krbtgt password twice?", options: ["Once is not allowed", "Tickets signed with the previous password are still accepted after one reset", "To change the domain name", "To unlock all accounts"], answer: 1, why: "Domain controllers keep the previous krbtgt password valid, so forged tickets survive one reset. Reset, let it replicate, reset again." },
+      { q: "Why rebuild a compromised server from a known-good image instead of cleaning it?", options: ["Cleaning is illegal", "You cannot prove every persistence mechanism was removed", "Images are always newer", "Cleaning deletes the logs"], answer: 1, why: "One missed scheduled task or service is enough for the attacker to return. A rebuild from a trusted image removes the doubt." },
+      { q: "Which do you restore first after a wide outage?", options: ["The marketing website", "Identity: domain controllers and the identity provider", "Printers", "Test servers"], answer: 1, why: "Almost everything else depends on identity to sign in and to authenticate services, so it comes first." },
     ],
   },
   {
@@ -419,6 +537,13 @@ export const MODULES: Module[] = [
           "These questions are scenarios. Read each one as a defender would: what do I know, what don't I know yet, and what is the proportionate next step?",
         ],
       },
+      {
+        heading: "Reading a mixed signal",
+        body: [
+          "Real incidents rarely arrive as one clean alert. A cleared log, a new service and an admin account working at 03:00 are each explainable alone; together they tell a story. Write each fact down with its time and source, then ask which single explanation accounts for all of them, and which fact would prove that explanation wrong.",
+          "The benign explanation deserves a fair hearing, and the evidence that rules it out belongs in the report. That habit is what separates an analyst from a guess.",
+        ],
+      },
     ],
     realLife: [
       "Run a tabletop exercise: walk through one of these scenarios with your team.",
@@ -434,6 +559,10 @@ export const MODULES: Module[] = [
       { q: "An alert matches an IP from an 18-month-old threat feed. What is it?", options: ["Proof of compromise", "A lead to check, since the address may have changed hands", "A false alarm to ignore", "A reason to shut down the network"], answer: 1, why: "Indicators age. Check context and current ownership before acting." },
       { q: "You find T1053.005 on a host. What has the attacker done?", options: ["Encrypted files", "Set up persistence with a scheduled task", "Sent phishing", "Stolen a password from a browser"], answer: 1, why: "T1053.005 is Scheduled Task, a persistence mechanism." },
       { q: "Before isolating a production database server, what must be ready?", options: ["Nothing", "The rollback, the expected state afterwards, and approval proportionate to the risk", "A press release", "A new server"], answer: 1, why: "Isolating production is high impact: define the way back and get the right approval first." },
+      { q: "At 03:00, a Security log is cleared (1102) and a new service appears (7045) on a server, under an admin account that never works at night. Best reading?", options: ["Normal patching", "An intruder hiding their tracks and setting up persistence", "A failing disk", "A printer driver update"], answer: 1, why: "Each event alone could be routine; together, at that hour and from that account, they fit an intruder. Contain, preserve evidence and check how the account was used." },
+      { q: "Customers receive invoices from your exact domain that you never sent. Your DMARC record says p=none. What should change?", options: ["Nothing; DMARC is working", "After confirming your real senders in SPF and DKIM, move DMARC to quarantine, then reject", "Delete the DMARC record", "Ask customers to ignore email"], answer: 1, why: "p=none only monitors. Enforcement stops receivers accepting forged mail from your exact domain." },
+      { q: "A user approved an unexpected MFA prompt at 02:14; minutes later a mailbox rule forwards all mail outside. What do you do?", options: ["Delete the rule only", "Revoke sessions, remove the rule, reset the password and re-register MFA, then review sign-ins", "Disable the user's phone", "Wait for the user to wake up"], answer: 1, why: "The approval gave the attacker a session; the rule is how they keep reading mail. Clean up the account and look for what else they did." },
+      { q: "A detection fires 400 times a day, and 2 alerts were real last month. Best step?", options: ["Delete it", "Measure what the false alerts have in common and tune the rule, keeping what caught the real ones", "Send all 400 to the CEO", "Ignore it"], answer: 1, why: "Precision is the problem, not the idea. Tune out the benign pattern, re-test, and keep the coverage that found the real attacks." },
     ],
   },
 ];

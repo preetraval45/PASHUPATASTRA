@@ -51,6 +51,56 @@
      "Checking a second log source"
     ],
     "answer": "Acting on a conclusion no evidence supports"
+   },
+   {
+    "q": "By RFC 3227's order of volatility, what do you collect first?",
+    "options": [
+     "A full disk image",
+     "Memory, running processes and network connections",
+     "Backup tapes",
+     "Printed router configuration"
+    ],
+    "answer": "Memory, running processes and network connections"
+   },
+   {
+    "q": "Why record a SHA-256 hash of a forensic image?",
+    "options": [
+     "To compress it",
+     "To prove later that the evidence has not changed",
+     "To encrypt it",
+     "To make it load faster"
+    ],
+    "answer": "To prove later that the evidence has not changed"
+   },
+   {
+    "q": "The attacker may be reading company email. How should the response team coordinate?",
+    "options": [
+     "Reply-all on the incident thread",
+     "On a separate channel the attacker cannot see, such as a phone bridge",
+     "By posting in the company chat",
+     "They should not coordinate"
+    ],
+    "answer": "On a separate channel the attacker cannot see, such as a phone bridge"
+   },
+   {
+    "q": "What is the incident commander's job?",
+    "options": [
+     "To do every investigation step personally",
+     "To coordinate the response and make decisions",
+     "To write the press release",
+     "To restore the backups"
+    ],
+    "answer": "To coordinate the response and make decisions"
+   },
+   {
+    "q": "Which function did NIST's Cybersecurity Framework 2.0 add?",
+    "options": [
+     "Detect",
+     "Recover",
+     "Govern",
+     "Protect"
+    ],
+    "answer": "Govern"
    }
   ],
   "att-and-ck": [
@@ -93,6 +143,66 @@
      "Encrypt logs"
     ],
     "answer": "See which techniques you cannot detect"
+   },
+   {
+    "q": "How many tactics does the ATT&CK Enterprise matrix list?",
+    "options": [
+     "7",
+     "10",
+     "14",
+     "21"
+    ],
+    "answer": "14"
+   },
+   {
+    "q": "Tactic TA0008 is…",
+    "options": [
+     "Initial Access",
+     "Lateral Movement",
+     "Impact",
+     "Exfiltration"
+    ],
+    "answer": "Lateral Movement"
+   },
+   {
+    "q": "Data Encrypted for Impact (T1486) belongs to which tactic?",
+    "options": [
+     "Impact",
+     "Collection",
+     "Persistence",
+     "Discovery"
+    ],
+    "answer": "Impact"
+   },
+   {
+    "q": "What is the last step of the Cyber Kill Chain?",
+    "options": [
+     "Delivery",
+     "Command and control",
+     "Actions on objectives",
+     "Installation"
+    ],
+    "answer": "Actions on objectives"
+   },
+   {
+    "q": "What does MITRE D3FEND catalogue?",
+    "options": [
+     "Malware samples",
+     "Defensive techniques, linked to the attacks they counter",
+     "Phishing domains",
+     "Job roles"
+    ],
+    "answer": "Defensive techniques, linked to the attacks they counter"
+   },
+   {
+    "q": "A technique's 'procedure examples' in ATT&CK are…",
+    "options": [
+     "Training exercises",
+     "Documented real uses of it by named groups or software",
+     "Vendor product names",
+     "Legal procedures"
+    ],
+    "answer": "Documented real uses of it by named groups or software"
    }
   ],
   "phishing": [
@@ -145,6 +255,56 @@
      "T1486"
     ],
     "answer": "T1566"
+   },
+   {
+    "q": "What does a DMARC policy of p=reject ask receiving servers to do?",
+    "options": [
+     "Deliver everything",
+     "Reject messages that claim the domain but fail DMARC's checks",
+     "Encrypt every message",
+     "Send copies to the sender"
+    ],
+    "answer": "Reject messages that claim the domain but fail DMARC's checks"
+   },
+   {
+    "q": "An attacker sends from northwind-support.example with valid SPF and DKIM. Does DMARC on northwind.example stop it?",
+    "options": [
+     "Yes, always",
+     "No: DMARC protects the exact domain, not look-alikes",
+     "Only on Fridays",
+     "Yes, if the user has MFA"
+    ],
+    "answer": "No: DMARC protects the exact domain, not look-alikes"
+   },
+   {
+    "q": "Thirty MFA prompts arrive at 2 a.m. and the user approves one to make them stop. Which technique is this?",
+    "options": [
+     "T1621 Multi-Factor Authentication Request Generation",
+     "T1486 Data Encrypted for Impact",
+     "T1053.005 Scheduled Task",
+     "T1046 Network Service Discovery"
+    ],
+    "answer": "T1621 Multi-Factor Authentication Request Generation"
+   },
+   {
+    "q": "Why do phishing messages use QR codes?",
+    "options": [
+     "They are more secure",
+     "Email filters often do not read them, and they move the victim to a phone",
+     "They expire faster",
+     "They prove the sender is real"
+    ],
+    "answer": "Email filters often do not read them, and they move the victim to a phone"
+   },
+   {
+    "q": "Which ATT&CK technique ID is Spearphishing Attachment?",
+    "options": [
+     "T1566.001",
+     "T1566.002",
+     "T1110.003",
+     "T1071.001"
+    ],
+    "answer": "T1566.001"
    }
   ],
   "threat-intel": [
@@ -187,6 +347,66 @@
      "IP addresses are random"
     ],
     "answer": "Infrastructure is reused and changes hands, so old indicators can point at innocent systems"
+   },
+   {
+    "q": "Under TLP 2.0, information marked TLP:CLEAR may be shared…",
+    "options": [
+     "Only with named people",
+     "Freely, with no restriction",
+     "Only inside your team",
+     "Never"
+    ],
+    "answer": "Freely, with no restriction"
+   },
+   {
+    "q": "TLP:AMBER+STRICT allows sharing with…",
+    "options": [
+     "Anyone",
+     "Only the recipient's own organisation",
+     "The organisation and its clients",
+     "Only government agencies"
+    ],
+    "answer": "Only the recipient's own organisation"
+   },
+   {
+    "q": "STIX and TAXII are…",
+    "options": [
+     "Two malware families",
+     "A format for threat intelligence, and a protocol to exchange it",
+     "Firewall vendors",
+     "Encryption algorithms"
+    ],
+    "answer": "A format for threat intelligence, and a protocol to exchange it"
+   },
+   {
+    "q": "The four parts of the Diamond Model are…",
+    "options": [
+     "Adversary, capability, infrastructure, victim",
+     "Detect, respond, recover, learn",
+     "Red, amber, green, clear",
+     "Hash, IP, domain, tool"
+    ],
+    "answer": "Adversary, capability, infrastructure, victim"
+   },
+   {
+    "q": "What sits at the top of the Pyramid of Pain?",
+    "options": [
+     "File hashes",
+     "IP addresses",
+     "TTPs: tactics, techniques and procedures",
+     "Domain names"
+    ],
+    "answer": "TTPs: tactics, techniques and procedures"
+   },
+   {
+    "q": "A CVSS base score of 9.8 tells you…",
+    "options": [
+     "The flaw is being exploited now",
+     "How severe the flaw itself is, not whether it is being exploited",
+     "That a patch is available",
+     "The attacker's name"
+    ],
+    "answer": "How severe the flaw itself is, not whether it is being exploited"
    }
   ],
   "credential-attacks": [
@@ -239,6 +459,56 @@
      "It works without a device"
     ],
     "answer": "It resists real-time phishing that relays one-time codes"
+   },
+   {
+    "q": "An adversary-in-the-middle phishing page relays the real sign-in. What does it steal that gets past ordinary MFA?",
+    "options": [
+     "The username",
+     "The session cookie issued after MFA",
+     "The user's photo",
+     "The browser history"
+    ],
+    "answer": "The session cookie issued after MFA"
+   },
+   {
+    "q": "Which technique dumps credentials from LSASS memory?",
+    "options": [
+     "T1003.001",
+     "T1566.002",
+     "T1486",
+     "T1021.001"
+    ],
+    "answer": "T1003.001"
+   },
+   {
+    "q": "Pass the hash lets an attacker…",
+    "options": [
+     "Guess passwords faster",
+     "Sign in using a stolen NTLM hash, without knowing the password",
+     "Read encrypted email",
+     "Disable MFA"
+    ],
+    "answer": "Sign in using a stolen NTLM hash, without knowing the password"
+   },
+   {
+    "q": "What does Windows event 4625 record?",
+    "options": [
+     "A successful logon",
+     "A failed logon",
+     "A new service",
+     "A cleared log"
+    ],
+    "answer": "A failed logon"
+   },
+   {
+    "q": "Why does password spraying often avoid account lockout?",
+    "options": [
+     "It uses only the correct password",
+     "It tries a few passwords per account, staying under the lockout threshold",
+     "Lockout does not exist",
+     "It only targets disabled accounts"
+    ],
+    "answer": "It tries a few passwords per account, staying under the lockout threshold"
    }
   ],
   "c2-and-lateral-movement": [
@@ -291,6 +561,56 @@
      "Hiding the IP address"
     ],
     "answer": "Persistence: running again after a reboot"
+   },
+   {
+    "q": "Windows event 7045 in the System log means…",
+    "options": [
+     "A user logged off",
+     "A new service was installed",
+     "The firewall started",
+     "A file was deleted"
+    ],
+    "answer": "A new service was installed"
+   },
+   {
+    "q": "Which of these is a persistence technique?",
+    "options": [
+     "Registry Run Keys / Startup Folder (T1547.001)",
+     "Network Service Discovery (T1046)",
+     "Data Encrypted for Impact (T1486)",
+     "Exfiltration to Cloud Storage (T1567.002)"
+    ],
+    "answer": "Registry Run Keys / Startup Folder (T1547.001)"
+   },
+   {
+    "q": "C2 that hides in long, random-looking subdomain lookups uses which protocol?",
+    "options": [
+     "SMTP",
+     "DNS (T1071.004)",
+     "FTP",
+     "NTP"
+    ],
+    "answer": "DNS (T1071.004)"
+   },
+   {
+    "q": "In a Windows 4624 logon event, logon type 10 means…",
+    "options": [
+     "A console logon at the keyboard",
+     "A remote interactive logon, such as RDP",
+     "A service account starting",
+     "A failed logon"
+    ],
+    "answer": "A remote interactive logon, such as RDP"
+   },
+   {
+    "q": "Why don't analysts require perfectly regular timing to call something beaconing?",
+    "options": [
+     "Beacons never repeat",
+     "Many C2 tools add random jitter to look less regular",
+     "Clocks are always wrong",
+     "Only humans beacon"
+    ],
+    "answer": "Many C2 tools add random jitter to look less regular"
    }
   ],
   "logs-and-detection": [
@@ -343,6 +663,56 @@
      "Anomalies are always attacks"
     ],
     "answer": "Unusual only means something relative to what is normal for that system and time"
+   },
+   {
+    "q": "Windows event 4688 records…",
+    "options": [
+     "A logon",
+     "A new process being created",
+     "A password change",
+     "A printer job"
+    ],
+    "answer": "A new process being created"
+   },
+   {
+    "q": "Event 1102 in the Security log means…",
+    "options": [
+     "A backup finished",
+     "The audit log was cleared",
+     "A user locked their screen",
+     "A service stopped"
+    ],
+    "answer": "The audit log was cleared"
+   },
+   {
+    "q": "Which Sysmon event ID shows one process opening another's memory, as credential dumpers do with LSASS?",
+    "options": [
+     "1",
+     "3",
+     "10",
+     "22"
+    ],
+    "answer": "10"
+   },
+   {
+    "q": "A detection's precision is…",
+    "options": [
+     "How fast it runs",
+     "The share of its alerts that turn out to be real attacks",
+     "How many rules you have",
+     "The size of its log"
+    ],
+    "answer": "The share of its alerts that turn out to be real attacks"
+   },
+   {
+    "q": "Why test a detection rule on benign data as well as attack data?",
+    "options": [
+     "To make it slower",
+     "To measure how often it fires on normal activity before it goes live",
+     "Benign data is easier to get",
+     "It is required by law"
+    ],
+    "answer": "To measure how often it fires on normal activity before it goes live"
    }
   ],
   "recovery-and-verification": [
@@ -395,6 +765,56 @@
      "Nothing; delete it"
     ],
     "answer": "Unknown; you don't know whether it restores"
+   },
+   {
+    "q": "The Recovery Point Objective (RPO) measures…",
+    "options": [
+     "How long a restore takes",
+     "How much data, in time, you can afford to lose",
+     "How many backups you keep",
+     "The cost of the backup system"
+    ],
+    "answer": "How much data, in time, you can afford to lose"
+   },
+   {
+    "q": "The Recovery Time Objective (RTO) measures…",
+    "options": [
+     "How long a service may be down before the impact is unacceptable",
+     "How old the backup is",
+     "How much storage is needed",
+     "The time of day backups run"
+    ],
+    "answer": "How long a service may be down before the impact is unacceptable"
+   },
+   {
+    "q": "After a domain compromise, why reset the krbtgt password twice?",
+    "options": [
+     "Once is not allowed",
+     "Tickets signed with the previous password are still accepted after one reset",
+     "To change the domain name",
+     "To unlock all accounts"
+    ],
+    "answer": "Tickets signed with the previous password are still accepted after one reset"
+   },
+   {
+    "q": "Why rebuild a compromised server from a known-good image instead of cleaning it?",
+    "options": [
+     "Cleaning is illegal",
+     "You cannot prove every persistence mechanism was removed",
+     "Images are always newer",
+     "Cleaning deletes the logs"
+    ],
+    "answer": "You cannot prove every persistence mechanism was removed"
+   },
+   {
+    "q": "Which do you restore first after a wide outage?",
+    "options": [
+     "The marketing website",
+     "Identity: domain controllers and the identity provider",
+     "Printers",
+     "Test servers"
+    ],
+    "answer": "Identity: domain controllers and the identity provider"
    }
   ],
   "capstone": [
@@ -477,6 +897,46 @@
      "A new server"
     ],
     "answer": "The rollback, the expected state afterwards, and approval proportionate to the risk"
+   },
+   {
+    "q": "At 03:00, a Security log is cleared (1102) and a new service appears (7045) on a server, under an admin account that never works at night. Best reading?",
+    "options": [
+     "Normal patching",
+     "An intruder hiding their tracks and setting up persistence",
+     "A failing disk",
+     "A printer driver update"
+    ],
+    "answer": "An intruder hiding their tracks and setting up persistence"
+   },
+   {
+    "q": "Customers receive invoices from your exact domain that you never sent. Your DMARC record says p=none. What should change?",
+    "options": [
+     "Nothing; DMARC is working",
+     "After confirming your real senders in SPF and DKIM, move DMARC to quarantine, then reject",
+     "Delete the DMARC record",
+     "Ask customers to ignore email"
+    ],
+    "answer": "After confirming your real senders in SPF and DKIM, move DMARC to quarantine, then reject"
+   },
+   {
+    "q": "A user approved an unexpected MFA prompt at 02:14; minutes later a mailbox rule forwards all mail outside. What do you do?",
+    "options": [
+     "Delete the rule only",
+     "Revoke sessions, remove the rule, reset the password and re-register MFA, then review sign-ins",
+     "Disable the user's phone",
+     "Wait for the user to wake up"
+    ],
+    "answer": "Revoke sessions, remove the rule, reset the password and re-register MFA, then review sign-ins"
+   },
+   {
+    "q": "A detection fires 400 times a day, and 2 alerts were real last month. Best step?",
+    "options": [
+     "Delete it",
+     "Measure what the false alerts have in common and tune the rule, keeping what caught the real ones",
+     "Send all 400 to the CEO",
+     "Ignore it"
+    ],
+    "answer": "Measure what the false alerts have in common and tune the rule, keeping what caught the real ones"
    }
   ]
  }
