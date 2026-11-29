@@ -914,6 +914,8 @@ export interface Verdict2 {
       evidence: string[];
     }[];
     plan: { order: number; action_id: string }[];
+    /** The route an experienced analyst takes, each step citing its events (RP-117). */
+    expert_path?: { do: string; entity_key: string | null; evidence: string[]; why: string }[];
     decoy: {
       statement: string;
       ruled_out_by: { id: string; summary: string; entity_key: string }[];

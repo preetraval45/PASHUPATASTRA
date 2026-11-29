@@ -503,6 +503,40 @@ def _grade(total: int) -> str:
     return "missed"
 
 
+def expert_path(incident: Incident, decoy, graph) -> list[dict[str, Any]]:
+    """The route an experienced analyst takes through this drill, step by step (RP-117).
+
+    Start at the first alert; open the entities whose evidence rules the plausible wrong answer out, in
+    the order it was observed; conclude; then take the plan's first step. Each step cites its events, so
+    the path is checkable against the logs a player could open (rule 1).
+    """
+    steps: list[dict[str, Any]] = []
+    alert = opening_alert(incident, graph)
+    if alert:
+        steps.append({"do": "Read the first alert", "entity_key": alert["entity_key"], "evidence": [alert["id"]],
+                      "why": "Start where the system started. The first alert is often not the most telling one."})
+    if decoy is not None:
+        held = decisive_entities(graph, set(decoy.contradicted_by))
+
+        def first_seen(item: tuple[str, list[str]]) -> str:
+            return min(str((graph.event(ref) or {}).get("occurred_at", "")) for ref in item[1])
+
+        for entity, refs in sorted(held.items(), key=first_seen):
+            summary = next(((graph.event(r) or {}).get("labels") or {}).get("summary", "") for r in refs)
+            steps.append({"do": f"Open {entity}", "entity_key": entity, "evidence": refs,
+                          "why": f"{summary[:1].upper()}{summary[1:]}. This is what rules out the reading that {decoy.statement[:1].lower()}{decoy.statement[1:]}"})
+    correct = _correct(incident)
+    if correct is not None:
+        steps.append({"do": "Conclude", "entity_key": None, "evidence": list(correct.evidence),
+                      "why": correct.statement})
+    if incident.plan:
+        first = incident.plan[0]
+        rollback = f", undone by {first.rollback_action_id}" if first.rollback_action_id else ""
+        steps.append({"do": f"Respond: {first.action_id}", "entity_key": None, "evidence": [],
+                      "why": f"The proportionate first step{rollback}. It still goes to Dharma for approval."})
+    return steps
+
+
 def reveal(incident: Incident, decoy, graph) -> dict[str, Any]:
     """The chain, the technique mapping, and why the decoy was wrong.
 
@@ -535,6 +569,7 @@ def reveal(incident: Incident, decoy, graph) -> dict[str, Any]:
         "plan": [
             {"order": step.order, "action_id": step.action_id} for step in incident.plan
         ],
+        "expert_path": expert_path(incident, decoy, graph),
         "decoy": (
             {
                 "statement": decoy.statement,

@@ -269,3 +269,21 @@ def test_investigating_an_entity_returns_its_evidence(scenario, graph) -> None:
     assert result["ok"] is True
     for event in result["events"]:
         assert event["id"] and event["at"]
+
+
+def test_the_breakdown_adds_up_to_the_score_the_server_gave(scenario, graph) -> None:
+    """RP-117: the numbers on the page are the server's own; the parts sum to the total, none above its cap."""
+    for choice in game.candidates(scenario):
+        for action in game.offered_actions(scenario)[:3]:
+            verdict = game.score(scenario, graph, choice["id"], action["id"], [])
+            parts = verdict["breakdown"]
+            assert sum(p["points"] for p in parts) == verdict["total"]
+            assert all(0 <= p["points"] <= p["of"] for p in parts)
+
+
+def test_the_expert_path_starts_at_the_alert_and_cites_what_rules_out_the_decoy(scenario, graph) -> None:
+    path = game.reveal(scenario, game._decoy(scenario), graph)["expert_path"]
+    assert path[0]["evidence"] == [game.opening_alert(scenario, graph)["id"]]
+    cited = {ref for step in path for ref in step["evidence"]}
+    assert set(game._decoy(scenario).contradicted_by) & cited
+    assert path[-1]["do"].startswith("Respond: ") and path[-1]["do"].endswith(scenario.plan[0].action_id)

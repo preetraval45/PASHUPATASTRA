@@ -431,6 +431,37 @@ function Marked({
         </ol>
       </Panel>
 
+      {answer.expert_path && answer.expert_path.length > 0 && (
+        <Panel title="The expert's path" aside="the route through the evidence">
+          <ol className="space-y-3">
+            {answer.expert_path.map((step, index) => (
+              <li key={index} className="flex gap-3">
+                <span aria-hidden="true" className="tnum w-5 shrink-0 text-right text-sm text-[rgb(var(--astra))]">
+                  {index + 1}
+                </span>
+                <div className="min-w-0">
+                  <p className="text-sm font-medium">{step.do}</p>
+                  <p className="mt-0.5 text-sm leading-relaxed text-[rgb(var(--muted))]">{step.why}</p>
+                  {step.evidence.length > 0 && (
+                    <p className="mt-1 flex flex-wrap gap-2">
+                      {step.evidence.map((ref) => (
+                        <Link
+                          key={ref}
+                          href={`/evidence/${encodeURIComponent(ref)}`}
+                          className="focusable mono rounded text-[11px] underline decoration-dotted underline-offset-2 hover:text-[rgb(var(--astra))]"
+                        >
+                          {ref}
+                        </Link>
+                      ))}
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Panel>
+      )}
+
       {/* The part worth having. Being told the right answer teaches less than
           being shown the specific observation that killed the answer you were
           drawn to. */}
