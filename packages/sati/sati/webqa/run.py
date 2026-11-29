@@ -13,7 +13,8 @@ Declared before any result: train on each set's train questions, test on each se
 questions (separate by construction). The metric is answer@1, the share of ALL test questions whose
 top-ranked passage contains a gold answer, so questions retrieval could not answer count as misses.
 Compared on the same questions against the hand-set score (`webread.heuristic`) and the source's own
-order. The ranker is served only if it beats the hand-set score on answer@1 on BOTH sets; otherwise
+order. A passage from a list, outline, history or disambiguation page is not an answer (`relabel`), for
+training and for scoring alike. The ranker is served only if it beats the hand-set score on answer@1 on BOTH sets; otherwise
 its export says so and the API keeps the hand-set score. (v0, NQ alone, beat it on NQ and lost on
 Sati AI's own dev questions.)
 """
@@ -135,6 +136,17 @@ def collect(items: list[dict], path: Path, workers: int = 1) -> list[dict]:
     return [done[it["q"]] for it in items if it["q"] in done]
 
 
+def relabel(rows: list[dict]) -> list[dict]:
+    """A passage is an answer only if it contains a gold answer AND is not from a list, outline, history or
+    disambiguation page (unless the question asked for one: the `meta` feature is then 0). Those pages often
+    mention the answer while answering nothing; v1, trained without this, quoted "Outline of the Solar System"
+    for "what is the largest planet?". Applied to cached rows, so no page is fetched again."""
+    for row in rows:
+        for c in row["candidates"]:
+            c["y"] = int(bool(c["y"]) and not (c["f"]["meta"] or c["f"]["refers"]))
+    return rows
+
+
 def matrix(rows: list[dict]):
     import numpy as np
 
@@ -209,8 +221,8 @@ def main() -> None:
             path = args.cache / f"{prefix}{split}-{args.seed}-{CACHE_VERSION}.jsonl"
             rows[split] += [{**row, "source": source} for row in collect(mine, path)]
     order = {it["q"]: i for i, it in enumerate(train_items)}
-    train_rows = sorted(rows["train"], key=lambda r: order[r["q"]])
-    test_rows = rows["test"]
+    train_rows = relabel(sorted(rows["train"], key=lambda r: order[r["q"]]))
+    test_rows = relabel(rows["test"])
 
     cut = int(len(train_rows) * 0.9)
     X, y, g = matrix(train_rows[:cut])
@@ -219,7 +231,7 @@ def main() -> None:
                         valid_sets=[lgb.Dataset(Xv, yv, group=gv)],
                         callbacks=[lgb.early_stopping(40, verbose=False)])
     model = {**trees.compact(booster.dump_model(num_iteration=booster.best_iteration), list(webread.FEATURES)),
-             "version": "brahmacharini-ranker-v1"}
+             "version": "brahmacharini-ranker-v2"}
     learned = webread.scorer(model)
 
     def evaluate(subset: list[dict]) -> dict:
@@ -242,7 +254,7 @@ def main() -> None:
     served = all(v["answer_at_1"]["ranker"]["rate"] > v["answer_at_1"]["heuristic"]["rate"]
                  for v in by_source.values())
     results = {
-        "model": "brahmacharini-ranker-v1",
+        "model": "brahmacharini-ranker-v2",
         "data": ("Natural Questions (open), CC BY-SA 3.0, and SQuAD 1.1, CC BY-SA 4.0, half each; passages "
                  "from Wikipedia (top six articles, the first two in full), CC BY-SA 4.0"),
         "train_questions": len(train_rows), "test_questions": len(test_rows),

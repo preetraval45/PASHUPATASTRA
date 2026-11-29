@@ -55,3 +55,10 @@ def test_the_trained_ranker_is_served_exactly() -> None:
     for row in X[:20]:
         served = score(dict(zip(webread.FEATURES, row, strict=True)))
         assert served == pytest.approx(booster.predict(row.reshape(1, -1), raw_score=True)[0], abs=1e-9)
+
+
+def test_a_meta_page_is_not_an_answer_even_when_it_mentions_one() -> None:
+    f = dict.fromkeys(webread.FEATURES, 0.0)
+    rows = [{"candidates": [{"f": {**f, "meta": 1.0}, "y": 1}, {"f": {**f, "refers": 1.0}, "y": 1},
+                            {"f": f, "y": 1}, {"f": f, "y": 0}]}]
+    assert [c["y"] for c in run.relabel(rows)[0]["candidates"]] == [0, 0, 1, 0]
