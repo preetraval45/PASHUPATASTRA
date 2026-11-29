@@ -39,12 +39,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "packages" / "core"))
 sys.path.insert(0, str(ROOT))
 
-from pashupatastra import diagnosis
-from pashupatastra.pib import load_corpus, report
+from pashupatastra import diagnosis  # noqa: E402
+from pashupatastra.pib import load_corpus, report  # noqa: E402
 
-from benchmark.harness.arms import Ablation
-from benchmark.harness.inject import UNSUPPORTED
-from benchmark.harness.run import ARM_NAMES
+from benchmark.harness.arms import Ablation  # noqa: E402
+from benchmark.harness.inject import UNSUPPORTED  # noqa: E402
+from benchmark.harness.run import ARM_NAMES  # noqa: E402
 
 if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8", "utf8"):
     sys.stdout = io.TextIOWrapper(

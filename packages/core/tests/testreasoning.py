@@ -31,7 +31,8 @@ from pashupatastra.reasoning import (
 )
 from pashupatastra.smriti import MemoryKind, MemoryRecord, Outcome, Smriti
 
-T0 = datetime(2026, 8, 17, 14, 0, 0).astimezone()
+# Anchored to today: Smriti forgets after 90 days of wall-clock time, so a fixed date ages out.
+T0 = (datetime.now().astimezone() - timedelta(days=1)).replace(hour=2, minute=0, second=0, microsecond=0)
 
 
 def an_event(

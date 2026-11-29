@@ -23,7 +23,8 @@ from pashupatastra.learning import (
 from pashupatastra.remediation import Disposition, Remediation
 from pashupatastra.smriti import MemoryKind, Smriti, Trust
 
-NOW = datetime(2026, 8, 18, 12, 0, 0).astimezone()
+# Anchored to today: Smriti forgets after 90 days of wall-clock time, so a fixed date ages out.
+NOW = (datetime.now().astimezone() - timedelta(days=1)).replace(hour=12, minute=0, second=0, microsecond=0)
 
 
 def an_action(base_risk: int = 10) -> ActionSpec:

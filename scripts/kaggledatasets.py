@@ -206,7 +206,7 @@ def kushmanda(out: Path, cache: Path) -> None:
           "this.` The split is by entity (technique, CVE, weakness), so test questions are about things unseen in "
           "training.\n\n**Task:** grounded generation with citation and abstention. Kushmanda (Sati's own 17M-"
           "parameter language model, trained from scratch) is tuned on the train split; on test it reaches ROUGE-L "
-          "0.938 on required actions and declines on 0.543 of unanswerable questions.\n\n" + MITRE +
+          "0.933 on required actions and declines on only 0.194 of unanswerable questions.\n\n" + MITRE +
           " CISA KEV and NVD are U.S. government works.",
           "other", ["computer science", "nlp", "question answering", "cybersecurity"],
           [{"path": "train.jsonl", "description": "Training pairs (JSON lines).",

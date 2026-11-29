@@ -303,28 +303,30 @@ architecture keeps the statistical detector as default
 
 **A small language model can answer from evidence, but not copy identifiers.**
 Kushmanda (16.9M parameters, trained from scratch) answers held-out questions
-from given passages:
+from given passages. After its retrain on a larger corpus (2 November 2026):
 
-- ROUGE-L 0.785 on definitions, 0.938 on required actions and 0.998 on
-  mitigations. A word-overlap baseline scores 0.683, 0.361 and 0.613.
-- It declines on 0.543 of questions no passage answers.
-- It returns a technique identifier exactly on only 0.528 of lookups, against
+- ROUGE-L 0.740 on definitions, 0.933 on required actions and 0.937 on
+  mitigations. A word-overlap baseline scores 0.714, 0.361 and 0.613.
+- It declines on only 0.194 of questions no passage answers.
+- It returns a technique identifier exactly on only 0.434 of lookups, against
   0.962 for word overlap ([kushmanda.md](models/kushmanda.md)).
 
 Constrained decoding (RP-44) allows only identifiers present in the evidence.
-It makes every output valid (1.000, against 0.993 free) and raises lookup exact
-match to 0.604, still below word overlap. On behaviour → technique it moves
-0.423 to 0.432 ([kushmanda-constrained.md](models/kushmanda-constrained.md)).
-It fixes the form of the answer, not the choice, so in serving the identifier
-comes from retrieval and the model writes around it.
+Measured on the earlier v2 weights, it makes every output valid (1.000, against
+0.993 free) and raises lookup exact match from 0.528 to 0.604, still below word
+overlap. On behaviour → technique it moves 0.423 to 0.432
+([kushmanda-constrained.md](models/kushmanda-constrained.md)). It fixes the form
+of the answer, not the choice, so in serving the identifier comes from retrieval
+and the model writes around it.
 
 Doubling the model to 34.1M parameters, with a corpus that adds GitHub
-Security Advisories, trades one failure for another. On the same held-out
-questions, lookup exact match rises to 0.717 and behaviour → technique to
-0.567, but the model declines on only 0.417 of unanswerable questions,
-against 0.543 ([kushmanda-v3.md](models/kushmanda-v3.md);
-[kushmanda.md](models/kushmanda.md)). The smaller model
-stays served, since declining is the property Sati depends on.
+Security Advisories, now does better on almost every measure: lookup exact
+match 0.717, behaviour → technique 0.567, definitions 0.827, and declining on
+0.417 of unanswerable questions ([kushmanda-v3.md](models/kushmanda-v3.md)).
+The smaller model was kept in service because it declined more often; after its
+retrain it declines less often, so that reason no longer holds. The two were
+scored on slightly different held-out questions, because the corpus changed
+between runs.
 
 **Simulating novelty did not anticipate it.** Chandraghanta's classifier
 was fused with its benign-only PCA detector, with the weight chosen by

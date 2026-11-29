@@ -49,36 +49,40 @@ a snapshot of the Kaggle GPU run of 26 October 2026, at commit `74cc4ee`.
 
 | Source | Documents |
 |---|---:|
-| NVD CVE descriptions (new in v2) | 343,686 |
+| NVD CVE descriptions (new in v2) | 375,380 |
 | ATT&CK procedure examples | 14,431 |
 | ATT&CK techniques | 3,652 |
-| CISA KEV | 1,686 |
+| CISA KEV | 1,696 |
 | CAPEC | 1,207 |
-| CWE | 917 |
-| This repository's docs | 282 |
+| CWE | 872 |
+| This repository's docs | 378 |
 
-After cleaning and MinHash deduplication: 365,861 documents, of which 18,410
-are held out by document. Instruction pairs number 22,608 for training and
+After cleaning and MinHash deduplication: 397,616 documents, of which 19,973
+are held out by document. Instruction pairs number 22,582 for training and
 1,462 for testing, held out **by entity**: every test question is about a
 technique, CVE or CWE that never appears in tuning.
 
 ## Metrics
 
-**Language modelling (held-out documents):** loss 2.1186, perplexity 8.32,
-0.756 bits per byte. Held-out loss was still falling at the last step. The
+**Language modelling (held-out documents):** loss 2.1126, perplexity 8.27,
+0.7544 bits per byte. Held-out loss was still falling at the last step. The
 corpus and held-out set differ from v1's, so the two perplexities are not
 comparable.
 
-**Answering from given passages (1,200 held-out questions):**
+**Answering from given passages (1,200 held-out questions).** These are the
+numbers of the retrain on 2 November 2026 (Kaggle run 41469038163), on a corpus
+that grew with the NVD feed. The earlier run's numbers are in git history; the
+retrain lowered declining on unanswerable questions and identifier lookup, and is
+what this card describes.
 
 | Question | Measure | Kushmanda v2 | Word-overlap baseline | Chance |
 |---|---|---:|---:|---:|
-| Define a technique, CWE or CVE | ROUGE-L | **0.785** | 0.683 | 0.321 |
-| What to do about a CVE | ROUGE-L | **0.938** | 0.361 | 0.258 |
-| Mitigations for a technique | ROUGE-L | **0.998** | 0.613 | 0.264 |
-| No passage holds the answer | declined | **0.543** | 0.000 | 0.000 |
-| Technique ID by name | exact match | 0.528 | **0.962** | 0.396 |
-| Behaviour → technique (3 candidates) | exact match | 0.423 | **0.690** | 0.305 |
+| Define a technique, CWE or CVE | ROUGE-L | **0.740** | 0.714 | 0.319 |
+| What to do about a CVE | ROUGE-L | **0.933** | 0.361 | 0.222 |
+| Mitigations for a technique | ROUGE-L | **0.937** | 0.613 | 0.264 |
+| No passage holds the answer | declined | **0.194** | 0.000 | 0.000 |
+| Technique ID by name | exact match | 0.434 | **0.962** | 0.396 |
+| Behaviour → technique (3 candidates) | exact match | 0.463 | **0.690** | 0.305 |
 
 ## What the numbers say
 
@@ -86,30 +90,30 @@ comparable.
   held-out entities, because it was asked to recall facts with no context.
   Answering from passages is a task a 17M-parameter model can learn.
 - **It writes answers well and copies identifiers badly.** On free-text
-  answers it beats the baseline by 0.1 to 0.6 ROUGE-L. On questions whose
-  answer is one ID, it is worse than simple word overlap. A model this small
-  does not reliably copy a 9-character string. So in Sati, an ID must be
-  verified against the cited passage, or taken from retrieval directly.
-- **Declining half the time is not enough on its own.** It declines on 54% of
-  unanswerable questions and wrongly declines on 0–13% of answerable ones,
-  depending on question type. The remaining 46% are fabricated answers, and
-  citation checking must catch them.
+  answers it beats the baseline on all three kinds, narrowly on definitions.
+  On questions whose answer is one ID, it is worse than simple word overlap.
+  A model this small does not reliably copy a 9-character string. So in Sati,
+  an ID must be verified against the cited passage, or taken from retrieval
+  directly.
+- **It rarely declines.** It declines on 0.194 of unanswerable questions;
+  most of the rest are fabricated answers, and citation checking must catch
+  them. The earlier run declined far more often; the retrain lost that.
 - **Constraining fixes the form, not the choice** ([kushmanda-constrained.md](../kushmanda-constrained.md)).
-  When decoding may only write an identifier from the passages, every output
-  is valid (1.000, against 0.993 free). Lookup exact match rises from 0.528 to
-  0.604, still far below word overlap's 0.962. Behaviour → technique barely
-  moves (0.423 to 0.432). The model's remaining errors are in choosing which
-  identifier, so in serving the identifier comes from retrieval.
-- **Twice the size copies identifiers better and declines less** ([kushmanda-v3.md](../kushmanda-v3.md)).
+  Measured on the earlier v2 weights: when decoding may only write an
+  identifier from the passages, every output is valid (1.000, against 0.993
+  free), and lookup exact match rises from 0.528 to 0.604, still far below word
+  overlap's 0.962. Behaviour → technique barely moves (0.423 to 0.432). The
+  remaining errors are in choosing which identifier, so in serving the
+  identifier comes from retrieval.
+- **v3 is now ahead on almost everything** ([kushmanda-v3.md](../kushmanda-v3.md)).
   v3 has 34.1M parameters and a corpus that adds GitHub Security Advisories.
-  On the same 1,200 held-out questions, it raises lookup exact match from
-  0.528 to 0.717 and behaviour → technique from 0.423 to 0.567. Definitions
-  rise from 0.785 to 0.827 ROUGE-L. But it declines on only 0.417 of
-  unanswerable questions, against 0.543, and loses a little on required
-  actions (0.896) and mitigations (0.946). It is still below word overlap on
-  identifiers (0.962 and 0.690). v2 stays served: declining when no passage
-  answers matters more in Sati than a better identifier, which comes from
-  retrieval anyway.
+  It scores lookup exact match 0.717, behaviour → technique 0.567, definitions
+  0.827, mitigations 0.946 and required actions 0.896, and declines on 0.417 of
+  unanswerable questions. v2 stayed served because it declined more often; after
+  its retrain it declines less often than v3, so that reason no longer holds.
+  v2 leads only on required actions. Which model to serve is the owner's
+  decision. The two were scored on held-out questions that differ slightly,
+  because the corpus changed between runs.
 
 ## Known limitations
 

@@ -287,8 +287,8 @@ print(f"word overlap picks the right passage: {sum(p == g for p, g in zip(picked
 print(f"share of questions that must be declined: {1 - sum(answerable) / len(test):.3f}")"""),
             ("markdown", "**Reading it:** picking the right passage is easy for word overlap; writing the answer, "
              "and knowing when to decline, is the task. Kushmanda (17M parameters, trained from scratch on this "
-             "data's train split) reaches ROUGE-L 0.938 on required actions and declines on 0.543 of unanswerable "
-             "questions, but copies exact identifiers worse than word overlap, so Sati takes identifiers from "
+             "data's train split) reaches ROUGE-L 0.933 on required actions but declines on only 0.194 of "
+             "unanswerable questions, and copies exact identifiers worse than word overlap, so Sati takes identifiers from "
              "retrieval and lets the model write around them."),
         ],
     },
