@@ -6,14 +6,14 @@
 
 | Retriever | Recall@1 | Recall@5 | Recall@10 | MRR |
 |---|---:|---:|---:|---:|
-| **Brahmacharini v0** | 0.614 | 0.802 | 0.854 | 0.699 |
-| bm25 | 0.268 | 0.478 | 0.580 | 0.372 |
-| tf-idf logistic regression | 0.646 | 0.832 | 0.869 | 0.730 |
-| **Brahmacharini v0 + TF-IDF classifier (fused)** | 0.673 | 0.859 | 0.896 | 0.758 |
-| hashing-embedder (Smriti today) | 0.120 | 0.226 | 0.283 | 0.177 |
-| **Served design (int8, training sources only)** | 0.556 | 0.735 | 0.797 | 0.638 |
-| **Served design + pruned TF-IDF classifier (fused)** | 0.650 | 0.847 | 0.887 | 0.738 |
+| **Brahmacharini v0** | 0.613 | 0.806 | 0.853 | 0.697 |
+| bm25 | 0.268 | 0.479 | 0.580 | 0.372 |
+| tf-idf logistic regression | 0.647 | 0.833 | 0.869 | 0.731 |
+| **Brahmacharini v0 + TF-IDF classifier (fused)** | 0.675 | 0.859 | 0.900 | 0.759 |
+| hashing-embedder (Smriti today) | 0.120 | 0.225 | 0.283 | 0.177 |
+| **Served design (int8, training sources only)** | 0.562 | 0.742 | 0.800 | 0.644 |
+| **Served design + pruned TF-IDF classifier (fused)** | 0.653 | 0.852 | 0.891 | 0.740 |
 
-Epochs chosen on validation sources: 10. Fusion weight on Brahmacharini, chosen on validation sources: 0.90. Served rows: the classifier keeps 400 int8 weights per technique (27,516 features in all); fusion weight 0.80, chosen on validation sources.
+Epochs chosen on validation sources: 10. Fusion weight on Brahmacharini, chosen on validation sources: 0.90. Served rows: the classifier keeps 400 int8 weights per technique (27,490 features in all); fusion weight 0.80, chosen on validation sources.
 
 Designed, written and trained by an AI assistant under the owner's direction ([adr/RealDataModels](../../adr/RealDataModels.md)). ATT&CK © MITRE, used under its royalty-free licence.

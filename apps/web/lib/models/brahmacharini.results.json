@@ -14,52 +14,52 @@
   "task": "rank all techniques for an observed behaviour",
   "test": {
     "brahmacharini-v0": {
-      "recall@1": 0.6144,
-      "recall@5": 0.802,
-      "recall@10": 0.8535,
-      "mrr": 0.6988,
+      "recall@1": 0.6126,
+      "recall@5": 0.806,
+      "recall@10": 0.8529,
+      "mrr": 0.6974,
       "n": 1727
     },
     "bm25": {
       "recall@1": 0.2681,
-      "recall@5": 0.4783,
-      "recall@10": 0.5802,
+      "recall@5": 0.4789,
+      "recall@10": 0.5796,
       "mrr": 0.3716,
       "n": 1727
     },
     "tf-idf logistic regression": {
-      "recall@1": 0.6462,
-      "recall@5": 0.8321,
+      "recall@1": 0.6474,
+      "recall@5": 0.8332,
       "recall@10": 0.8691,
-      "mrr": 0.7297,
+      "mrr": 0.7309,
       "n": 1727
     },
     "brahmacharini-v0 + tf-idf (fused)": {
-      "recall@1": 0.6734,
+      "recall@1": 0.6746,
       "recall@5": 0.8587,
-      "recall@10": 0.8964,
-      "mrr": 0.7578,
+      "recall@10": 0.9004,
+      "mrr": 0.759,
       "n": 1727
     },
     "hashing-embedder (Smriti today)": {
-      "recall@1": 0.1199,
-      "recall@5": 0.2264,
-      "recall@10": 0.2826,
-      "mrr": 0.1771,
+      "recall@1": 0.1204,
+      "recall@5": 0.2252,
+      "recall@10": 0.2831,
+      "mrr": 0.1773,
       "n": 1727
     },
     "served design (int8)": {
-      "recall@1": 0.5565,
-      "recall@5": 0.7354,
-      "recall@10": 0.7973,
-      "mrr": 0.6376,
+      "recall@1": 0.5617,
+      "recall@5": 0.7423,
+      "recall@10": 0.7997,
+      "mrr": 0.6439,
       "n": 1727
     },
     "served design + pruned tf-idf (fused)": {
-      "recall@1": 0.6497,
-      "recall@5": 0.8471,
-      "recall@10": 0.8871,
-      "mrr": 0.7379,
+      "recall@1": 0.6526,
+      "recall@5": 0.8518,
+      "recall@10": 0.8911,
+      "mrr": 0.7404,
       "n": 1727
     }
   },
@@ -68,69 +68,69 @@
   "served": {
     "fusion_weight_by_validation": 0.8,
     "weights_kept_per_technique": 400,
-    "vocabulary_kept": 27516
+    "vocabulary_kept": 27490
   },
   "curve": [
     {
       "epoch": 1,
-      "loss": 1.0324,
-      "val_mrr": 0.5916
+      "loss": 1.0325,
+      "val_mrr": 0.5911
     },
     {
       "epoch": 2,
-      "loss": 0.2029,
-      "val_mrr": 0.6551
+      "loss": 0.1984,
+      "val_mrr": 0.6539
     },
     {
       "epoch": 3,
-      "loss": 0.2745,
-      "val_mrr": 0.6911
+      "loss": 0.2744,
+      "val_mrr": 0.69
     },
     {
       "epoch": 4,
-      "loss": 0.0509,
-      "val_mrr": 0.6869
+      "loss": 0.0522,
+      "val_mrr": 0.6855
     },
     {
       "epoch": 5,
-      "loss": 0.0181,
-      "val_mrr": 0.6941
+      "loss": 0.0193,
+      "val_mrr": 0.6959
     },
     {
       "epoch": 6,
-      "loss": 0.0169,
-      "val_mrr": 0.7013
+      "loss": 0.0168,
+      "val_mrr": 0.6987
     },
     {
       "epoch": 7,
-      "loss": 0.006,
-      "val_mrr": 0.7011
+      "loss": 0.0061,
+      "val_mrr": 0.7019
     },
     {
       "epoch": 8,
       "loss": 0.0327,
-      "val_mrr": 0.7053
+      "val_mrr": 0.7034
     },
     {
       "epoch": 9,
-      "loss": 0.0349,
+      "loss": 0.0364,
       "val_mrr": 0.7062
     },
     {
       "epoch": 10,
-      "loss": 0.0031,
-      "val_mrr": 0.7098
+      "loss": 0.0033,
+      "val_mrr": 0.7094
     },
     {
       "epoch": 11,
-      "loss": 0.0032,
-      "val_mrr": 0.7067
+      "loss": 0.003,
+      "val_mrr": 0.7071
     },
     {
       "epoch": 12,
-      "loss": 0.0065,
-      "val_mrr": 0.6958
+      "loss": 0.0058,
+      "val_mrr": 0.6955
     }
   ],
-  "seconds": 929.9
+  "seconds": 872.1
 }
