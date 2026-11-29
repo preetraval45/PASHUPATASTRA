@@ -358,10 +358,10 @@ not first-seen templates.
   useful. Features describing where the incident is heading (the share of its
   peak left, minutes since the peak and since 3σ) move that only a little:
   0.110 confirmed at 0.025 premature, with the 3σ check.
-- Siddhidatri's fusion matched Shailaputri alone on F1 (0.537 against 0.539)
-  while raising false alarms from 3.8 to 47.8. Held to Shailaputri's
-  false-alarm rate on the training groups, it still reached 37.5 on unseen
-  machines, with F1 0.505
+- Siddhidatri's fusion matched Shailaputri alone on F1 (0.534 against 0.530)
+  while raising false alarms from 4.0 to 47.9. Held to Shailaputri's
+  false-alarm rate on the training groups, it still reached 37.6 on unseen
+  machines, with F1 0.503
   ([siddhidatri.md](models/siddhidatri.md)).
 
 Neither verdict closes an incident without a human.

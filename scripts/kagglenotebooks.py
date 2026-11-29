@@ -385,8 +385,8 @@ for held in sorted(d["group"].unique()):
     rows.append(row)
 pd.DataFrame(rows).round(3)"""),
             ("markdown", "**Reading it:** if fused AUC barely beats the learned detector alone, fusion buys little. "
-             "Siddhidatri matched Shailaputri's F1 (0.537 against 0.539) with far more false alarms (47.8 against "
-             "3.8 per 1000). A fusion that catches more at the same false-alarm rate would be a new result."),
+             "Siddhidatri matched Shailaputri's F1 (0.534 against 0.530) with far more false alarms (47.9 against "
+             "4.0 per 1000). A fusion that catches more at the same false-alarm rate would be a new result."),
         ],
     },
 }
