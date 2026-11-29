@@ -293,7 +293,7 @@ when the test days hold only attack families it never saw
 and the share of attacks caught from 0.294 to 0.448.
 
 **A learned detector can be both more accurate and quieter.** On 28 real
-servers from a held-out machine group, Shailaputri scores F1 0.556 with 4.6
+servers from a held-out machine group, Shailaputri scores F1 0.564 with 4.6
 false alarms per 1000 minutes, against 0.419 and 86.6 for per-machine PCA
 ([shailaputri-smd.md](models/shailaputri-smd.md)). On NAB, the five-seed
 spread is F1 0.430 [0.394, 0.474] with 24.3 false alarms per 1000 against 74.7

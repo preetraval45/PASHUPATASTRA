@@ -318,7 +318,7 @@ for held in sorted(d["group"].unique()):
                  "false alarms / 1000 normal minutes": 1000 * flag[te["anomaly"].values == 0].mean()})
 pd.DataFrame(rows).round(3)"""),
             ("markdown", "**Reading it:** these are per-minute scores. The project scores per anomaly *episode* "
-             "with lead time, where Shailaputri reaches F1 0.556 with 4.6 false alarms per 1000 minutes, against "
+             "with lead time, where Shailaputri reaches F1 0.564 with 4.6 false alarms per 1000 minutes, against "
              "0.419 and 86.6 for per-machine PCA."),
         ],
     },

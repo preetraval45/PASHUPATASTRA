@@ -257,7 +257,7 @@ def smd_sets(out: Path, cache: Path) -> None:
           "use only the past (each metric's robust deviation over several windows, aggregated across the server's 38 "
           "metrics), with the anomaly label. Hold out a machine **group** to test on servers never seen.\n\n**Task:** "
           "flag anomalous minutes. Shailaputri (Sati's metric detector), holding out each group in turn, scores F1 "
-          "0.556 with 4.6 false alarms per 1000 minutes, against 0.419 and 86.6 for per-machine PCA.\n\n" + licence_note,
+          "0.564 with 4.6 false alarms per 1000 minutes, against 0.419 and 86.6 for per-machine PCA.\n\n" + licence_note,
           "other", ["computer science", "time series analysis", "anomaly detection"],
           [{"path": "minutes.parquet", "description": "One row per server-minute.",
             "schema": {"fields": [field("machine", "Server id"), field("group", "machine-1, -2 or -3"),

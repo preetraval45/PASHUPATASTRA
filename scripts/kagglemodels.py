@@ -155,7 +155,7 @@ for form, title, subtitle, job, results in (
     ("shailaputri", "Shailaputri: Server Anomaly Detector", "Flags anomalous minutes across a server's metrics",
      "Flags the minutes a server behaves abnormally, from causal per-minute features aggregated across its "
      "metrics.",
-     "Each machine group held out in turn: F1 0.556 with 4.6 false alarms per 1000 minutes, against 0.419 and "
+     "Each machine group held out in turn: F1 0.564 with 4.6 false alarms per 1000 minutes, against 0.419 and "
      "86.6 for per-machine PCA."),
     ("mahagauri", "Mahagauri: Recovery Verifier", "Says when a server incident is really over",
      "Answers once a minute whether the server has recovered, and declares the incident over once recovery has "
