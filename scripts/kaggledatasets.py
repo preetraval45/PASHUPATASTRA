@@ -143,7 +143,7 @@ def brahmacharini(out: Path, cache: Path) -> None:
           "source**: every procedure about one group, malware or tool lands on one side, so the test set describes "
           "attackers never seen in training. The usual random split leaks each group's phrasing into the test.\n\n"
           "**Task:** given a behaviour, rank all techniques. Brahmacharini (Sati's retrieval model) reaches "
-          "Recall@1 0.614 and Recall@10 0.854 on the test split, against 0.268 and 0.580 for BM25.\n\n" + MITRE,
+          "Recall@1 0.613 and Recall@10 0.853 on the test split, against 0.268 and 0.580 for BM25.\n\n" + MITRE,
           "other", ["computer science", "nlp", "information retrieval", "cybersecurity"],
           [{"path": "behaviours.csv", "description": "One procedure example per row.",
             "schema": {"fields": [field("behaviour", "What the attacker did, in an analyst's words"),

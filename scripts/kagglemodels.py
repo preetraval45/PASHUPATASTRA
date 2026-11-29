@@ -81,8 +81,8 @@ MODELS = {
             "Trained contrastively (InfoNCE). Small enough to run in pure Python in a Lambda function.",
             "MITRE ATT&CK enterprise procedure examples, split by source; the served knowledge base holds ATT&CK, "
             "CAPEC and CISA KEV passages.",
-            "On attackers never seen in training: Recall@1 0.614, Recall@10 0.854, against 0.268 and 0.580 for "
-            "BM25. The served design (int8, smaller) reaches 0.556 alone and 0.650 fused with the TF-IDF "
+            "On attackers never seen in training: Recall@1 0.613, Recall@10 0.853, against 0.268 and 0.580 for "
+            "BM25. The served design (int8, smaller) reaches 0.562 alone and 0.653 fused with the TF-IDF "
             "classifier in technique_classifier.json, which is what answers 'which technique is this?'.", "Apache-2.0. ATT&CK content is © MITRE, used under its terms with attribution."),
         "usage": "# Model Format\nInt8 bag rows (`brahmacharini.bag`) with per-row scales and the projection "
                  "(`brahmacharini.json`); the knowledge base and its int8 vectors.\n\n# Model Usage\nHash the "

@@ -213,7 +213,7 @@ leaky = LogisticRegression(max_iter=2000, C=5).fit(vec.transform(ra["behaviour"]
 print(f"same classifier on a random split: {leaky.score(vec.transform(rb['behaviour']), rb['technique_id']):.3f}")"""),
             ("markdown", "**Reading it:** two honest surprises. First, the random split scores the same as the "
              "by-source split here, so for this classifier, a group's phrasing does not leak much. Second, this "
-             "simple TF-IDF + logistic regression classifier (about 0.65 recall@1) **beats Brahmacharini** (0.614), "
+             "simple TF-IDF + logistic regression classifier (about 0.65 recall@1) **beats Brahmacharini** (0.613), "
              "the project's dual encoder, on the same split. Brahmacharini's advantage is elsewhere: one vector "
              "space for behaviours, techniques and knowledge-base passages, so it also retrieves the passage Sati "
              "cites. The project now reports this baseline beside it."),

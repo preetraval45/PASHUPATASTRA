@@ -63,23 +63,23 @@ At test time, every procedure ranks all 706 techniques.
 
 | Retriever | Recall@1 | Recall@5 | Recall@10 | MRR |
 |---|---:|---:|---:|---:|
-| Brahmacharini v0 | 0.614 | 0.802 | 0.854 | 0.699 |
-| BM25 | 0.268 | 0.478 | 0.580 | 0.372 |
-| TF-IDF + logistic regression | 0.646 | 0.832 | 0.869 | 0.730 |
-| Brahmacharini v0 + TF-IDF classifier, fused | 0.673 | 0.859 | 0.896 | 0.758 |
-| Served design (int8, training sources only) | 0.556 | 0.735 | 0.797 | 0.638 |
-| Served design + TF-IDF classifier pruned to 400 int8 weights per technique, fused | 0.650 | 0.847 | 0.887 | 0.738 |
-| Hashing embedder (Smriti's previous retriever) | 0.120 | 0.226 | 0.283 | 0.177 |
+| Brahmacharini v0 | 0.613 | 0.806 | 0.853 | 0.697 |
+| BM25 | 0.268 | 0.479 | 0.580 | 0.372 |
+| TF-IDF + logistic regression | 0.647 | 0.833 | 0.869 | 0.731 |
+| Brahmacharini v0 + TF-IDF classifier, fused | 0.675 | 0.859 | 0.900 | 0.759 |
+| Served design (int8, training sources only) | 0.562 | 0.742 | 0.800 | 0.644 |
+| Served design + TF-IDF classifier pruned to 400 int8 weights per technique, fused | 0.653 | 0.852 | 0.891 | 0.740 |
+| Hashing embedder (Smriti's previous retriever) | 0.120 | 0.225 | 0.283 | 0.177 |
 
 ### The strongest simple baseline wins
 
 A TF-IDF model over word unigrams and bigrams, with a multinomial logistic
 regression across the techniques seen in training, beats Brahmacharini on
-every column: Recall@1 0.646 against 0.614, MRR 0.730 against 0.699. It was
+every column: Recall@1 0.647 against 0.613, MRR 0.731 against 0.697. It was
 added to the training run after the public Kaggle notebook found the same gap.
 Brahmacharini is still the served retriever because it embeds passages as well
 as techniques, and Sati AI's grounding needs that. The classifier only ranks
-techniques it saw in training. Fused, the two do better than either alone: each score is z-scored per query and the weight (0.90 on Brahmacharini) is chosen on the validation sources. The fused model reaches Recall@1 0.673 and MRR 0.758. Serving the fusion needs the classifier exported for the API without scikit-learn, which is an open task.
+techniques it saw in training. Fused, the two do better than either alone: each score is z-scored per query and the weight (0.90 on Brahmacharini) is chosen on the validation sources. The fused model reaches Recall@1 0.675 and MRR 0.759. Serving the fusion needs the classifier exported for the API without scikit-learn, which is an open task.
 
 ### A larger encoder did not help (v1, Kaggle run 2)
 
@@ -99,8 +99,8 @@ captures. v0 stays the served model, and v1 is kept as a negative result.
   negation is invisible: "did not use PowerShell" looks like "used PowerShell".
 - **The served model is smaller, and weaker alone.** The served design (2¹⁵
   buckets, 96 dimensions, int8), trained on the training sources only and
-  tested on the same split, reaches Recall@1 0.556 against v0's 0.614. Fused
-  with the pruned TF-IDF classifier it reaches 0.650, so the API answers
+  tested on the same split, reaches Recall@1 0.562 against v0's 0.613. Fused
+  with the pruned TF-IDF classifier it reaches 0.653, so the API answers
   "which technique is this?" from the fusion. Choosing the technique whose
   mitigations to list stays with retrieval: asked "how do we defend against
   ransomware encrypting our file shares?", the fusion put Network Share

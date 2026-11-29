@@ -335,8 +335,8 @@ def knowledge() -> Knowledge:
 
 def rank_techniques(text: str, query: list[float]) -> list[tuple[float, str]] | None:
     """Techniques ranked by Brahmacharini fused with its TF-IDF classifier, with the weight the
-    validation sources chose. Served alone the encoder ranks the right technique first for 0.556
-    of held-out behaviours; fused, 0.650 (brahmacharini.md). None when the classifier is not
+    validation sources chose. Served alone the encoder ranks the right technique first for 0.562
+    of held-out behaviours; fused, 0.653 (brahmacharini.md). None when the classifier is not
     exported, so the caller falls back to retrieval alone."""
     if not techniqueclassifier.available():
         return None

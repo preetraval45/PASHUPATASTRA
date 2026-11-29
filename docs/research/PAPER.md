@@ -375,14 +375,14 @@ Its epoch was chosen on validation sources, and validation MRR had levelled
 off by the end. With this little data, the small model is the one served.
 
 The strongest simple baseline is stronger still. TF-IDF features with a
-logistic regression over techniques reach Recall@1 0.646 and MRR 0.730 on the
-same queries, against Brahmacharini v0's 0.614 and 0.699
+logistic regression over techniques reach Recall@1 0.647 and MRR 0.731 on the
+same queries, against Brahmacharini v0's 0.613 and 0.697
 ([brahmacharini.md](models/brahmacharini.md)). Brahmacharini stays in service
 because it also retrieves the passages behind each answer, which a classifier
 cannot do. Its value as a technique classifier alone is not established.
 The two are complementary. Fused, with each score z-scored per query and the
-weight chosen on the validation sources, they reach Recall@1 0.673 and MRR
-0.758, better than either alone ([brahmacharini.md](models/brahmacharini.md)).
+weight chosen on the validation sources, they reach Recall@1 0.675 and MRR
+0.759, better than either alone ([brahmacharini.md](models/brahmacharini.md)).
 
 The same holds for Skandamata, the mitigation recommender. A one-vs-rest
 logistic regression on TF-IDF features reaches hit@1 0.827 and MRR 0.880,
@@ -471,9 +471,9 @@ training does not measure performance on a different register of input.
 The served retriever is smaller than the evaluated one, so it was measured
 too. The served design (int8, a quarter of the hash buckets), trained on the
 training sources and tested on the same held-out attackers, ranks the right
-technique first for 0.556 of behaviours, against 0.614 for the full model.
+technique first for 0.562 of behaviours, against 0.613 for the full model.
 Fused with the TF-IDF classifier pruned to 400 int8 weights per technique, it
-reaches 0.650 ([brahmacharini.md](models/brahmacharini.md)), and the API
+reaches 0.653 ([brahmacharini.md](models/brahmacharini.md)), and the API
 answers "which technique is this?" from it. It does not choose the technique
 whose defences are listed. Asked how to defend against ransomware encrypting
 file shares, it put Network Share Discovery first, where retrieval names Data
