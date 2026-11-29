@@ -3,15 +3,19 @@
     python -m sati.webqa.run --cache ../../.cache/webqa --out ../../results/brahmacharini-ranker \
         --export ../../services/api/app/sati_models
 
-Data: Natural Questions (open), real search questions with short answers, CC BY-SA 3.0. Each question
-is put through the served pipeline (`pashupatastra.webread`: Wikipedia, passages, features), and a
-passage is relevant when it contains a gold answer. LightGBM lambdarank learns the ordering.
+Data, two styles of question, half each: Natural Questions (open), terse real search queries
+(CC BY-SA 3.0), and SQuAD 1.1, questions written in full about Wikipedia articles (CC BY-SA 4.0), which
+is how people ask Sati AI. Each question is put through the served pipeline (`pashupatastra.webread`:
+Wikipedia, passages, features), and a passage is relevant when it contains a gold answer. LightGBM
+lambdarank learns the ordering.
 
-Declared before any result: train on NQ-open train questions, test on NQ-open validation questions
-(a separate set by construction). The metric is answer@1, the share of ALL test questions whose
+Declared before any result: train on each set's train questions, test on each set's validation
+questions (separate by construction). The metric is answer@1, the share of ALL test questions whose
 top-ranked passage contains a gold answer, so questions retrieval could not answer count as misses.
 Compared on the same questions against the hand-set score (`webread.heuristic`) and the source's own
-order. The ranker is exported for serving only if it beats the hand-set score on answer@1.
+order. The ranker is served only if it beats the hand-set score on answer@1 on BOTH sets; otherwise
+its export says so and the API keeps the hand-set score. (v0, NQ alone, beat it on NQ and lost on
+Sati AI's own dev questions.)
 """
 
 from __future__ import annotations
@@ -30,7 +34,10 @@ from pathlib import Path
 
 from pashupatastra import trees, webread
 
-NQ = "https://huggingface.co/api/datasets/google-research-datasets/nq_open/parquet/nq_open/{split}/0.parquet"
+SOURCES = {
+    "nq": "https://huggingface.co/api/datasets/google-research-datasets/nq_open/parquet/nq_open/{split}/0.parquet",
+    "squad": "https://huggingface.co/api/datasets/rajpurkar/squad/parquet/plain_text/{split}/0.parquet",
+}
 ROOT = Path(__file__).resolve().parents[4]
 PARAMS = {"objective": "lambdarank", "metric": "ndcg", "ndcg_eval_at": [1, 3], "num_leaves": 15,
           "learning_rate": 0.05, "min_data_in_leaf": 20, "feature_fraction": 0.9, "verbose": -1, "seed": 7,
@@ -50,17 +57,24 @@ def contains(passage: str, answers: list[str]) -> bool:
     return any(a and f" {a} " in body for a in (normalise(x) for x in answers))
 
 
-def questions(cache: Path, split: str) -> list[dict]:
+def questions(cache: Path, split: str, source: str = "nq") -> list[dict]:
     import pandas as pd
 
-    path = cache / f"nq-open-{split}.parquet"
+    path = cache / (f"nq-open-{split}.parquet" if source == "nq" else f"{source}-{split}.parquet")
     if not path.exists():
         cache.mkdir(parents=True, exist_ok=True)
-        request = urllib.request.Request(NQ.format(split=split), headers={"user-agent": webread.USER_AGENT})
+        url = SOURCES[source].format(split=split)
+        request = urllib.request.Request(url, headers={"user-agent": webread.USER_AGENT})
         with urllib.request.urlopen(request, timeout=120) as response:
             path.write_bytes(response.read())
     frame = pd.read_parquet(path)
-    return [{"q": q, "answers": list(a)} for q, a in zip(frame["question"], frame["answer"], strict=True)]
+    if source == "squad":
+        found: dict[str, list[str]] = {}
+        for q, a in zip(frame["question"], frame["answers"], strict=True):
+            found.setdefault(q.strip(), list(dict.fromkeys(a["text"])))
+        return [{"q": q, "answers": a, "source": source} for q, a in found.items()]
+    return [{"q": q, "answers": list(a), "source": source}
+            for q, a in zip(frame["question"], frame["answer"], strict=True)]
 
 
 def held_out_questions() -> set[str]:
@@ -179,13 +193,24 @@ def main() -> None:
 
     banned = held_out_questions()
     rng = random.Random(args.seed)
-    train_pool = [q for q in questions(args.cache, "train") if normalise(q["q"]) not in banned]
-    test_pool = [q for q in questions(args.cache, "validation") if normalise(q["q"]) not in banned]
-    train_items = rng.sample(train_pool, min(args.train, len(train_pool)))
-    test_items = rng.sample(test_pool, min(args.test, len(test_pool)))
+    train_items, test_items = [], []
+    for source in SOURCES:
+        train_pool = [q for q in questions(args.cache, "train", source) if normalise(q["q"]) not in banned]
+        test_pool = [q for q in questions(args.cache, "validation", source) if normalise(q["q"]) not in banned]
+        train_items += rng.sample(train_pool, min(args.train // len(SOURCES), len(train_pool)))
+        test_items += rng.sample(test_pool, min(args.test // len(SOURCES), len(test_pool)))
+    rng.shuffle(train_items)
     print(f"collecting {len(train_items)} train and {len(test_items)} test questions", flush=True)
-    train_rows = collect(train_items, args.cache / f"train-{args.seed}-{CACHE_VERSION}.jsonl")
-    test_rows = collect(test_items, args.cache / f"test-{args.seed}-{CACHE_VERSION}.jsonl")
+    rows: dict[str, list[dict]] = {"train": [], "test": []}
+    for split, items in (("train", train_items), ("test", test_items)):
+        for source in SOURCES:
+            mine = [it for it in items if it["source"] == source]
+            prefix = "" if source == "nq" else f"{source}-"
+            path = args.cache / f"{prefix}{split}-{args.seed}-{CACHE_VERSION}.jsonl"
+            rows[split] += [{**row, "source": source} for row in collect(mine, path)]
+    order = {it["q"]: i for i, it in enumerate(train_items)}
+    train_rows = sorted(rows["train"], key=lambda r: order[r["q"]])
+    test_rows = rows["test"]
 
     cut = int(len(train_rows) * 0.9)
     X, y, g = matrix(train_rows[:cut])
@@ -194,42 +219,51 @@ def main() -> None:
                         valid_sets=[lgb.Dataset(Xv, yv, group=gv)],
                         callbacks=[lgb.early_stopping(40, verbose=False)])
     model = {**trees.compact(booster.dump_model(num_iteration=booster.best_iteration), list(webread.FEATURES)),
-             "version": "brahmacharini-ranker-v0"}
-
+             "version": "brahmacharini-ranker-v1"}
     learned = webread.scorer(model)
-    arms = {
-        "ranker": answer_at_1(test_rows, learned),
-        "heuristic": answer_at_1(test_rows, webread.heuristic),
-        "source order": answer_at_1(test_rows, lambda f: -(f["doc_rank"] * 1000 + f["position"])),
-    }
-    ceiling = [int(any(c["y"] for c in r["candidates"])) for r in test_rows]
-    n = len(test_rows)
+
+    def evaluate(subset: list[dict]) -> dict:
+        n = len(subset)
+        arms = {
+            "ranker": answer_at_1(subset, learned),
+            "heuristic": answer_at_1(subset, webread.heuristic),
+            "source order": answer_at_1(subset, lambda f: -(f["doc_rank"] * 1000 + f["position"])),
+        }
+        ceiling = [int(any(c["y"] for c in r["candidates"])) for r in subset]
+        return {
+            "questions": n,
+            "answer_at_1": {k: {"rate": round(sum(v) / n, 4), "ci95": wilson(sum(v), n)} for k, v in arms.items()},
+            "ceiling": {"rate": round(sum(ceiling) / n, 4), "ci95": wilson(sum(ceiling), n),
+                        "meaning": "a candidate passage contains the answer at all"},
+            "ranker_vs_heuristic": sign_test(arms["ranker"], arms["heuristic"]),
+        }
+
+    by_source = {source: evaluate([r for r in test_rows if r["source"] == source]) for source in SOURCES}
+    served = all(v["answer_at_1"]["ranker"]["rate"] > v["answer_at_1"]["heuristic"]["rate"]
+                 for v in by_source.values())
     results = {
-        "model": "brahmacharini-ranker-v0",
-        "data": "Natural Questions (open), CC BY-SA 3.0; passages from Wikipedia introductions, CC BY-SA 4.0",
-        "train_questions": len(train_rows), "test_questions": n,
+        "model": "brahmacharini-ranker-v1",
+        "data": ("Natural Questions (open), CC BY-SA 3.0, and SQuAD 1.1, CC BY-SA 4.0, half each; passages "
+                 "from Wikipedia (top six articles, the first two in full), CC BY-SA 4.0"),
+        "train_questions": len(train_rows), "test_questions": len(test_rows),
         "not_fetched": {"train": len(train_items) - len(train_rows), "test": len(test_items) - len(test_rows)},
         "trained_on_questions": len(g), "best_iteration": booster.best_iteration,
-        "answer_at_1": {k: {"rate": round(sum(v) / n, 4), "ci95": wilson(sum(v), n)} for k, v in arms.items()},
-        "ceiling": {"rate": round(sum(ceiling) / n, 4), "ci95": wilson(sum(ceiling), n),
-                    "meaning": "a candidate passage contains the answer at all"},
-        "ranker_vs_heuristic": sign_test(arms["ranker"], arms["heuristic"]),
+        "by_source": by_source, "all": evaluate(test_rows),
         "importance": dict(sorted(zip(webread.FEATURES, (float(v) for v in booster.feature_importance("gain")),
                                       strict=True), key=lambda kv: -kv[1])),
-        "params": PARAMS, "seed": args.seed,
+        "params": PARAMS, "seed": args.seed, "served": served,
     }
-    served = results["answer_at_1"]["ranker"]["rate"] > results["answer_at_1"]["heuristic"]["rate"]
-    results["served"] = served
+    model["served"] = served
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     (args.out / "model.json").write_text(json.dumps(model), encoding="utf-8")
-    print(json.dumps({k: results[k] for k in ("answer_at_1", "ceiling", "ranker_vs_heuristic", "served")}, indent=2))
-    if args.export and served:
+    print(json.dumps({"by_source": by_source, "served": served}, indent=2))
+    if args.export:
+        # Written either way: an export marked not served makes the API keep the hand-set score, so an
+        # earlier ranker cannot stay in service after a newer one failed the bar.
         args.export.mkdir(parents=True, exist_ok=True)
         (args.export / "brahmacharini_ranker.json").write_text(json.dumps(model), encoding="utf-8")
-        print(f"exported to {args.export / 'brahmacharini_ranker.json'}")
-    elif args.export:
-        print("not exported: the ranker did not beat the hand-set score", file=sys.stderr)
+        print(f"exported (served: {served}) to {args.export / 'brahmacharini_ranker.json'}", file=sys.stderr)
 
 
 if __name__ == "__main__":

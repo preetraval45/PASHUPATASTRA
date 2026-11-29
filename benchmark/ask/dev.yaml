@@ -35,3 +35,6 @@ questions:
   - {q: "What is a mitochondrion?", accept: ["organelle", "cell"], topic: general}
   - {q: "What is the distance from the Earth to the Sun?", accept: ["149", "150 million", "93 million", "astronomical unit"], topic: general}
   - {q: "What is Mars?", accept: ["planet"], topic: general}
+  - {q: "What does a GPU do?", accept: ["graphics", "parallel", "image"], topic: general}
+  - {q: "What is the largest bone in the human body?", accept: ["femur"], topic: general}
+  - {q: "What is the softest metal?", accept: ["caesium", "cesium", "lithium", "potassium"], topic: general}

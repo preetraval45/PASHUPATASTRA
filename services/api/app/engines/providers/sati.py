@@ -239,6 +239,7 @@ class Knowledge:
 
     def __init__(self, folder: Path = MODELS) -> None:
         self.passages = json.loads((folder / "knowledge.json").read_text(encoding="utf-8"))
+        self._by_id = {p["id"]: p for p in self.passages}
         raw = (folder / "knowledge.vec").read_bytes()
         count, dim = struct.unpack_from("<II", raw, 0)
         scales = struct.unpack_from(f"<{count}f", raw, 8)
@@ -280,8 +281,6 @@ class Knowledge:
         return next((p for p in self.passages if p["kind"] == "technique" and p["id"] == attack_id), None)
 
     def passage(self, pid: str) -> dict | None:
-        if not hasattr(self, "_by_id"):
-            self._by_id = {p["id"]: p for p in self.passages}
         return self._by_id.get(pid)
 
     def capec_mitigations(self, capec_id: str) -> list[dict]:
@@ -665,7 +664,7 @@ class SatiProvider:
             exact = next((h for h in wider if h[0] >= ANSWERABLE and h[1]["title"].lower() == asked), None)
         if exact is not None:
             hits = [exact] + [h for h in hits if h[1]["id"] != exact[1]["id"]]
-        score, best = hits[0]
+        _score, best = hits[0]
         if not known and exact is None and (found := self._from_web(question, against=best)) is not None:
             return found
         lines = [f"**{best['title']}** ({best['id']})", "", first_sentences(best["text"], 520)]
@@ -723,8 +722,11 @@ class SatiProvider:
         best = matches[0]
         if against is not None:
             asked = web.query_terms(question)
-            kb = sum(web.quality(asked, against["title"], against["text"]))
-            if best.coverage + best.title_fit <= kb:
+            kb_coverage, kb_title = web.quality(asked, against["title"], against["text"])
+            ours, theirs = kb_coverage + kb_title, best.coverage + best.title_fit
+            # A tie goes to the knowledge base only when its entry is named for what was asked: "what does
+            # a CPU do?" tied a CAPEC pattern that mentions CPU exhaustion with the CPU's own article.
+            if ours > theirs or (ours == theirs and kb_title > 0):
                 return None
         lines = [f"**{best.doc.title}**", "", first_sentences(best.text, 600)]
         others = [m.doc for m in matches[1:] if m.doc.url != best.doc.url and m.score >= best.score * 0.8]
@@ -810,6 +812,7 @@ class SatiProvider:
             return first_sentences(" ".join(e.content.split()), 240)
 
         chosen: list = []
+        lead = ""
         if self._wants_mitigations(question):
             # Skandamata reads the incident's own account of what the attacker did.
             basis = by("hypothesis")[:1] + by("causal_chain")

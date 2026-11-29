@@ -38,6 +38,9 @@ from pashupatastra.webread import (  # noqa: F401  (re-exported for the provider
 )
 from pashupatastra.webread import get as _get
 
+__all__ = ["Document", "Match", "Unreachable", "candidates", "fetch", "page_text", "public", "quality",
+           "query_terms", "rank", "ranker", "scorer", "searxng", "subject", "wikipedia"]
+
 RANKER = Path(__file__).resolve().parents[2] / "sati_models" / "brahmacharini_ranker.json"
 
 
@@ -146,7 +149,11 @@ def _fetch(question: str, sources: tuple[str, ...], search_url: str | None) -> t
 
 @lru_cache
 def ranker() -> dict | None:
-    return json.loads(RANKER.read_text(encoding="utf-8")) if RANKER.exists() else None
+    """The trained ranker, unless its training job judged it not good enough to serve."""
+    if not RANKER.exists():
+        return None
+    model = json.loads(RANKER.read_text(encoding="utf-8"))
+    return model if model.get("served", True) else None
 
 
 @dataclass(frozen=True)
