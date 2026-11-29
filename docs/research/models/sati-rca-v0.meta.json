@@ -1,6 +1,6 @@
 {
   "model": "sati-rca-v0",
-  "sha256": "5cff5f7588cbf46f29fba219e7f0f3bacab0c7ac5e7be7e93d17f4ded2046dff",
+  "sha256": "dd7cf37d608b424d31353e980649e5e9160b88288af4f398c81608d6472c6b3b",
   "features": [
     "n_series",
     "shift_cpu",
@@ -41,8 +41,8 @@
       "RE2"
     ],
     "cases": 645,
-    "dataset_revision": "afeacb11bcc94dadfd1c8f483ee4377b2b8b614e"
+    "dataset_revision": "8b6c06a7a15bcecdbf70b611a13b789c5925dc17"
   },
   "lightgbm": "4.7.0",
-  "python": "3.12.15"
+  "python": "3.12.16"
 }
