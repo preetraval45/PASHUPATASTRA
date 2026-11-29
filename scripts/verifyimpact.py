@@ -122,6 +122,7 @@ def main() -> int:
             cwd=ROOT,
             capture_output=True,
             text=True,
+            check=False,
         )
         if result.returncode != 0:
             failures.append(f"milestones: {result.stdout.strip() or 'the committed file is stale'}")

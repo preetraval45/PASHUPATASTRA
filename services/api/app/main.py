@@ -58,7 +58,7 @@ def _seed_demo() -> None:
     graph, store = GraphStore(), entitystore()
 
     seeded = getattr(store, "seeded", None)
-    if seeded is not None and seeded():
+    if callable(seeded) and seeded():  # pylint: disable=not-callable
         return
 
     if settings.action_domain is not ActionDomain.SECURITY:

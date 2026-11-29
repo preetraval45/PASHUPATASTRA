@@ -59,7 +59,7 @@ def main() -> int:
 
     # --- the route refuses what it must ---------------------------------------
     for key in ("account:j.rivera", "host:ws-0148", "ws-0148"):
-        status, body = get(args.api, f"/intel/indicator/{key}")
+        status, _body = get(args.api, f"/intel/indicator/{key}")
         if status != 422:
             failures.append(f"{key}: looked up rather than refused ({status})")
     status, miss = get(args.api, f"/intel/indicator/{UNREPORTED}")
@@ -99,7 +99,7 @@ def main() -> int:
 
         # --- nothing that is not an indicator is offered as one ----------------
         for value in set(values):
-            status, body = get(args.api, f"/intel/indicator/{value}")
+            status, _body = get(args.api, f"/intel/indicator/{value}")
             if status == 422:
                 failures.append(f"the page offers {value!r}, which the route refuses")
 

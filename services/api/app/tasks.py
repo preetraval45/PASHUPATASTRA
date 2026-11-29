@@ -45,7 +45,7 @@ def warm() -> dict[str, object]:
 
     store = entitystore()
     reader = getattr(store, "recent_events", None)
-    primed = len(reader(limit=1)) if reader else 0
+    primed = len(reader(limit=1)) if callable(reader) else 0
     backend = durable()
     beat = getattr(backend, "heartbeat", None)
     beats = beat(datetime.now(UTC).date().isoformat()) if beat else None

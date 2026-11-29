@@ -21,7 +21,7 @@ from pathlib import Path
 
 import numpy as np
 
-from sati.sources.nab import _fetch, revision  # noqa: F401 — revision is re-exported for callers
+from sati.sources.nab import _fetch, revision  # noqa: F401  # pylint: disable=unused-import
 
 REPO = "NetManAIOps/OmniAnomaly"
 BASE = "ServerMachineDataset"

@@ -55,7 +55,7 @@ def score_series(name: str, values: list[float], ranges: list[tuple[int, int]]) 
         "family": name.split("/")[0],
         "samples": len(values),
         "episodes": len(ranges),
-        "period": auto.period if auto else None,
+        "period": getattr(auto, "period", None),
         "caught": {label: s.caught_episodes for label, s in scores.items()},
         "rows": {label: {m: s.row()[m] for m in METRICS} for label, s in scores.items()},
     }

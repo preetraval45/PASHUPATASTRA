@@ -175,6 +175,7 @@ def commit() -> str | None:
             capture_output=True,
             text=True,
             timeout=10,
+            check=False,
         )
         return out.stdout.strip() or None if out.returncode == 0 else None
     except (OSError, subprocess.SubprocessError):

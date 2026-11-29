@@ -79,7 +79,7 @@ class Engine:
         # Causal: query at absolute position start+j sees keys 0..start+j.
         mask = np.arange(total)[None, :] > (start + np.arange(t))[:, None]
         scores = np.where(mask[None], -np.inf, scores)
-        scores = np.exp(scores - scores.max(-1, keepdims=True))
+        scores = np.exp(scores - np.max(scores, axis=-1, keepdims=True))
         att = (scores / scores.sum(-1, keepdims=True)) @ v
         x = x + att.transpose(1, 0, 2).reshape(t, c) @ w[f"blocks.{i}.attn.out.weight"].T
         m = _rms(x, w[f"blocks.{i}.norm2.weight"])

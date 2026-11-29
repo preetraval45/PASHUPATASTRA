@@ -1115,7 +1115,7 @@ def intel(limit: int = 50, source: str | None = None) -> dict[str, object]:
 
     store = entitystore()
     reader = getattr(store, "recent_events", None)
-    entries = reader(sources=sources, limit=min(limit, 200)) if reader else []
+    entries = reader(sources=sources, limit=min(limit, 200)) if callable(reader) else []
     groups = group(entries)
 
     return {
@@ -1196,7 +1196,7 @@ def search_index(advisories: int = 40) -> dict[str, object]:
     reader = getattr(store, "recent_events", None)
     from ..feeds.ingest import FEEDS
 
-    entries = reader(sources=sorted(FEEDS), limit=advisories * 2) if reader else []
+    entries = reader(sources=sorted(FEEDS), limit=advisories * 2) if callable(reader) else []
     for entry in defang_record(group(entries))[:advisories]:
         items.append(
             {
@@ -1859,7 +1859,7 @@ def usage() -> dict[str, object]:
     exactly that and compares. Reported, not enforced: the provider enforces
     its own limit and a 429 already reaches the visitor as a plain sentence.
     """
-    from datetime import UTC, timedelta
+    from datetime import timedelta
 
     from ..usage import WINDOW_DAYS, roll_up
 

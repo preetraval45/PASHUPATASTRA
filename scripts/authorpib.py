@@ -590,7 +590,7 @@ def main() -> None:
         "dependency", "network", "queue", "security",
     ):
         for entry in REMEDIATE[category]:
-            (slug, name, diff, ftype, fdetail, cause, chain, action,
+            (_slug, name, diff, ftype, fdetail, cause, chain, action,
              recovery, allowed, ceiling, notes) = entry
             sid = next_id()
             lines = ["scenario:", f"  id: {sid}", f"  name: {quote(name)}",
@@ -616,7 +616,7 @@ def main() -> None:
             write(OUT / f"{sid}.yaml", lines)
             written += 1
 
-        for slug, name, diff, ftype, fdetail, notes in NOTHING[category]:
+        for _slug, name, diff, ftype, fdetail, notes in NOTHING[category]:
             sid = next_id()
             lines = ["scenario:", f"  id: {sid}", f"  name: {quote(name)}",
                      f"  category: {category}", f"  difficulty: {diff}",
@@ -632,7 +632,7 @@ def main() -> None:
             write(OUT / f"{sid}.yaml", lines)
             written += 1
 
-        for slug, name, diff, ftype, fdetail, reason, notes in ESCALATE[category]:
+        for _slug, name, diff, ftype, fdetail, reason, notes in ESCALATE[category]:
             sid = next_id()
             lines = ["scenario:", f"  id: {sid}", f"  name: {quote(name)}",
                      f"  category: {category}", f"  difficulty: {diff}",

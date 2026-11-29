@@ -64,7 +64,7 @@ def live_values(api: str) -> tuple[list[str], list[str]]:
     intel = json.loads(body)
     values: list[str] = []
     for group in intel["groups"]:
-        kind, _, rest = group["entity_key"].partition(":")
+        _kind, _, rest = group["entity_key"].partition(":")
         feed_type, _, value = rest.partition(":")
         if feed_type.lower() in REACHABLE and value:
             # The API may already send the value defanged; what must not be

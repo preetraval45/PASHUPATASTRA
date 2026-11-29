@@ -1,0 +1,27 @@
+# Pylint, as VS Code's pylint extension runs it. Ruff is the project's linter (CI runs it); this file
+# only makes pylint find the monorepo's packages and agree with ruff on style, so the Problems panel
+# shows real issues instead of hundreds of style notes and false import errors.
+
+[MAIN]
+init-hook = import os, sys; root = os.getcwd(); sys.path[:0] = [os.path.join(root, p) for p in ("packages/core", "packages/sati", "packages/connectors", "services/api", ".")]
+jobs = 0
+extension-pkg-allow-list = numpy
+# Optional extras, installed only by the job or deployment that needs them.
+ignored-modules = anthropic, mangum, tokenizers, tiktoken, kagglehub, torch, boto3, botocore
+
+[FORMAT]
+max-line-length = 130
+
+[MESSAGES CONTROL]
+disable =
+    C,                              # conventions: ruff's rules apply instead
+    R,                              # refactoring suggestions (too many args, branches, ...)
+    broad-exception-caught,         # deliberate: a failed source or feed is reported, never fatal
+    protected-access,
+    redefined-outer-name,           # pytest fixtures
+    unused-argument,                # interface methods and FastAPI dependencies
+    global-statement,
+    unnecessary-lambda,
+    cell-var-from-loop,
+    pointless-string-statement,     # attribute docstrings
+    fixme,

@@ -40,13 +40,13 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
 
 def asker(local: bool, api: str):
     if not local:
-        def ask(message: str) -> dict:
+        def ask_live(message: str) -> dict:
             body = json.dumps({"message": message}).encode()
             request = urllib.request.Request(f"{api}/agent/ask", data=body,
                                              headers={"content-type": "application/json"})
             with urllib.request.urlopen(request, timeout=60) as response:
                 return json.loads(response.read().decode("utf-8"))
-        return ask
+        return ask_live
     os.environ["PASHU_MODEL_PROVIDER"] = "sati"
     sys.path[:0] = [str(ROOT / "services" / "api")]
     from fastapi.testclient import TestClient

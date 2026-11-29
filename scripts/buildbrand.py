@@ -166,7 +166,7 @@ def social_card(lockup: Image.Image) -> Image.Image:
     # them put the tagline through the middle of the spear.
     width = 720
     height = round(width * lockup.size[1] / lockup.size[0])
-    art = lockup.resize((width, height), Image.LANCZOS)
+    art = lockup.resize((width, height), Image.Resampling.LANCZOS)
 
     block = height + 34 + 30 + 30 + 3          # art, gap, text, gap, rule
     top = (OG_SIZE[1] - block) // 2
@@ -205,7 +205,7 @@ def on_ground(spear: Image.Image, size: int, safe: float) -> Image.Image:
     corner."""
     canvas = Image.new("RGBA", (size, size), (*GROUND, 255))
     inner = round(size * safe)
-    art = spear.resize((inner, inner), Image.LANCZOS)
+    art = spear.resize((inner, inner), Image.Resampling.LANCZOS)
     canvas.alpha_composite(art, ((size - inner) // 2, (size - inner) // 2))
     return canvas
 
@@ -223,11 +223,10 @@ squircle and rounded-square launchers (Samsung's among them) show all of it with
 
 def adaptive_background(size: int) -> Image.Image:
     """The page's ground, lit from behind the spear's head by a soft accent glow."""
-    from PIL import ImageDraw as _Draw
 
     base = Image.new("RGBA", (size, size), (*GROUND, 255))
     glow = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    draw = _Draw.Draw(glow)
+    draw = ImageDraw.Draw(glow)
     teal = (47, 163, 160)
     for i in range(48, 0, -1):
         r = size * 0.62 * i / 48
@@ -237,7 +236,7 @@ def adaptive_background(size: int) -> Image.Image:
     base.alpha_composite(glow.filter(ImageFilter.GaussianBlur(size * 0.04)))
     # A faint diagonal sheen, so the tile does not read as a flat swatch.
     sheen = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    _Draw.Draw(sheen).polygon([(0, 0), (size * 0.55, 0), (0, size * 0.55)], fill=(255, 255, 255, 10))
+    ImageDraw.Draw(sheen).polygon([(0, 0), (size * 0.55, 0), (0, size * 0.55)], fill=(255, 255, 255, 10))
     base.alpha_composite(sheen.filter(ImageFilter.GaussianBlur(size * 0.06)))
     return base
 
@@ -245,7 +244,7 @@ def adaptive_background(size: int) -> Image.Image:
 def adaptive_foreground(spear: Image.Image, size: int) -> Image.Image:
     canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     inner = round(size * SPEAR_SHARE)
-    art = spear.resize((inner, inner), Image.LANCZOS)
+    art = spear.resize((inner, inner), Image.Resampling.LANCZOS)
     # A soft shadow under the spear lifts it off the background.
     shadow = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     silhouette = Image.new("RGBA", art.size, (0, 0, 0, 150))
@@ -267,7 +266,7 @@ def adaptive_monochrome(spear: Image.Image, size: int) -> Image.Image:
     """Android 13 themed icons: one colour, shape from alpha only."""
     canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     inner = round(size * SPEAR_SHARE)
-    alpha = spear.resize((inner, inner), Image.LANCZOS).split()[3]
+    alpha = spear.resize((inner, inner), Image.Resampling.LANCZOS).split()[3]
     white = Image.new("RGBA", (inner, inner), (255, 255, 255, 255))
     white.putalpha(alpha)
     canvas.alpha_composite(white, ((size - inner) // 2, (size - inner) // 2))
@@ -291,7 +290,7 @@ def android_adaptive(spear: Image.Image) -> None:
         flat = back.copy()
         flat.alpha_composite(fore)
         crop = round(size * 18 / 108)
-        flat = flat.crop((crop, crop, size - crop, size - crop)).resize((legacy_size, legacy_size), Image.LANCZOS)
+        flat = flat.crop((crop, crop, size - crop, size - crop)).resize((legacy_size, legacy_size), Image.Resampling.LANCZOS)
         mask = Image.new("L", flat.size, 0)
         ImageDraw.Draw(mask).rounded_rectangle((0, 0, *flat.size), radius=legacy_size * 0.22, fill=255)
         flat.putalpha(mask)
@@ -320,7 +319,7 @@ def android_adaptive(spear: Image.Image) -> None:
 
 def app_icons(spear: Image.Image) -> None:
     """Icons for installing the site: the manifest's 192 and maskable 512, and the Android launcher set."""
-    spear.resize((192, 192), Image.LANCZOS).save(ICON_192, "PNG", optimize=True)
+    spear.resize((192, 192), Image.Resampling.LANCZOS).save(ICON_192, "PNG", optimize=True)
     on_ground(spear, 512, 0.72).save(MASKABLE, "PNG", optimize=True)
     print(f"{ICON_192.name:18} 192x192")
     print(f"{MASKABLE.name:18} 512x512, artwork in the central 72%")
@@ -341,7 +340,7 @@ def store_graphics(lockup: Image.Image, spear: Image.Image) -> None:
     draw = ImageDraw.Draw(card)
     width = 640
     height = round(width * lockup.size[1] / lockup.size[0])
-    art = lockup.resize((width, height), Image.LANCZOS)
+    art = lockup.resize((width, height), Image.Resampling.LANCZOS)
     block = height + 28 + 26 + 26 + 3
     top = (FEATURE_SIZE[1] - block) // 2
     card.paste(art, ((FEATURE_SIZE[0] - width) // 2, top), art)
@@ -368,8 +367,8 @@ def main() -> int:
           f"(from {LOCKUP_SOURCE.stat().st_size // 1024} KB)")
 
     spear = square(Image.open(SPEAR_SOURCE))
-    spear.resize((ICON_SIZE, ICON_SIZE), Image.LANCZOS).save(ICON_OUT, "PNG", optimize=True)
-    spear.resize((APPLE_ICON_SIZE, APPLE_ICON_SIZE), Image.LANCZOS).save(
+    spear.resize((ICON_SIZE, ICON_SIZE), Image.Resampling.LANCZOS).save(ICON_OUT, "PNG", optimize=True)
+    spear.resize((APPLE_ICON_SIZE, APPLE_ICON_SIZE), Image.Resampling.LANCZOS).save(
         APPLE_ICON_OUT, "PNG", optimize=True
     )
     print(f"{ICON_OUT.name:18} {ICON_SIZE}x{ICON_SIZE}")
@@ -377,9 +376,9 @@ def main() -> int:
 
     # Google Search reads a square favicon of at least 48px from a stable URL.
     # These are the sizes it and older browsers actually look for.
-    spear.resize((48, 48), Image.LANCZOS).save(FAVICON_48, "PNG", optimize=True)
-    spear.resize((96, 96), Image.LANCZOS).save(FAVICON_96, "PNG", optimize=True)
-    spear.resize((256, 256), Image.LANCZOS).save(FAVICON_ICO, "ICO", sizes=ICO_SIZES)
+    spear.resize((48, 48), Image.Resampling.LANCZOS).save(FAVICON_48, "PNG", optimize=True)
+    spear.resize((96, 96), Image.Resampling.LANCZOS).save(FAVICON_96, "PNG", optimize=True)
+    spear.resize((256, 256), Image.Resampling.LANCZOS).save(FAVICON_ICO, "ICO", sizes=ICO_SIZES)
     print(f"{FAVICON_48.name:18} 48x48")
     print(f"{FAVICON_96.name:18} 96x96")
     print(f"{FAVICON_ICO.name:18} {', '.join(f'{w}x{h}' for w, h in ICO_SIZES)}")

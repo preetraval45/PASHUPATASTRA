@@ -45,7 +45,7 @@ THEMES = ["dark", "light"]
 
 # Returns [{selector, color, background, ratio, size, bold, text}] for every
 # text-bearing element on the page.
-MEASURE = """
+MEASURE = r"""
 () => {
   const parse = (c) => {
     const m = c.match(/[\\d.]+/g);

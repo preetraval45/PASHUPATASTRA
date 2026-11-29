@@ -1,0 +1,7 @@
+{
+  "extraPaths": ["packages/core", "packages/sati", "packages/connectors", "services/api", "."],
+  "exclude": ["**/node_modules", "**/.next", "**/__pycache__", "apps/android", "build", "results", ".cache"],
+  "typeCheckingMode": "basic",
+  "reportMissingImports": "warning",
+  "reportMissingModuleSource": "none"
+}

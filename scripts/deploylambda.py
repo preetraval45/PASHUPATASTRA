@@ -50,6 +50,7 @@ def aws(*args: str, region: str = REGION) -> str:
         ["aws", *args, "--region", region, "--output", "json"],
         capture_output=True,
         text=True,
+        check=False,
     )
     if result.returncode != 0:
         raise RuntimeError(f"aws {' '.join(args)} failed: {result.stderr.strip()}")
@@ -187,6 +188,7 @@ def _key_already_deployed() -> str:
             capture_output=True,
             text=True,
             timeout=60,
+            check=False,
         )
     except (OSError, subprocess.SubprocessError):
         return ""

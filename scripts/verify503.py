@@ -88,7 +88,7 @@ def main() -> int:
     # --- the API on its own, cold and then warm ------------------------------
     print("API, direct:")
     for path in ("/health", "/incidents", "/intel?limit=5", "/incidents/INC-2026-0903"):
-        for attempt in range(2):
+        for _attempt in range(2):
             status, elapsed, who = probe_api(args.api, path)
             print(f"  {status}  {elapsed*1000:6.0f}ms  {path}  {json.dumps(who) if who else ''}")
             if status >= 500:

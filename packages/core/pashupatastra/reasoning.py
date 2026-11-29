@@ -172,7 +172,7 @@ class Reasoner:
         self,
         gateway: Gateway,
         max_hypotheses: int = MAX_HYPOTHESES,
-        memory: "Smriti | None" = None,
+        memory: Smriti | None = None,
         tenant: str | None = None,
     ) -> None:
         self.gateway = gateway
@@ -442,7 +442,7 @@ class DiagnosisQuality:
 
 def score_diagnoses(
     cases: list[tuple[Reasoning, str]],
-    matches: "Callable[[Hypothesis, str], bool] | None" = None,
+    matches: Callable[[Hypothesis, str], bool] | None = None,
 ) -> DiagnosisQuality:
     """Score reasoning output against root causes labelled before the run.
 
