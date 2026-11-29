@@ -72,6 +72,27 @@ def test_the_briefing_contains_nothing_that_gives_it_away(scenario, graph) -> No
     assert '"plan"' not in blob
 
 
+def test_the_briefing_holds_nothing_that_identifies_the_answer(scenario, graph) -> None:
+    """RP-111: beyond the field names, none of the content that marks the right answer — its
+    mechanism steps, any technique id or name from the chain, the drill's authoring notes."""
+    import re
+
+    from pashupatastra.drills import load_all
+
+    blob = json.dumps(game.briefing(scenario, graph))
+    assert not re.search(r"\bT\d{4}(\.\d{3})?\b", blob), "an ATT&CK technique id"
+    for link in scenario.causal_chain:
+        if link.attack_technique:
+            assert link.attack_technique.name not in blob, link.attack_technique.name
+    for hypothesis in scenario.hypotheses:
+        for step in hypothesis.mechanism:
+            assert step not in blob, step
+    drill = next((d for d in load_all() if d.id == scenario.id), None)
+    if drill is not None:
+        for note in [drill.about, *(edge.why for edge in drill.access)]:
+            assert not note or note not in blob, note
+
+
 def test_candidates_are_not_in_truth_order(scenario, graph) -> None:
     """Source order puts the correct explanation first every single time, which
     is not a difficulty setting."""

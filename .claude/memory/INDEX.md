@@ -127,3 +127,4 @@ Protocol: before every push, write a topic-named file from
 - [AppPhases.md](AppPhases.md) — real-incident tabs/kinds, native detail via onBack/title, Updater (DownloadManager), CI shoots every page; rate-limit lesson
 - [WebAnswers.md](WebAnswers.md) — RP-109: Sati AI reads Wikipedia/SearXNG, KB only when it covers better; benchmark/ask dev/test2; brahmacharini-ranker CI job serves only if it wins
 - [CiRedSinceNov2.md](CiRedSinceNov2.md) — CI red 2–29 Nov (Smriti fixtures aged out, E741, Kushmanda prose drift); nothing deployed; how to read CI without gh
+- [DrillsAsData.md](DrillsAsData.md) — RP-111: drills are YAML in core (pashupatastra/drills), golden-tested against the old Python; next RP-113 generator

@@ -1,0 +1,129 @@
+# Blue Team drill INC-2026-0902: Phishing to token theft. Schema: pashupatastra/drills.py.
+id: INC-2026-0902
+title: Phishing to token theft
+about: The tempting response is a password reset, and a password reset does not revoke a stolen token.
+severity: high
+opened: 4700.0
+affected:
+- account:m.okafor
+- asset:m.okafor-mailbox
+- asset:oauth-app-Rep0rt-Sync
+impact:
+  users: 1
+  services:
+  - mail
+  blast_radius: 3
+signals:
+- id: SEC-0002-a
+  entity: asset:m.okafor-mailbox
+  at: -5400
+  detection: lookalike_domain_delivered
+  message: message from rn1crosoft-billing.com delivered to m.okafor
+- id: SEC-0002-b
+  entity: account:m.okafor
+  at: -4980
+  detection: phishing_link_followed
+  message: proxy log records the link being followed
+- id: SEC-0002-c
+  entity: asset:oauth-app-Rep0rt-Sync
+  at: -4800
+  detection: oauth_consent_granted
+  message: token issued to 'Rep0rt Sync', an application never consented to before
+  severity: critical
+- id: SEC-0002-d
+  entity: asset:m.okafor-mailbox
+  at: -3600
+  detection: mailbox_read_by_token
+  message: mailbox read in bulk using the new token
+  severity: critical
+- id: SEC-0002-e
+  entity: account:m.okafor
+  at: -3540
+  detection: no_password_authentication
+  message: no password authentication event for m.okafor in the window
+  severity: info
+  confidence: 0.99
+access:
+- source: asset:oauth-app-Rep0rt-Sync
+  target: account:m.okafor
+  kind: consented_by
+  evidence:
+  - SEC-0002-c
+  why: Consent was granted by this account, which is where the application's access comes from. SEC-0002-c is the
+    token issued to an application never consented to before.
+- source: asset:m.okafor-mailbox
+  target: asset:oauth-app-Rep0rt-Sync
+  kind: read_by
+  evidence:
+  - SEC-0002-d
+  why: The application then read the mailbox. SEC-0002-d is the bulk read using that token, so the mailbox's exposure
+    depends on the application.
+- source: asset:m.okafor-mailbox
+  target: account:m.okafor
+  kind: mailbox_of
+  evidence:
+  - SEC-0002-a
+  - SEC-0002-b
+  why: 'The account owns the mailbox, established by delivery to it and by the account following the link from it.
+    Two citations because one alone is weaker: delivery says the mailbox is theirs, the proxy log says they act
+    on what arrives in it.'
+hypotheses:
+- statement: A phishing link led to an OAuth consent, and the resulting token — not a password — is what read the
+    mailbox.
+  confidence: 0.91
+  evidence:
+  - SEC-0002-b
+  - SEC-0002-c
+  - SEC-0002-d
+  - SEC-0002-e
+  mechanism:
+  - lookalike domain delivered
+  - link followed
+  - OAuth consent granted to an unfamiliar application
+  - token used to read the mailbox
+- statement: The account's password was compromised and used to sign in.
+  confidence: 0.04
+  evidence:
+  - SEC-0002-d
+  contradicted_by:
+  - SEC-0002-e
+  - SEC-0002-c
+chain:
+- entity: asset:m.okafor-mailbox
+  transition: message from a lookalike domain delivered
+  evidence:
+  - SEC-0002-a
+  technique:
+    id: T1566.002
+    name: Spearphishing Link
+    tactic: Initial Access
+- entity: asset:oauth-app-Rep0rt-Sync
+  transition: OAuth consent granted to an unfamiliar application
+  evidence:
+  - SEC-0002-b
+  - SEC-0002-c
+  technique:
+    id: T1528
+    name: Steal Application Access Token
+    tactic: Credential Access
+- entity: asset:m.okafor-mailbox
+  transition: mailbox read in bulk by the issued token
+  evidence:
+  - SEC-0002-d
+  technique:
+    id: T1114.002
+    name: Remote Email Collection
+    tactic: Collection
+plan:
+- revoke_session
+- quarantine_email
+progress:
+- state: correlated
+  actor: agent:sentinel
+  why: delivery, click, consent and bulk read on one account within 31 minutes
+- state: diagnosed
+  actor: agent:analyst
+  why: no password authentication in the window — this is a token, not a credential
+- state: awaiting_approval
+  actor: dharma
+  why: revoke_session scores 25 → approval tier

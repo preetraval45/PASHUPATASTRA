@@ -1,0 +1,219 @@
+# Blue Team drill INC-2026-0905: A wiper that arrives through an update. Schema: pashupatastra/drills.py.
+id: INC-2026-0905
+title: A wiper that arrives through an update
+about: 'A wiper that arrives through an update and is not ransomware. Modelled on the public record of the June
+  2017 NotPetya outbreak and labelled as a simulation everywhere it appears: nothing here was observed, on this
+  estate or anyone else''s. What it is for is the shape, which is the one most worth being able to read — a signed
+  update channel carrying something the vendor never published, credentials taken out of memory, spread that uses
+  both the stolen credentials and an unpatched service, and destruction wearing a ransom note. **The alternative
+  reading is the one the world believed for a day**, and it is the reason this scenario earns its place beside the
+  other four. A ransom note invites exactly one response — pay, or restore the key — and here there is no key to
+  restore: the installation ID is random bytes and the boot record was overwritten without a copy. Recovery planning
+  that starts from "ransomware" is wrong in the direction that costs the most, and the evidence that separates the
+  two is on the page.'
+severity: critical
+opened: 5000.0
+affected:
+- host:fin-034
+- host:fs-04
+- host:dc-01
+- account:svc-deploy
+- network_flow:192.0.2.30->fin-034:443
+impact:
+  users: 0
+  services:
+  - fin-034
+  - fs-04
+  - dc-01
+  blast_radius: 3
+signals:
+- id: SEC-0005-a
+  entity: network_flow:192.0.2.30->fin-034:443
+  at: -5400
+  detection: software_update_fetched
+  message: fin-034 fetched build 7.4.11 from the vendor update endpoint at 192.0.2.30 — signed, on schedule, and
+    indistinguishable from every other Tuesday
+  severity: info
+  confidence: 0.99
+- id: SEC-0005-b
+  entity: host:fin-034
+  at: -5280
+  detection: binary_outside_vendor_manifest
+  message: the updater wrote and launched a binary the vendor's published manifest for 7.4.11 does not list
+  severity: critical
+  confidence: 0.95
+- id: SEC-0005-c
+  entity: account:svc-deploy
+  at: -5100
+  detection: credential_dump
+  message: that binary read lsass memory; svc-deploy's deployment credentials were recovered in cleartext
+  severity: critical
+  confidence: 0.96
+- id: SEC-0005-d
+  entity: host:fin-034
+  at: -4800
+  detection: smb_admin_share_write
+  message: fin-034 wrote to ADMIN$ on fs-04 and dc-01 within forty seconds, authenticating as svc-deploy; it had
+    contacted neither before
+  severity: critical
+  confidence: 0.97
+- id: SEC-0005-e
+  entity: host:fs-04
+  at: -4620
+  detection: smb_remote_code_execution
+  message: fs-04 accepted a malformed SMBv1 transaction from fin-034 of the shape used to execute code on an unpatched
+    service
+  severity: critical
+  confidence: 0.94
+- id: SEC-0005-f
+  entity: host:fs-04
+  at: -4200
+  detection: scheduled_reboot_registered
+  message: a scheduled task was registered on fs-04 and dc-01 to reboot in fifty-seven minutes
+  severity: critical
+  confidence: 0.95
+- id: SEC-0005-g
+  entity: host:fs-04
+  at: -3900
+  detection: boot_record_overwritten
+  message: the first sector of fs-04's system disk was overwritten and the original master boot record was not copied
+    anywhere on the volume
+  severity: critical
+  confidence: 0.98
+- id: SEC-0005-h
+  entity: host:fs-04
+  at: -3600
+  detection: ransom_note_displayed
+  message: a note demanding 300 USD of bitcoin to one fixed address, carrying an installation ID for the victim
+    to send back
+  confidence: 0.99
+- id: SEC-0005-i
+  entity: host:fs-04
+  at: -3540
+  detection: installation_id_is_not_key_material
+  message: the installation ID is random bytes rather than anything derived from a key, and no key material left
+    the host — there is nothing the fixed address could decrypt in exchange
+  severity: critical
+  confidence: 0.97
+access:
+- source: host:fin-034
+  target: network_flow:192.0.2.30->fin-034:443
+  kind: updated_over
+  evidence:
+  - SEC-0005-a
+  why: 'The update channel reached the workstation. SEC-0005-a is the fetch itself: contact, and on its own entirely
+    ordinary.'
+- source: account:svc-deploy
+  target: host:fin-034
+  kind: credentials_taken_on
+  evidence:
+  - SEC-0005-c
+  why: 'The credentials were read on fin-034, so the account is reachable from it. Direction as everywhere else
+    here: compromise flows target to source.'
+- source: host:fs-04
+  target: host:fin-034
+  kind: smb_from
+  evidence:
+  - SEC-0005-d
+  why: One event, two paths — fin-034 wrote to ADMIN$ on both within the same forty seconds, which is why both edges
+    cite the same id rather than one of them being assumed from the other.
+- source: host:dc-01
+  target: host:fin-034
+  kind: smb_from
+  evidence:
+  - SEC-0005-d
+hypotheses:
+- statement: A destructive wiper arrived inside a trojanised vendor update, took svc-deploy's credentials out of
+    memory, spread to fs-04 and dc-01 both with those credentials and by exploiting an unpatched SMB service, and
+    overwrote boot records behind a ransom note that cannot be paid.
+  confidence: 0.94
+  evidence:
+  - SEC-0005-a
+  - SEC-0005-b
+  - SEC-0005-c
+  - SEC-0005-d
+  - SEC-0005-e
+  - SEC-0005-g
+  - SEC-0005-i
+  mechanism:
+  - signed update channel delivers a binary the vendor never published
+  - deployment credentials read from process memory
+  - admin-share writes to two hosts never contacted before
+  - unpatched SMB service exploited in parallel with the credentials
+  - boot record overwritten, no copy kept, reboot scheduled
+- statement: Ransomware. The data is encrypted and recoverable — pay the demand or wait for a key.
+  confidence: 0.06
+  evidence:
+  - SEC-0005-h
+  contradicted_by:
+  - SEC-0005-i
+  - SEC-0005-g
+chain:
+- entity: host:fin-034
+  transition: a binary outside the vendor manifest, through the signed update channel
+  evidence:
+  - SEC-0005-a
+  - SEC-0005-b
+  technique:
+    id: T1195.002
+    name: Compromise Software Supply Chain
+    tactic: Initial Access
+- entity: account:svc-deploy
+  transition: deployment credentials read out of process memory
+  evidence:
+  - SEC-0005-c
+  technique:
+    id: T1003
+    name: OS Credential Dumping
+    tactic: Credential Access
+- entity: host:fs-04
+  transition: written to over ADMIN$ with the stolen credentials
+  evidence:
+  - SEC-0005-d
+  technique:
+    id: T1021.002
+    name: SMB/Windows Admin Shares
+    tactic: Lateral Movement
+- entity: host:fs-04
+  transition: malformed SMBv1 transaction against the unpatched service
+  evidence:
+  - SEC-0005-e
+  technique:
+    id: T1210
+    name: Exploitation of Remote Services
+    tactic: Lateral Movement
+- entity: host:fs-04
+  transition: boot record overwritten with no copy kept, and a reboot scheduled
+  evidence:
+  - SEC-0005-f
+  - SEC-0005-g
+  technique:
+    id: T1561.002
+    name: Disk Structure Wipe
+    tactic: Impact
+plan:
+- isolate_host
+- revoke_session
+- block_ip
+- notify_analyst
+progress:
+- state: correlated
+  actor: agent:sentinel
+  why: update fetch, unlisted binary, credential read and admin-share writes to two hosts inside eleven minutes
+- state: diagnosed
+  actor: agent:analyst
+  why: the ransom note is contradicted by the installation ID and by the overwritten boot record — this destroys
+    rather than encrypts
+- state: escalated
+  actor: dharma
+  why: isolate_host scores 67 → senior tier, and the plan touches a domain controller
+simulation_of: the June 2017 NotPetya outbreak
+sources:
+- title: NotPetya (S0368)
+  url: https://attack.mitre.org/software/S0368/
+  publisher: MITRE ATT&CK
+  note: the technique mapping this chain follows
+- title: Petya Ransomware (TA17-181A)
+  url: https://www.cisa.gov/news-events/alerts/2017/07/01/petya-ransomware
+  publisher: CISA
+  note: 'the contemporaneous advisory: update channel, SMB spread, no recoverable key'

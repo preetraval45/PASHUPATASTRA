@@ -1,0 +1,136 @@
+# Blue Team drill INC-2026-0903: Beaconing and lateral movement. Schema: pashupatastra/drills.py.
+id: INC-2026-0903
+title: Beaconing and lateral movement
+about: Regular outbound connections to one destination are what backup software looks like; the difference is the
+  destination, not the pattern.
+severity: critical
+opened: 6500.0
+affected:
+- host:ws-0148
+- host:fs-02
+- host:app-07
+impact:
+  users: 0
+  services:
+  - file-share
+  - app-07
+  blast_radius: 4
+signals:
+- id: SEC-0003-a
+  entity: network_flow:ws-0148->198.51.100.74:8443
+  at: -7200
+  detection: rare_destination
+  message: outbound to 198.51.100.74:8443, a destination no host has used before
+- id: SEC-0003-b
+  entity: network_flow:ws-0148->198.51.100.74:8443
+  at: -6600
+  detection: regular_interval
+  message: connections every 60s ± 2s for 96 minutes — machine-timed, not human
+  severity: critical
+  confidence: 0.88
+- id: SEC-0003-c
+  entity: host:ws-0148
+  at: -2400
+  detection: new_smb_peer
+  message: ws-0148 opened SMB to fs-02 and app-07, neither contacted before
+- id: SEC-0003-d
+  entity: process:app-07/schtasks
+  at: -1800
+  detection: scheduled_task_created
+  message: scheduled task created on app-07 by a remote session
+  severity: critical
+- id: SEC-0003-e
+  entity: network_flow:ws-0148->198.51.100.74:8443
+  at: -7100
+  detection: not_backup_infrastructure
+  message: 198.51.100.74 is not in the backup infrastructure inventory
+  severity: info
+  confidence: 0.99
+access:
+- source: host:ws-0148
+  target: network_flow:ws-0148->198.51.100.74:8443
+  kind: controlled_over
+  evidence:
+  - SEC-0003-a
+  - SEC-0003-b
+  why: The workstation is being driven over that channel. SEC-0003-a is the first-ever connection to the destination
+    and SEC-0003-b is its machine-timed cadence; together they make it a control channel rather than a connection.
+- source: host:fs-02
+  target: host:ws-0148
+  kind: smb_from
+  evidence:
+  - SEC-0003-c
+  why: SMB from ws-0148 to two hosts neither of which it had contacted before — one event establishing two paths,
+    which is why evidence is a list and why both edges cite the same id rather than one of them being assumed.
+- source: host:app-07
+  target: host:ws-0148
+  kind: smb_from
+  evidence:
+  - SEC-0003-c
+- source: process:app-07/schtasks
+  target: host:app-07
+  kind: created_on
+  evidence:
+  - SEC-0003-d
+  why: The scheduled task exists on app-07 because something reached app-07. SEC-0003-d says it was created by a
+    remote session, which is the line that makes the process depend on the host rather than merely run on it.
+hypotheses:
+- statement: 'ws-0148 is beaconing to a command-and-control host and has begun moving laterally: new SMB peers,
+    then a scheduled task.'
+  confidence: 0.86
+  evidence:
+  - SEC-0003-a
+  - SEC-0003-b
+  - SEC-0003-c
+  - SEC-0003-d
+  mechanism:
+  - regular outbound connection to a rare destination
+  - SMB to hosts never previously contacted
+  - scheduled task created remotely
+- statement: A backup agent is running on its schedule.
+  confidence: 0.09
+  evidence:
+  - SEC-0003-b
+  contradicted_by:
+  - SEC-0003-e
+  - SEC-0003-c
+  - SEC-0003-d
+chain:
+- entity: network_flow:ws-0148->198.51.100.74:8443
+  transition: outbound every 60s ± 2s to a destination never seen before
+  evidence:
+  - SEC-0003-a
+  - SEC-0003-b
+  technique:
+    id: T1071.001
+    name: Web Protocols
+    tactic: Command and Control
+- entity: host:ws-0148
+  transition: SMB opened to two hosts never previously contacted
+  evidence:
+  - SEC-0003-c
+  technique:
+    id: T1021.002
+    name: SMB/Windows Admin Shares
+    tactic: Lateral Movement
+- entity: process:app-07/schtasks
+  transition: scheduled task created on app-07 from a remote session
+  evidence:
+  - SEC-0003-d
+  technique:
+    id: T1053.005
+    name: Scheduled Task
+    tactic: Persistence
+plan:
+- isolate_host
+- block_ip
+progress:
+- state: correlated
+  actor: agent:sentinel
+  why: beacon, new SMB peers and remote task creation on one host within 90 minutes
+- state: diagnosed
+  actor: agent:analyst
+  why: destination absent from backup inventory — the backup reading does not hold
+- state: escalated
+  actor: dharma
+  why: isolate_host scores 55 → senior approval
