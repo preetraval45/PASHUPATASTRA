@@ -58,17 +58,8 @@ const SECTIONS: { title: string; items: Item[] }[] = [
   {
     title: "Analyze",
     items: [
-      { href: "/analytics", label: "Analytics", icon: "chart" },
       { href: "/world", label: "World threats", icon: "globe", hint: "daily, from public sources" },
       { href: "/models", label: "Sati models", icon: "cube", hint: "nine, trained on real data" },
-    ],
-  },
-  {
-    title: "Respond",
-    items: [
-      { href: "/actions", label: "Actions", icon: "bolt" },
-      { href: "/detections", label: "Detections", icon: "shield" },
-      { href: "/attack", label: "ATT&CK coverage", icon: "matrix" },
     ],
   },
   {

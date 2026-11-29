@@ -40,7 +40,7 @@ adb shell input keyevent KEYCODE_BACK; sleep 1    # close the sheet, or it cover
 
 # Every other page in the app, as a reader reaches it from More: each one photographed, so every page is
 # checked in the native frame (phase 2 of "complete all pages").
-for page in how-it-works overview analytics world models actions detections attack findings evaluation impact press search privacy apps account login; do
+for page in how-it-works overview world models search privacy apps account login; do
   open "/$page"; shot "p-$page" 9
 done
 

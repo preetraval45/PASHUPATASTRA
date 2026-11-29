@@ -21,6 +21,7 @@ const GROUPS: { title: string; apps: App[] }[] = [
       { href: "/incidents", title: "Incidents", blurb: "Live attacks and investigations", icon: "alert", hue: "230 103 103" },
       { href: "/observatory", title: "Observatory", blurb: "Every public threat feed", icon: "radar", hue: "213 81 129" },
       { href: "/world", title: "World threats", blurb: "The global picture, daily", icon: "globe", hue: "25 158 112" },
+      { href: "/overview", title: "Overview", blurb: "The console at a glance", icon: "grid", hue: "25 158 112" },
     ],
   },
   {
@@ -29,15 +30,6 @@ const GROUPS: { title: string; apps: App[] }[] = [
       { href: "/training", title: "Training", blurb: "Levels, games and labs", icon: "cap", hue: "144 133 233" },
       { href: "/models", title: "Sati models", blurb: "Nine models, measured", icon: "cube", hue: "201 133 0" },
       { href: "/findings", title: "Findings", blurb: "What the research showed", icon: "news", hue: "57 135 229" },
-    ],
-  },
-  {
-    title: "Operate",
-    apps: [
-      { href: "/overview", title: "Overview", blurb: "The console at a glance", icon: "grid", hue: "25 158 112" },
-      { href: "/analytics", title: "Analytics", blurb: "Activity, risk and usage", icon: "chart", hue: "217 89 38" },
-      { href: "/actions", title: "Actions", blurb: "What can run, under policy", icon: "bolt", hue: "201 133 0" },
-      { href: "/detections", title: "Detections", blurb: "Rules drafted from incidents", icon: "shield", hue: "144 133 233" },
     ],
   },
 ];

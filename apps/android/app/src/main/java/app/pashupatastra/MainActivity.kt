@@ -90,39 +90,20 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** A place in the site, as the website's rail lists it (apps/web/components/sidebar.tsx). */
+    /** A place in the site that is not already a tab. Pages for the website's readers (research,
+     *  press, impact) and pages that show a company's own systems are not listed in the app. */
     private class Dest(val path: String, val label: String, val icon: Int)
 
     private val sections: List<Pair<String, List<Dest>>> by lazy {
         listOf(
-            getString(R.string.sec_start) to listOf(
-                Dest("/", getString(R.string.tab_home), R.drawable.ic_home),
-                Dest("/how-it-works", getString(R.string.dest_how), R.drawable.ic_book),
-            ),
-            getString(R.string.sec_operate) to listOf(
-                Dest("/overview", getString(R.string.dest_overview), R.drawable.ic_grid),
-                Dest("/incidents", getString(R.string.tab_incidents), R.drawable.ic_alert),
-                Dest("/ask", "Sati AI", R.drawable.ic_chat),
-                Dest("/observatory", getString(R.string.dest_observatory), R.drawable.ic_radar),
-            ),
             getString(R.string.sec_analyze) to listOf(
-                Dest("/analytics", getString(R.string.dest_analytics), R.drawable.ic_chart),
+                Dest("/observatory", getString(R.string.feed_title), R.drawable.ic_radar),
+                Dest("/overview", getString(R.string.dest_overview), R.drawable.ic_grid),
                 Dest("/world", getString(R.string.dest_world), R.drawable.ic_globe),
                 Dest("/models", getString(R.string.explore_models), R.drawable.ic_cube),
             ),
-            getString(R.string.sec_respond) to listOf(
-                Dest("/actions", getString(R.string.dest_actions), R.drawable.ic_bolt),
-                Dest("/detections", getString(R.string.dest_detections), R.drawable.ic_shield),
-                Dest("/attack", "ATT&CK coverage", R.drawable.ic_matrix),
-            ),
-            getString(R.string.sec_learn) to listOf(
-                Dest("/training", getString(R.string.explore_training), R.drawable.ic_cap),
-                Dest("/findings", getString(R.string.explore_findings), R.drawable.ic_news),
-                Dest("/evaluation", getString(R.string.dest_evaluation), R.drawable.ic_check),
-            ),
             getString(R.string.sec_more) to listOf(
-                Dest("/impact", getString(R.string.dest_impact), R.drawable.ic_pulse),
-                Dest("/press", getString(R.string.dest_press), R.drawable.ic_news),
+                Dest("/how-it-works", getString(R.string.dest_how), R.drawable.ic_book),
                 Dest("/search", getString(R.string.action_search), R.drawable.ic_search),
                 Dest("/privacy", getString(R.string.dest_privacy), R.drawable.ic_shield),
             ),
