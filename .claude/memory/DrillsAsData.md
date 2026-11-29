@@ -19,6 +19,12 @@ Block J (owner, 29 Nov) makes training the product; scenario authors (RP-113 gen
 - Golden snapshot `packages/core/tests/drills-golden.json` was produced by the Python builders before deletion; transition timestamps are excluded (wall clock).
 - Block J was written into the plan by a parallel session and committed here at the owner's word (821e96c).
 
+## Lesson (same day)
+
+A lint-only edit to `packages/sati/sati/sources/smd.py` retrained every model: `sources/**` is the
+`shared` filter in train-sati.yml. Retrains move LightGBM numbers by a point, so hand-written cards
+went stale (Katyayani's card, fixed). Touch `sources/` only when a retrain is intended.
+
 ## Open questions
 
 - Owner decisions marked in Block J: paper first, the pause list, the tighten-never-loosen ADR (RP-134). RP-112 (dataset licences) needs the owner.

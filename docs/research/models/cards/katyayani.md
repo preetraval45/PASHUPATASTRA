@@ -48,14 +48,17 @@ per run.
 | Held-out repetition | in-distribution; the optimistic number |
 | RE3 (90 code-level faults) | never trained on at all |
 
-## Metrics (snapshot, run 39170294506)
+## Metrics (snapshot, run 46302126198, 29 Nov 2026)
+
+Retrains move these by a point or so, because LightGBM's results differ slightly between runners;
+the generated [sati-rca.md](../sati-rca.md) always holds the latest run.
 
 | Held out | Top-1 root cause | No-learning baseline |
 |---|---:|---:|
-| A system never seen (n = 645) | 88.4% | 57.0% |
-| A fault type never seen | 89.3% | 57.0% |
-| RE3, never trained on (n = 90) | 80.0% | 48.9% |
-| Never-seen system, without the series-count feature | 88.7% | — |
+| A system never seen (n = 645) | 89.5% | 57.0% |
+| A fault type never seen | 88.8% | 57.0% |
+| RE3, never trained on (n = 90) | 77.8% | 48.9% |
+| Never-seen system, without the series-count feature | 89.1% | — |
 
 Fault type, end to end: about 55–58% per held-out system.
 
