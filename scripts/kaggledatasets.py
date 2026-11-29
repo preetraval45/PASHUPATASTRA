@@ -172,7 +172,7 @@ def skandamata(out: Path, cache: Path) -> None:
           "Each ATT&CK procedure example paired with every mitigation ATT&CK links to its technique (sub-techniques "
           "inherit their parent's). Split by source, so test behaviours describe attackers never seen in training.\n\n"
           "**Task:** rank the 44 mitigations for a behaviour. Skandamata (Sati's defence recommender) gets the first "
-          "recommendation right 0.792 of the time, against 0.537 for BM25 over techniques and 0.232 for "
+          "recommendation right 0.790 of the time, against 0.538 for BM25 over techniques and 0.232 for "
           "recommending the most common mitigations.\n\n" + MITRE,
           "other", ["computer science", "nlp", "multilabel classification", "cybersecurity"],
           [{"path": "behaviours.csv", "description": "One behaviour per row with its right mitigations.",
