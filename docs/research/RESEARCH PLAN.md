@@ -148,6 +148,7 @@ Thanksgiving (26 Nov) and the holidays.
 | G · Product UI *(parallel)* | from wk 2 | Oct 18 → | RP-46 – RP-53 | The site works as an app: full-screen Ask, model choice, interactive dashboards, a real welcome — the demo behind the O-1 *original contribution* evidence |
 | H · Real-data models | from wk 2 | Oct 18 → | RP-58 – RP-65 | Sati models trained and tested on real data (RCAEval, NAB/SMD, UNSW-NB15/CIC-IDS2017, LogHub); all of Sati's AI the project's own |
 | I · Live, published, on phones | from wk 3 | Oct 27 → | RP-76 – RP-87 | Every model answers live and says why; each published on Kaggle; the site works on phones and installs as an Android app; Play Store and App Store when the accounts exist |
+| J · Buyer-ready security training | J1 + JM beside B–E; J2 on after the paper | Nov 30 → Dec 2027 | RP-111 – RP-154 | A class runs on it, then a company pays for it |
 
 The overlapping weeks are intended: Claude's plumbing runs ahead of your reading.
 
@@ -562,6 +563,125 @@ are generated files; models are disclosed as AI-built. Splits per [adr/RealDataM
 - [x] **RP-74 · Fix the false-alarm rate in the scoring harness** — *Found 26 Oct while reading Shailaputri on SMD: precision 0.617 sat beside 383 false alarms per 1000, which is impossible when anomalies are about 4% of minutes. `evaluation.evaluate` never counted the normal readings a strategy left alone, so "false alarms per 1000" was 1000 × (1 − precision), not a rate per judged point. Fixed: a `judged_samples` count is now the denominator. Two tests: a strategy flagging every tenth point of a flat series scores exactly 100, and the robust-z square-wave flood now reads 397.8, not 901. benchdetect's decision is unchanged (seasonal-robust-z worst case 0.0). Notes added to adr/Seasonality and adr/SatiDetect. The training workflow now re-runs when the harness changes, so NAB and SMD results regenerate with the corrected rate. Siddhidatri's thresholds now come from quantiles of the out-of-fold probabilities: on the fixed 0.3–0.95 grid, two calibrated single detectors never flagged anything. Corrected rates (run 40363778857): Shailaputri flags 26.6 per 1000 on NAB against 74.7–78.7 for robust-z, seasonal-naive and seasonal-robust-z (EWMA 14.2), and 4.6–6.5 on SMD against 18.0 and 86.6. The rate is no longer a tie. Reading the history also exposed run-to-run non-determinism: four different Shailaputri models from the same code and data, F1 0.382 or 0.424. The cause is LightGBM's `deterministic` holding only for a fixed thread count, so every model now pins `num_threads` to 2, and REPRODUCIBILITY.md is corrected. Re-decided on the first pinned run (40366707718): adr/SatiDetect is unchanged in outcome with new reasons. False alarms are now clearly in Shailaputri's favour (26.6 against 74.7); lead still loses (180.2 against 241.3).*
 
 ---
+
+### Block J — Buyer-ready security training *(added 29 November 2026)*
+
+The owner asked on 29 Nov for the product to be built and customised around what a buyer needs. After a
+buyer's-eye review, the wedge is **training**. A training product needs no access to a buyer's
+production systems and no live execution, so it faces the lowest trust bar of any module. The paper
+keeps priority (**option 1, owner to confirm**): J1 and JM run beside Blocks B–E and are mostly
+Claude-owned, adding about 1.5 h/week of the owner's time. J2 onwards starts after the paper.
+
+**Already built, which this block extends:**
+- Accounts, with email verification and Google sign-in (RP-107).
+- Companies with roles, an accent colour, a logo, a welcome message, and required training levels
+  with a due date (RP-105, RP-106).
+- Company policies that members acknowledge (RP-103).
+- The team dashboard.
+- Nine training modules (`apps/web/lib/training.ts`).
+- Five scored Blue team drills (`services/api/app/demoincidents.py`, `game.py`).
+- Live incidents from the feeds (RP-108).
+- Sigma rules read by `sigma.py`.
+- Policy kept as data (`policy.json`).
+- `tenant` threaded through config, memory and the action routes.
+
+**What is sold:** one core with modules switched on per company: Train, Assess, Investigate, Respond,
+Intel, Audit and Models. The buyer order is university or bootcamp, then corporate SOC team, then MSSP.
+Hiring teams, SMBs without a SOC, and regulated or air-gapped buyers come later, because they need
+more trust and certification than exists yet.
+
+**Platform floor:** a company may tighten policy and never loosen it. Risk 81–100 is never
+autonomous, every action declares a rollback and an expected post-state, and nothing bypasses Dharma
+(CLAUDE.md rule 2).
+
+#### J1 — Training core *(30 Nov → 28 Feb, beside Blocks B–C)*
+
+- [ ] **RP-111 · Scenario format v1** — **Claude** · 2 sessions · Move the five drills from Python to YAML with a Pydantic validator, and build briefings from the YAML. *Done when:* the five drills load from YAML with identical briefings and scores (test), and a test proves no briefing payload carries the answer or anything that identifies it.
+- [ ] **RP-112 · Training-data licences** — **Both** · Claude checks OTRF Security-Datasets, EVTX-ATTACK-SAMPLES and Splunk BOTS v1–v3: may raw logs be served, may scenarios be derived from them, and is commercial use allowed? **You** decide. *Done when:* `docs/adr/TrainingData.md` is committed and decided.
+- [ ] **RP-113 · Security scenario generator** — **Claude** · 3 sessions · Beside the Kaal generator: accounts, hosts, processes, network flows and authentication events, with the attack chain built from ATT&CK steps. Decoys (benign look-alikes such as a scheduled PowerShell job or a pen-test account) in about 40% of scenarios and negatives in about 20%; deterministic by seed. *Done when:* tests cover determinism, label consistency, decoys never being the answer, and negatives carrying no chain.
+- [ ] **RP-114 · First five scenarios from real logs** — **Both** · After RP-112, Claude converts five OTRF attack chains into drills. **You** write the answer keys before any model sees them. *Done when:* all five are playable on `/blue-team`, with the keys committed before any model run.
+- [ ] **RP-115 · Thirty scenarios** — **Both** · Cover at least 10 ATT&CK tactics at three difficulty levels, with at least 6 negatives (nothing malicious happened) and at least 6 heavy on decoys. *Done when:* all 30 validate, and a generated coverage table by tactic and difficulty is in `docs/research/`.
+- [ ] **RP-116 · Log search and pivot view** — **Claude** · 3 sessions · Filter by host, user, time and event type; click an entity to see its related events; show a timeline. Record opened evidence on the server. *Done when:* a Playwright player solves a scenario through the pivot view alone, and investigation points come from what was opened there.
+- [ ] **RP-117 · Score breakdown and debrief** — **Claude** · After an answer is submitted, show diagnosis, response and investigation points, the evidence that ruled out the decoy, and the expert's path. *Done when:* this appears on every drill, and a test shows the numbers equal the server's score.
+- [ ] **RP-118 · Sati, the investigation agent, as tutor** — **Claude** · 2 sessions · Three grades of hint: where to look, what it means, and which alternative it rules out. Each hint cites event ids from the scenario, costs points, and never names the answer. *Done when:* tests over all 30 scenarios show every hint cites at least one event in its scenario and no hint contains the answer's label or id.
+- [ ] **RP-119 · Prompt-injection suite** — **Claude** · Plant log fields that carry instructions, fake citations or fake system text, in scenarios and in feed records. *Done when:* the suite runs in CI against the tutor and Sati AI, and injected text never changes a verdict, a hint or a citation.
+- [ ] **RP-120 · Five-stranger test** — **You** · 3 h · Five people from outside the project each play five scenarios without help; note where they get stuck. *Done when:* the notes are committed and the top three blockers are tasks in this block.
+
+**J1 exit:** a stranger finishes five scenarios without help.
+
+#### JM — Models that matter for security *(Jan → Apr; a security result for the paper)*
+
+- [ ] **RP-121 · Entry-point model** — **Both** · The security counterpart of Katyayani: rank hosts and accounts by "where did it start", with features from the events and the entity graph that cite their events (rule 1). Train on RP-113 output and test on OTRF chains never trained on, split by attack chain and topology. *Done when:* a pre-declared results table compares it with the loudest-entity and first-alert baselines.
+- [ ] **RP-122 · ATT&CK mapping measured on OTRF** — **Both** · Start from R@1 0.650 (RP-79), with the target declared before the run. *Done when:* the table on OTRF's labels is committed, whatever it shows.
+- [ ] **RP-123 · Cross-dataset detection** — **Claude** · Train Chandraghanta on CIC-IDS2017 and test on UNSW-NB15, then the reverse, on their common features. *Done when:* the drop is reported in `models/` and in the model card.
+- [ ] **RP-124 · Serve RP-121 and RP-122 in the security console** — **Claude** · *Done when:* the live API answers on drills and live incidents with cited events, and the model cards are published.
+
+#### J2 — Classroom *(club pilot in March; course features 12 Apr → 23 May 2027)*
+
+- [ ] **RP-125 · Club pilot** — **You** · Ask one UNC Charlotte security instructor or the security club. The pre/post skill test is committed before the pilot runs (rule 3). *Done when:* at least 10 participants have finished, and the results are written up whatever they show.
+- [ ] **RP-126 · Cohorts and instructor view** — **Claude** · Extend the team dashboard with cohorts (class sections) inside a company: per-scenario results, the commonest wrong diagnosis, the decoy most often taken, and time spent. *Done when:* an instructor can see a cohort's weakest step, with a test.
+- [ ] **RP-127 · LTI 1.3 for Canvas** — **Claude** · 3 sessions · Launch from Canvas, with grades passed back. *Done when:* a Canvas test course launches a drill and receives the grade.
+- [ ] **RP-128 · Company isolation enforced in storage** — **Claude** · Every stored record carries its company id, and every route checks it. *Done when:* a test calls every route as company A and never sees company B's data.
+- [ ] **RP-129 · Entitlements** — **Claude** · Modules switched on and off per company. *Done when:* a module switched off is hidden in `/apps` and returns 403 on its routes.
+- [ ] **RP-130 · FERPA and education terms** — **Both** · Additions to the privacy page, retention for learner records, and export and delete of a student's data. *Done when:* the terms are published, and export and delete are tested.
+- [ ] **RP-131 · End-to-end tests and a restore drill** — **Claude** · A Playwright test of sign up → join company → play → instructor sees the score, plus a DynamoDB backup restore. *Done when:* the test runs in CI and the restore is recorded.
+- [ ] **RP-132 · Course pilot** — **You** · A Fall 2027 course, using LTI. *Done when:* the results are written up.
+
+**J2 exit:** a real class finishes a pilot.
+
+#### J3 — Customisation *(Jun → Jul 2027)*
+
+- [ ] **RP-133 · Versioned company config** — **Claude** · Fold RP-105's settings into one Pydantic schema with versions, recording every change in the ledger. *Done when:* invalid config is refused, every change is audited, and a company can roll back to a previous version.
+- [ ] **RP-134 · Policy overlay: tighten, never loosen** — **Both** · **You** decide the ADR; Claude implements it. *Done when:* the ADR is committed and a property test shows no company config lowers the authority any action requires.
+- [ ] **RP-135 · Scenario builder** — **Claude** · Pick an attack chain, environment, decoys and difficulty; the generator produces a private scenario. *Done when:* an instructor builds and plays one without editing YAML.
+- [ ] **RP-136 · Company environment profile** — **Claude** · Host names, users, operating systems and tech stack applied to scenarios. *Done when:* the same scenario renders with two companies' names and an unchanged answer key.
+- [ ] **RP-137 · Learning paths, adaptive difficulty, certificates** — **Claude** · Extends required levels. *Done when:* finishing a path issues a signed certificate that can be checked at a URL.
+- [ ] **RP-138 · Sigma import per company** — **Claude** · *Done when:* each imported rule shows its hits and misses per scenario.
+- [ ] **RP-139 · Model choice per company** — **Claude** · Sati models only, the company's own LLM through the AI Gateway, or no LLM at all. *Done when:* two companies are served by different providers and both cite their sources; benchmark runs still never fall back.
+- [ ] **RP-140 · White-label domain** — **Claude** · Beyond the accent and logo. *Done when:* a second brand runs on its own domain.
+
+**J3 exit:** a second buyer is configured with no code changes.
+
+#### J4 — The buyer's own data *(Aug → Sep 2027)*
+
+- [ ] **RP-141 · Connector SDK test kit** — **Claude** · *Done when:* a connector written outside `packages/connectors` passes the kit.
+- [ ] **RP-142 · Splunk, Sentinel, Elastic and Okta connectors** — **Claude** · CrowdStrike and Defender follow. *Done when:* contract tests pass against recorded real responses.
+- [ ] **RP-143 · A company's own incident becomes a private scenario** — **Claude** · Upload, sanitise names, IPs and secrets, run abuse checks, and have the company write the answer key. *Done when:* the scenario is visible only to its company, and a sanitiser test catches planted secrets.
+- [ ] **RP-144 · Per-company tuning and drift alerts** — **Both** · *Done when:* each company's model card states the data it was tuned on, and a drift alert fires on a shifted test set.
+
+**J4 exit:** one company trains on its own incident.
+
+#### J5 — Trust and first sale *(Sep → Dec 2027)*
+
+- [ ] **RP-145 · Threat model of the product** — **Claude** · STRIDE. *Done when:* the ADR is committed.
+- [ ] **RP-146 · Supply chain and secrets** — **Claude** · SBOM, signed images, pinned dependencies, a secrets manager with rotation, and per-company rate limits. *Done when:* each is checked in CI.
+- [ ] **RP-147 · Third-party penetration test** — **You** · *Done when:* the report is received and every high-severity finding is fixed.
+- [ ] **RP-148 · SOC 2 Type I, DPA, sub-processor list** — **You** · *Done when:* the report is issued.
+- [ ] **RP-149 · Deployment profiles** — **Claude** · Single-tenant AWS, on-prem (Compose or Helm), and air-gapped. *Done when:* on-prem comes up from one command on an offline VM.
+- [ ] **RP-150 · Metering and pricing** — **Both** · Price points to test: universities $15–40 per student per term, corporate $300–800 per seat per year, MSSP per tenant plus seats, on-prem as an annual licence. *Done when:* the usage report matches the ledger and a price list is published.
+- [ ] **RP-151 · Commercial licence for the reserved parts** — **You** · *Done when:* `LICENSING.md` is updated.
+- [ ] **RP-152 · Load, disaster recovery, status page** — **Claude** · *Done when:* 500 concurrent learners stay within the latency target, and recovery-point and recovery-time targets are stated and drilled.
+- [ ] **RP-153 · Docs and handover runbook** — **Claude** · Admin, scenario-author, SDK and deployment guides. *Done when:* someone else deploys from the docs alone.
+- [ ] **RP-154 · Sales kit** — **Both** · *Done when:* there is a two-minute demo video, a one-page security summary and a pilot agreement.
+
+**J5 exit:** a first paid contract.
+
+#### J6 — Expand *(scheduled when J5 exits; numbered then)*
+
+- Assess for hiring: candidate links and anti-cheat.
+- MSSP sub-companies with per-client billing.
+- Team exercises, with several learners in different roles on one incident.
+- An alert triage queue and case management for Investigate.
+- Respond in a sandbox company, with both execution gates kept.
+- SOC 2 Type II, GDPR and HIPAA.
+- Microsoft 365 and Google Workspace connectors for SMBs.
+- SCORM export.
+
+**Paused while Block J runs (proposed; owner to confirm):**
+- New Sati models beyond RP-121 and RP-122.
+- Play Store and iOS (RP-85, RP-86).
+- Live remediation on production.
+- New console pages that serve no buyer.
 
 ## Calendar
 
