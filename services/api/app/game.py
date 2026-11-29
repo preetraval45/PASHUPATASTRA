@@ -35,6 +35,10 @@ INVESTIGATION_POINTS = 20
 
 MAX_ACTIONS_OFFERED = 8
 
+#: What each grade of hint costs, out of the investigation points: a hint stands in for looking. The highest
+#: grade asked for is what is charged, not the sum.
+HINT_COST = {1: 5, 2: 10, 3: 20}
+
 
 def _stable_order(values: list[str]) -> list[str]:
     """A shuffle that is the same on every load and uncorrelated with truth.
@@ -397,6 +401,7 @@ def score(
     diagnosis_id: str,
     action_id: str,
     investigated: list[str],
+    hints: int = 0,
 ) -> dict[str, Any]:
     """Mark one attempt and reveal the answer.
 
@@ -434,7 +439,8 @@ def score(
     # unopened reads the two as a contradiction — which is what the reviewer
     # reported, and it was (R102).
     found_proof = bool(proof_opened)
-    investigation_points = INVESTIGATION_POINTS if found_proof else 0
+    hint_cost = HINT_COST.get(hints, 0)
+    investigation_points = max(0, (INVESTIGATION_POINTS if found_proof else 0) - hint_cost)
 
     total = diagnosis_points + response_points + investigation_points
 
@@ -482,7 +488,8 @@ def score(
                 "name": "Investigation",
                 "points": investigation_points,
                 "of": INVESTIGATION_POINTS,
-                "note": _investigation_note(proof_opened, proof_missed),
+                "note": _investigation_note(proof_opened, proof_missed)
+                + (f" {hint_cost} points went on hints." if hint_cost else ""),
                 "evidence": sorted(contradicting),
                 "on_entities": sorted(entities_with_proof),
                 "opened": sorted(looked_at),
@@ -501,6 +508,42 @@ def _grade(total: int) -> str:
     if total >= 40:
         return "shaky"
     return "missed"
+
+
+def hint(incident: Incident, graph, grade: int) -> dict[str, Any] | None:
+    """Sati, the investigation agent, as tutor (RP-118): one of three grades of hint, each citing events.
+
+    1. Where to look: the entity holding the record that rules the plausible wrong answer out.
+    2. What it means: that record, in its own words.
+    3. What it rules out: the wrong explanation it contradicts.
+
+    None of them names the right answer, its id, or a technique from the chain; the tests check all three.
+    The hint is built from the drill's own evidence, not written by a model, so it cannot be steered by
+    text an attacker planted in a log.
+    """
+    if grade not in HINT_COST:
+        return None
+    decoy = _decoy(incident)
+    if decoy is None:
+        return None
+    rows = [(ref, row) for ref in decoy.contradicted_by if (row := graph.event(ref)) is not None]
+    if not rows:
+        return None
+    ref, row = min(rows, key=lambda item: str(item[1].get("occurred_at", "")))
+    entity = row.get("entity_key")
+    summary = (row.get("labels") or {}).get("summary", "")
+    if grade == 1:
+        text, evidence = f"Look closely at {entity}. One record there matters more than the rest.", [ref]
+    elif grade == 2:
+        summary = summary.rstrip(". ")
+        text = (f"{summary[:1].upper()}{summary[1:]}. Ask what an innocent explanation would need to be true, "
+                "and whether this record allows it.")
+        evidence = [ref]
+    else:
+        text = f'That record contradicts one of the explanations on offer: "{decoy.statement}"'
+        evidence = [r for r, _ in rows]
+    return {"grade": grade, "title": ("Where to look", "What it means", "What it rules out")[grade - 1],
+            "text": text, "evidence": evidence, "cost": HINT_COST[grade]}
 
 
 def expert_path(incident: Incident, decoy, graph) -> list[dict[str, Any]]:

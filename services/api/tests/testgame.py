@@ -287,3 +287,33 @@ def test_the_expert_path_starts_at_the_alert_and_cites_what_rules_out_the_decoy(
     cited = {ref for step in path for ref in step["evidence"]}
     assert set(game._decoy(scenario).contradicted_by) & cited
     assert path[-1]["do"].startswith("Respond: ") and path[-1]["do"].endswith(scenario.plan[0].action_id)
+
+
+@pytest.mark.parametrize("grade", [1, 2, 3])
+def test_every_hint_cites_the_drill_and_never_names_the_answer(scenario, graph, grade) -> None:
+    """RP-118: each grade cites at least one event of this drill, and holds neither the right
+    explanation, its candidate id, nor any technique from the chain."""
+    import re
+
+    given = game.hint(scenario, graph, grade)
+    assert given is not None and given["cost"] == game.HINT_COST[grade]
+    assert given["evidence"] and all(graph.event(ref) is not None for ref in given["evidence"])
+    right = game._correct(scenario)
+    assert right.statement not in given["text"]
+    assert game._choice_id(right.statement) not in json.dumps(given)
+    assert not re.search(r"\bT\d{4}(\.\d{3})?\b", given["text"])
+
+
+def test_a_hint_costs_investigation_points_and_the_breakdown_still_adds_up(scenario, graph) -> None:
+    right = game._choice_id(game._correct(scenario).statement)
+    action = scenario.plan[0].action_id
+    opened = sorted(game.decisive_entities(graph, set(game._decoy(scenario).contradicted_by)))
+    clean = game.score(scenario, graph, right, action, opened)
+    for grade, cost in game.HINT_COST.items():
+        hinted = game.score(scenario, graph, right, action, opened, hints=grade)
+        assert hinted["total"] == clean["total"] - cost
+        assert sum(p["points"] for p in hinted["breakdown"]) == hinted["total"]
+
+
+def test_there_is_no_fourth_grade(scenario, graph) -> None:
+    assert game.hint(scenario, graph, 4) is None

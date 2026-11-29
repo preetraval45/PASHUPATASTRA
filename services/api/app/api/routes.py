@@ -24,7 +24,7 @@ from pashupatastra.dharma import Tier
 from pashupatastra.learning import Prediction
 from pashupatastra.defang import refang
 from pashupatastra.registry import all_actions, get as get_action
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from ..config import get_settings
 from ..engines import astra, loop as loop_engine, verification as verify_engine
@@ -1389,10 +1389,26 @@ class AnswerRequest(BaseModel):
     diagnosis_id: str
     action_id: str
     investigated: list[str] = []
+    hints: int = Field(default=0, ge=0, le=3)
+    """The highest grade of hint the player asked for; it is charged against the investigation points."""
     player_id: str | None = None
     """An opaque token the browser generated and keeps locally. Optional: the
     exercise works without one, and someone who declines to be remembered
     across visits should still be able to play."""
+
+
+@router.get("/game/{incident_id}/hint/{grade}")
+def game_hint(incident_id: str, grade: int) -> dict[str, object]:
+    """One of three grades of hint, from the drill's own evidence; it never names the answer (RP-118)."""
+    from .. import game
+
+    incident = STORE.get(incident_id)
+    if incident is None:
+        raise HTTPException(status_code=404, detail=f"unknown incident {incident_id}")
+    result = game.hint(incident, entitystore(), grade)
+    if result is None:
+        raise HTTPException(status_code=404, detail=f"no hint of grade {grade} for {incident_id}")
+    return result
 
 
 @router.post("/game/{incident_id}/answer")
@@ -1414,6 +1430,7 @@ def game_answer(incident_id: str, request: AnswerRequest) -> dict[str, object]:
         diagnosis_id=request.diagnosis_id,
         action_id=request.action_id,
         investigated=request.investigated,
+        hints=request.hints,
     )
     AUDIT.append(
         AuditRecord(

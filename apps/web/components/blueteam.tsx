@@ -16,12 +16,14 @@ import Link from "next/link";
 import { useCallback, useState } from "react";
 
 import {
-  getBriefing,
-  investigateEntity,
-  submitAttempt,
   type Briefing,
-  type Investigation,
   type DebriefEntity,
+  getBriefing,
+  getHint,
+  type Hint,
+  investigateEntity,
+  type Investigation,
+  submitAttempt,
   type Verdict2,
 } from "@/lib/api";
 import { ensurePlayer } from "@/lib/player";
@@ -46,6 +48,17 @@ export function BlueTeam({ briefing: initial }: { briefing: Briefing }) {
   const [action, setAction] = useState<string | null>(null);
   const [verdict, setVerdict] = useState<Verdict2 | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [hints, setHints] = useState<Hint[]>([]);
+
+  const askHint = useCallback(async () => {
+    const grade = hints.length + 1;
+    if (grade > 3 || busy) return;
+    setBusy("hint");
+    const given = await getHint(briefing.incident_id, grade);
+    if (given) setHints((prior) => [...prior, given]);
+    else setError("Could not reach the API.");
+    setBusy(null);
+  }, [briefing.incident_id, busy, hints.length]);
 
   const investigate = useCallback(
     async (key: string) => {
@@ -75,6 +88,7 @@ export function BlueTeam({ briefing: initial }: { briefing: Briefing }) {
       // exercise, and the alternative is session state for a game with no
       // stakes.
       investigated: Object.keys(opened),
+      hints: hints.length,
     });
     if (result) {
       setVerdict(result);
@@ -83,7 +97,7 @@ export function BlueTeam({ briefing: initial }: { briefing: Briefing }) {
       setError("Could not submit the attempt.");
     }
     setBusy(null);
-  }, [action, briefing.incident_id, diagnosis, opened]);
+  }, [action, briefing.incident_id, diagnosis, hints.length, opened]);
 
   const retry = useCallback(async () => {
     setBusy("reset");
@@ -94,6 +108,7 @@ export function BlueTeam({ briefing: initial }: { briefing: Briefing }) {
     setAction(null);
     setVerdict(null);
     setError(null);
+    setHints([]);
     setStage("briefing");
     setBusy(null);
   }, [briefing.incident_id]);
@@ -144,6 +159,41 @@ export function BlueTeam({ briefing: initial }: { briefing: Briefing }) {
             />
           ))}
         </div>
+      </Panel>
+
+      <Panel title="Ask Sati, the investigation agent, for a hint" aside="each one costs investigation points">
+        {hints.length > 0 && (
+          <ol className="mb-3 space-y-3">
+            {hints.map((h) => (
+              <li key={h.grade} className="text-sm leading-relaxed">
+                <span className="label mr-2">{h.title}</span>
+                {h.text}{" "}
+                {h.evidence.map((ref) => (
+                  <Link
+                    key={ref}
+                    href={`/evidence/${encodeURIComponent(ref)}`}
+                    className="focusable mono mr-1.5 rounded text-[11px] underline decoration-dotted underline-offset-2"
+                  >
+                    {ref}
+                  </Link>
+                ))}
+              </li>
+            ))}
+          </ol>
+        )}
+        {hints.length < 3 ? (
+          <button
+            type="button"
+            onClick={askHint}
+            disabled={busy !== null}
+            className="focusable rounded border border-[rgb(var(--edge-strong))] px-3 py-1.5 text-sm transition hover:bg-[rgb(var(--raised))] disabled:opacity-40"
+          >
+            {["Where should I look?", "What does it mean?", "What does it rule out?"][hints.length]} (
+            {[5, 10, 20][hints.length]} points)
+          </button>
+        ) : (
+          <p className="text-sm text-[rgb(var(--muted))]">That is every hint. The rest is your call.</p>
+        )}
       </Panel>
 
       <Panel title="What happened?" aside={`${briefing.scoring.diagnosis} points`}>

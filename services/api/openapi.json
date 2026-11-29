@@ -130,6 +130,13 @@
             "title": "Diagnosis Id",
             "type": "string"
           },
+          "hints": {
+            "default": 0,
+            "maximum": 3.0,
+            "minimum": 0.0,
+            "title": "Hints",
+            "type": "integer"
+          },
           "investigated": {
             "default": [],
             "items": {
@@ -2863,6 +2870,57 @@
           }
         },
         "summary": "Game Briefing"
+      }
+    },
+    "/api/v1/game/{incident_id}/hint/{grade}": {
+      "get": {
+        "description": "One of three grades of hint, from the drill's own evidence; it never names the answer (RP-118).",
+        "operationId": "game_hint_api_v1_game__incident_id__hint__grade__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "incident_id",
+            "required": true,
+            "schema": {
+              "title": "Incident Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "grade",
+            "required": true,
+            "schema": {
+              "title": "Grade",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Game Hint Api V1 Game  Incident Id  Hint  Grade  Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Game Hint"
       }
     },
     "/api/v1/game/{incident_id}/investigate": {

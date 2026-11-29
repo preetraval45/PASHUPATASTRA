@@ -948,9 +948,22 @@ export const submitAttempt = (
     diagnosis_id: string;
     action_id: string;
     investigated: string[];
+    hints?: number;
     player_id?: string | null;
   },
 ) => post<Verdict2>(`/game/${encodeURIComponent(id)}/answer`, body);
+
+/** A hint from Sati, the investigation agent (RP-118): grade 1 where to look, 2 what it means, 3 what it
+ *  rules out. Built from the drill's evidence, it never names the answer, and costs investigation points. */
+export interface Hint {
+  grade: number;
+  title: string;
+  text: string;
+  evidence: string[];
+  cost: number;
+}
+
+export const getHint = (id: string, grade: number) => get<Hint>(`/game/${encodeURIComponent(id)}/hint/${grade}`);
 
 export interface PlayerProgress {
   attempts: number;
