@@ -1,11 +1,11 @@
 {
-  "as_of": "2026-11-29T15:36:45+00:00",
+  "as_of": "2026-11-30T19:17:53+00:00",
   "kev": {
     "ok": true,
     "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
     "catalog_version": "2026.11.27",
     "total": 1808,
-    "added_last_30_days": 44,
+    "added_last_30_days": 42,
     "known_ransomware_use": 362,
     "by_month": [
       {
@@ -209,7 +209,7 @@
       },
       {
         "label": "2026-11-25",
-        "value": 36
+        "value": 9
       },
       {
         "label": "2026-11-26",
@@ -217,25 +217,37 @@
       },
       {
         "label": "2026-11-27",
-        "value": 19
+        "value": 18
       },
       {
         "label": "2026-11-28",
-        "value": 12
+        "value": 9
       },
       {
         "label": "2026-11-29",
-        "value": 1
+        "value": 11
+      },
+      {
+        "label": "2026-11-30",
+        "value": 21
       }
     ],
     "by_group": [
       {
-        "label": "N0n",
-        "value": 21
+        "label": "rhysida",
+        "value": 12
       },
       {
-        "label": "rhysida",
-        "value": 11
+        "label": "incransom",
+        "value": 9
+      },
+      {
+        "label": "qilin",
+        "value": 9
+      },
+      {
+        "label": "Inception",
+        "value": 7
       },
       {
         "label": "iah6477",
@@ -246,34 +258,26 @@
         "value": 6
       },
       {
-        "label": "Inception",
-        "value": 6
-      },
-      {
-        "label": "spacebears",
-        "value": 5
-      },
-      {
         "label": "Orova",
         "value": 5
       },
       {
-        "label": "qilin",
+        "label": "thegentlemen",
         "value": 4
       },
       {
-        "label": "Puppeteer",
+        "label": "HYFLOCK",
         "value": 3
       },
       {
-        "label": "incransom",
+        "label": "akira",
         "value": 3
       }
     ],
     "by_country": [
       {
         "label": "US",
-        "value": 36
+        "value": 32
       },
       {
         "label": "CA",
@@ -284,34 +288,34 @@
         "value": 5
       },
       {
-        "label": "DE",
-        "value": 5
-      },
-      {
-        "label": "ID",
-        "value": 4
-      },
-      {
-        "label": "GB",
+        "label": "ES",
         "value": 3
       },
       {
-        "label": "MX",
+        "label": "JP",
+        "value": 3
+      },
+      {
+        "label": "ID",
+        "value": 3
+      },
+      {
+        "label": "SG",
         "value": 2
       },
       {
-        "label": "IN",
+        "label": "KR",
         "value": 2
       },
       {
-        "label": "BE",
+        "label": "GB",
         "value": 2
       }
     ],
     "by_sector": [
       {
-        "label": "Not Found",
-        "value": 21
+        "label": "Manufacturing",
+        "value": 15
       },
       {
         "label": "Professional Services",
@@ -319,35 +323,35 @@
       },
       {
         "label": "Technology",
-        "value": 11
-      },
-      {
-        "label": "Manufacturing",
-        "value": 10
+        "value": 14
       },
       {
         "label": "Other",
-        "value": 8
+        "value": 10
       },
       {
         "label": "Financial Services",
-        "value": 8
-      },
-      {
-        "label": "Healthcare",
-        "value": 6
+        "value": 10
       },
       {
         "label": "Retail & E-Commerce",
+        "value": 7
+      },
+      {
+        "label": "Energy & Utilities",
         "value": 5
       },
       {
-        "label": "Education",
+        "label": "Not Found",
+        "value": 5
+      },
+      {
+        "label": "Healthcare",
         "value": 5
       },
       {
         "label": "Hospitality",
-        "value": 3
+        "value": 4
       }
     ]
   },
@@ -384,12 +388,12 @@
   "breaches": {
     "ok": true,
     "source": "https://haveibeenpwned.com/api/v3/breaches",
-    "breaches": 1055,
-    "accounts": 17863315853,
+    "breaches": 1056,
+    "accounts": 17863453388,
     "top_data_classes": [
       {
         "label": "Email addresses",
-        "value": 1048
+        "value": 1049
       },
       {
         "label": "Passwords",
@@ -397,7 +401,7 @@
       },
       {
         "label": "Names",
-        "value": 569
+        "value": 570
       },
       {
         "label": "Usernames",
@@ -409,11 +413,11 @@
       },
       {
         "label": "Phone numbers",
-        "value": 386
+        "value": 387
       },
       {
         "label": "Physical addresses",
-        "value": 311
+        "value": 312
       },
       {
         "label": "Dates of birth",
@@ -429,6 +433,14 @@
       }
     ],
     "latest": [
+      {
+        "title": "Decathlon",
+        "domain": "decathlon.fr",
+        "breach_date": "2026-11-22",
+        "added": "2026-11-29",
+        "accounts": 137535,
+        "verified": true
+      },
       {
         "title": "Bromcom",
         "domain": "bromcom.com",
@@ -499,14 +511,6 @@
         "breach_date": "2024-09-01",
         "added": "2026-10-20",
         "accounts": 70372,
-        "verified": true
-      },
-      {
-        "title": "Gîtes de France",
-        "domain": "gites-de-france.com",
-        "breach_date": "2026-05-16",
-        "added": "2026-10-18",
-        "accounts": 117574,
         "verified": true
       }
     ]
