@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-02T02:37:54+00:00",
+  "as_of": "2026-12-03T07:27:37+00:00",
   "kev": {
     "ok": true,
     "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
@@ -10,7 +10,7 @@
     "by_month": [
       {
         "label": "2025-12",
-        "value": 20
+        "value": 18
       },
       {
         "label": "2026-01",
@@ -204,42 +204,30 @@
     "victims": 100,
     "by_day": [
       {
-        "label": "2026-11-27",
-        "value": 9
-      },
-      {
-        "label": "2026-11-28",
-        "value": 8
-      },
-      {
-        "label": "2026-11-29",
-        "value": 11
-      },
-      {
-        "label": "2026-11-30",
-        "value": 33
-      },
-      {
         "label": "2026-12-01",
-        "value": 39
+        "value": 31
+      },
+      {
+        "label": "2026-12-02",
+        "value": 69
       }
     ],
     "by_group": [
       {
-        "label": "incransom",
+        "label": "N0n",
+        "value": 32
+      },
+      {
+        "label": "Vortex",
         "value": 15
       },
       {
         "label": "qilin",
-        "value": 13
+        "value": 11
       },
       {
-        "label": "rhysida",
-        "value": 7
-      },
-      {
-        "label": "akira",
-        "value": 6
+        "label": "Inception",
+        "value": 5
       },
       {
         "label": "Booba Project",
@@ -250,99 +238,99 @@
         "value": 5
       },
       {
-        "label": "interlock",
-        "value": 4
+        "label": "SilentRansomGroup",
+        "value": 3
       },
       {
-        "label": "HYFLOCK",
-        "value": 4
+        "label": "Aoqin",
+        "value": 3
       },
       {
-        "label": "Kotik",
-        "value": 4
+        "label": "lamashtu",
+        "value": 3
       },
       {
-        "label": "Eclipse",
-        "value": 4
+        "label": "Whitearmor",
+        "value": 2
       }
     ],
     "by_country": [
       {
         "label": "US",
-        "value": 40
-      },
-      {
-        "label": "GB",
-        "value": 5
+        "value": 60
       },
       {
         "label": "CA",
-        "value": 5
+        "value": 8
       },
       {
-        "label": "IT",
-        "value": 4
-      },
-      {
-        "label": "MX",
+        "label": "GB",
         "value": 3
       },
       {
-        "label": "DE",
-        "value": 3
+        "label": "CH",
+        "value": 2
+      },
+      {
+        "label": "BR",
+        "value": 1
       },
       {
         "label": "ES",
-        "value": 3
+        "value": 1
       },
       {
-        "label": "JP",
-        "value": 3
+        "label": "CZ",
+        "value": 1
       },
       {
-        "label": "CL",
-        "value": 2
+        "label": "TH",
+        "value": 1
+      },
+      {
+        "label": "PH",
+        "value": 1
       }
     ],
     "by_sector": [
       {
-        "label": "Manufacturing",
-        "value": 18
-      },
-      {
-        "label": "Professional Services",
-        "value": 16
-      },
-      {
-        "label": "Other",
-        "value": 15
-      },
-      {
-        "label": "Technology",
-        "value": 12
-      },
-      {
-        "label": "Retail & E-Commerce",
-        "value": 9
+        "label": "Not Found",
+        "value": 28
       },
       {
         "label": "Healthcare",
-        "value": 8
+        "value": 20
       },
       {
-        "label": "Not Found",
-        "value": 5
+        "label": "Professional Services",
+        "value": 15
       },
       {
-        "label": "Energy & Utilities",
+        "label": "Manufacturing",
+        "value": 10
+      },
+      {
+        "label": "Other",
+        "value": 7
+      },
+      {
+        "label": "Retail & E-Commerce",
         "value": 4
       },
       {
-        "label": "Government & Defense",
+        "label": "Transportation",
+        "value": 3
+      },
+      {
+        "label": "Hospitality",
         "value": 3
       },
       {
         "label": "Financial Services",
+        "value": 3
+      },
+      {
+        "label": "Technology",
         "value": 3
       }
     ]
@@ -380,24 +368,24 @@
   "breaches": {
     "ok": true,
     "source": "https://haveibeenpwned.com/api/v3/breaches",
-    "breaches": 1056,
-    "accounts": 17863453388,
+    "breaches": 1058,
+    "accounts": 17864741574,
     "top_data_classes": [
       {
         "label": "Email addresses",
-        "value": 1049
+        "value": 1051
       },
       {
         "label": "Passwords",
-        "value": 677
+        "value": 678
       },
       {
         "label": "Names",
-        "value": 570
+        "value": 571
       },
       {
         "label": "Usernames",
-        "value": 487
+        "value": 488
       },
       {
         "label": "IP addresses",
@@ -425,6 +413,22 @@
       }
     ],
     "latest": [
+      {
+        "title": "BreachForums (2026)",
+        "domain": "bf.st",
+        "breach_date": "2026-12-01",
+        "added": "2026-12-02",
+        "accounts": 711462,
+        "verified": true
+      },
+      {
+        "title": "ARTE",
+        "domain": "arte.tv",
+        "breach_date": "2026-11-11",
+        "added": "2026-12-02",
+        "accounts": 576724,
+        "verified": true
+      },
       {
         "title": "Decathlon",
         "domain": "decathlon.fr",
@@ -487,22 +491,6 @@
         "breach_date": "2025-11-18",
         "added": "2026-11-03",
         "accounts": 850537,
-        "verified": true
-      },
-      {
-        "title": "AfD",
-        "domain": "afd.de",
-        "breach_date": "2026-09-09",
-        "added": "2026-10-27",
-        "accounts": 345439,
-        "verified": true
-      },
-      {
-        "title": "Assurance Retraite",
-        "domain": "lassuranceretraite.fr",
-        "breach_date": "2024-09-01",
-        "added": "2026-10-20",
-        "accounts": 70372,
         "verified": true
       }
     ]
