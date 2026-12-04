@@ -1,16 +1,16 @@
 {
-  "as_of": "2026-12-03T07:27:37+00:00",
+  "as_of": "2026-12-04T14:53:44+00:00",
   "kev": {
     "ok": true,
     "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-    "catalog_version": "2026.11.30",
-    "total": 1810,
+    "catalog_version": "2026.12.03",
+    "total": 1811,
     "added_last_30_days": 44,
     "known_ransomware_use": 362,
     "by_month": [
       {
         "label": "2025-12",
-        "value": 18
+        "value": 17
       },
       {
         "label": "2026-01",
@@ -55,6 +55,10 @@
       {
         "label": "2026-11",
         "value": 44
+      },
+      {
+        "label": "2026-12",
+        "value": 1
       }
     ],
     "top_vendors": [
@@ -100,6 +104,14 @@
       }
     ],
     "latest": [
+      {
+        "cve": "CVE-2026-87887",
+        "vendor": "Acronis",
+        "product": "Acronis Backup",
+        "name": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
+        "added": "2026-12-03",
+        "ransomware": false
+      },
       {
         "cve": "CVE-2026-125160",
         "vendor": "TYPO3",
@@ -187,14 +199,6 @@
         "name": "Mitel MiCollab Not Failing Securely Vulnerability",
         "added": "2026-11-25",
         "ransomware": false
-      },
-      {
-        "cve": "CVE-2026-133275",
-        "vendor": "Mitel",
-        "product": "MiCollab",
-        "name": "Mitel MiCollab Unrestricted Upload of File with Dangerous Type Vulnerability",
-        "added": "2026-11-25",
-        "ransomware": false
       }
     ]
   },
@@ -204,134 +208,138 @@
     "victims": 100,
     "by_day": [
       {
-        "label": "2026-12-01",
-        "value": 31
+        "label": "2026-12-02",
+        "value": 17
       },
       {
-        "label": "2026-12-02",
-        "value": 69
+        "label": "2026-12-03",
+        "value": 44
+      },
+      {
+        "label": "2026-12-04",
+        "value": 39
       }
     ],
     "by_group": [
       {
-        "label": "N0n",
+        "label": "m3rx",
         "value": 32
       },
       {
-        "label": "Vortex",
-        "value": 15
-      },
-      {
-        "label": "qilin",
-        "value": 11
-      },
-      {
         "label": "Inception",
-        "value": 5
+        "value": 9
       },
       {
         "label": "Booba Project",
-        "value": 5
+        "value": 8
       },
       {
-        "label": "play",
-        "value": 5
+        "label": "qilin",
+        "value": 7
       },
       {
         "label": "SilentRansomGroup",
-        "value": 3
+        "value": 5
+      },
+      {
+        "label": "emperador",
+        "value": 4
+      },
+      {
+        "label": "everest",
+        "value": 4
       },
       {
         "label": "Aoqin",
-        "value": 3
+        "value": 4
       },
       {
         "label": "lamashtu",
         "value": 3
       },
       {
-        "label": "Whitearmor",
-        "value": 2
+        "label": "Redwire",
+        "value": 3
       }
     ],
     "by_country": [
       {
         "label": "US",
-        "value": 60
-      },
-      {
-        "label": "CA",
-        "value": 8
-      },
-      {
-        "label": "GB",
-        "value": 3
-      },
-      {
-        "label": "CH",
-        "value": 2
+        "value": 40
       },
       {
         "label": "BR",
-        "value": 1
+        "value": 8
+      },
+      {
+        "label": "DE",
+        "value": 6
+      },
+      {
+        "label": "GB",
+        "value": 4
+      },
+      {
+        "label": "CH",
+        "value": 4
+      },
+      {
+        "label": "CA",
+        "value": 4
       },
       {
         "label": "ES",
-        "value": 1
+        "value": 3
       },
       {
-        "label": "CZ",
-        "value": 1
+        "label": "AU",
+        "value": 2
       },
       {
         "label": "TH",
-        "value": 1
-      },
-      {
-        "label": "PH",
-        "value": 1
+        "value": 2
       }
     ],
     "by_sector": [
       {
-        "label": "Not Found",
-        "value": 28
-      },
-      {
         "label": "Healthcare",
-        "value": 20
-      },
-      {
-        "label": "Professional Services",
         "value": 15
       },
       {
-        "label": "Manufacturing",
-        "value": 10
-      },
-      {
         "label": "Other",
-        "value": 7
+        "value": 11
       },
       {
-        "label": "Retail & E-Commerce",
-        "value": 4
-      },
-      {
-        "label": "Transportation",
-        "value": 3
-      },
-      {
-        "label": "Hospitality",
-        "value": 3
-      },
-      {
-        "label": "Financial Services",
-        "value": 3
+        "label": "Not Found",
+        "value": 11
       },
       {
         "label": "Technology",
-        "value": 3
+        "value": 11
+      },
+      {
+        "label": "Retail & E-Commerce",
+        "value": 10
+      },
+      {
+        "label": "Professional Services",
+        "value": 9
+      },
+      {
+        "label": "Transportation",
+        "value": 7
+      },
+      {
+        "label": "Manufacturing",
+        "value": 6
+      },
+      {
+        "label": "Financial Services",
+        "value": 5
+      },
+      {
+        "label": "Energy & Utilities",
+        "value": 4
       }
     ]
   },
@@ -368,12 +376,12 @@
   "breaches": {
     "ok": true,
     "source": "https://haveibeenpwned.com/api/v3/breaches",
-    "breaches": 1058,
-    "accounts": 17864741574,
+    "breaches": 1059,
+    "accounts": 17866425250,
     "top_data_classes": [
       {
         "label": "Email addresses",
-        "value": 1051
+        "value": 1052
       },
       {
         "label": "Passwords",
@@ -381,7 +389,7 @@
       },
       {
         "label": "Names",
-        "value": 571
+        "value": 572
       },
       {
         "label": "Usernames",
@@ -393,7 +401,7 @@
       },
       {
         "label": "Phone numbers",
-        "value": 387
+        "value": 388
       },
       {
         "label": "Physical addresses",
@@ -413,6 +421,14 @@
       }
     ],
     "latest": [
+      {
+        "title": "LifeStance",
+        "domain": "lifestance.com",
+        "breach_date": "2026-12-01",
+        "added": "2026-12-02",
+        "accounts": 1683676,
+        "verified": true
+      },
       {
         "title": "BreachForums (2026)",
         "domain": "bf.st",
@@ -483,14 +499,6 @@
         "breach_date": "2023-03-09",
         "added": "2026-11-11",
         "accounts": 3288711,
-        "verified": true
-      },
-      {
-        "title": "Harvard",
-        "domain": "harvard.edu",
-        "breach_date": "2025-11-18",
-        "added": "2026-11-03",
-        "accounts": 850537,
         "verified": true
       }
     ]
