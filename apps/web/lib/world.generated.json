@@ -1,12 +1,12 @@
 {
-  "as_of": "2026-12-07T19:40:04+00:00",
+  "as_of": "2026-12-08T18:32:11+00:00",
   "kev": {
     "ok": true,
     "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-    "catalog_version": "2026.12.07",
+    "catalog_version": "2026.12.08",
     "total": 1815,
     "added_last_30_days": 46,
-    "known_ransomware_use": 362,
+    "known_ransomware_use": 363,
     "by_month": [
       {
         "label": "2025-12",
@@ -217,7 +217,7 @@
       },
       {
         "label": "2026-12-04",
-        "value": 45
+        "value": 7
       },
       {
         "label": "2026-12-05",
@@ -229,63 +229,83 @@
       },
       {
         "label": "2026-12-07",
-        "value": 13
+        "value": 40
+      },
+      {
+        "label": "2026-12-08",
+        "value": 11
       }
     ],
     "by_group": [
       {
-        "label": "N0n",
-        "value": 41
+        "label": "2027 Dataleaks",
+        "value": 18
       },
       {
         "label": "qilin",
         "value": 13
       },
       {
-        "label": "2027 Dataleaks",
-        "value": 10
+        "label": "incransom",
+        "value": 6
       },
       {
-        "label": "SoulGroup",
-        "value": 3
+        "label": "Vortex",
+        "value": 5
       },
       {
         "label": "lamashtu",
-        "value": 3
+        "value": 5
       },
       {
         "label": "emperador",
+        "value": 4
+      },
+      {
+        "label": "medusalocker",
+        "value": 4
+      },
+      {
+        "label": "payload",
         "value": 3
       },
       {
-        "label": "Spirals",
+        "label": "Kotik",
         "value": 3
       },
       {
-        "label": "Vexy Ransomware",
+        "label": "SilentRansomGroup",
         "value": 3
-      },
-      {
-        "label": "lockbit5",
-        "value": 2
-      },
-      {
-        "label": "OBSOFT",
-        "value": 2
       }
     ],
     "by_country": [
       {
-        "label": "GB",
-        "value": 45
-      },
-      {
         "label": "US",
-        "value": 24
+        "value": 33
       },
       {
         "label": "AU",
+        "value": 12
+      },
+      {
+        "label": "GB",
+        "value": 10
+      },
+      {
+        "label": "DE",
+        "value": 6
+      },
+      {
+        "label": "CH",
         "value": 4
+      },
+      {
+        "label": "ES",
+        "value": 2
+      },
+      {
+        "label": "IT",
+        "value": 2
       },
       {
         "label": "TR",
@@ -294,64 +314,48 @@
       {
         "label": "CA",
         "value": 2
-      },
-      {
-        "label": "BE",
-        "value": 2
-      },
-      {
-        "label": "IN",
-        "value": 2
-      },
-      {
-        "label": "TH",
-        "value": 1
-      },
-      {
-        "label": "FR",
-        "value": 1
       }
     ],
     "by_sector": [
       {
+        "label": "Healthcare",
+        "value": 22
+      },
+      {
         "label": "Not Found",
-        "value": 49
+        "value": 16
       },
       {
         "label": "Professional Services",
-        "value": 13
+        "value": 14
       },
       {
         "label": "Manufacturing",
-        "value": 8
-      },
-      {
-        "label": "Healthcare",
-        "value": 7
+        "value": 11
       },
       {
         "label": "Technology",
-        "value": 6
+        "value": 10
+      },
+      {
+        "label": "Energy & Utilities",
+        "value": 5
+      },
+      {
+        "label": "Other",
+        "value": 4
+      },
+      {
+        "label": "Retail & E-Commerce",
+        "value": 3
+      },
+      {
+        "label": "Education",
+        "value": 3
       },
       {
         "label": "Transportation",
         "value": 3
-      },
-      {
-        "label": "Hospitality",
-        "value": 3
-      },
-      {
-        "label": "Retail & E-Commerce",
-        "value": 2
-      },
-      {
-        "label": "Education",
-        "value": 2
-      },
-      {
-        "label": "Financial Services",
-        "value": 2
       }
     ]
   },
