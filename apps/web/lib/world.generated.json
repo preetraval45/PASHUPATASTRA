@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-11T23:34:51+00:00",
+  "as_of": "2026-12-12T22:14:50+00:00",
   "kev": {
     "ok": true,
     "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
@@ -10,7 +10,7 @@
     "by_month": [
       {
         "label": "2025-12",
-        "value": 12
+        "value": 11
       },
       {
         "label": "2026-01",
@@ -209,25 +209,29 @@
     "by_day": [
       {
         "label": "2026-12-10",
-        "value": 53
+        "value": 13
       },
       {
         "label": "2026-12-11",
-        "value": 47
+        "value": 52
+      },
+      {
+        "label": "2026-12-12",
+        "value": 35
       }
     ],
     "by_group": [
       {
         "label": "thegentlemen",
-        "value": 24
+        "value": 19
       },
       {
-        "label": "N0n",
-        "value": 24
+        "label": "Shard",
+        "value": 9
       },
       {
-        "label": "ven0m",
-        "value": 10
+        "label": "Orova",
+        "value": 8
       },
       {
         "label": "2027 Dataleaks",
@@ -242,100 +246,100 @@
         "value": 5
       },
       {
-        "label": "Barracuda",
-        "value": 2
+        "label": "ven0m",
+        "value": 5
       },
       {
-        "label": "everest",
-        "value": 2
+        "label": "bravox",
+        "value": 3
+      },
+      {
+        "label": "interlock",
+        "value": 3
       },
       {
         "label": "qilin",
-        "value": 2
-      },
-      {
-        "label": "Wallstreet",
-        "value": 2
+        "value": 3
       }
     ],
     "by_country": [
       {
         "label": "US",
-        "value": 38
+        "value": 42
+      },
+      {
+        "label": "GB",
+        "value": 7
       },
       {
         "label": "CH",
-        "value": 11
+        "value": 6
       },
       {
         "label": "DE",
         "value": 6
       },
       {
-        "label": "GB",
-        "value": 5
+        "label": "AE",
+        "value": 4
+      },
+      {
+        "label": "IN",
+        "value": 4
       },
       {
         "label": "CA",
-        "value": 4
+        "value": 3
       },
       {
         "label": "TR",
         "value": 3
       },
       {
-        "label": "IE",
-        "value": 2
-      },
-      {
         "label": "TH",
-        "value": 2
-      },
-      {
-        "label": "AE",
         "value": 2
       }
     ],
     "by_sector": [
       {
-        "label": "Not Found",
-        "value": 30
-      },
-      {
         "label": "Professional Services",
-        "value": 13
-      },
-      {
-        "label": "Technology",
-        "value": 10
+        "value": 19
       },
       {
         "label": "Retail & E-Commerce",
-        "value": 8
+        "value": 12
       },
       {
         "label": "Healthcare",
-        "value": 8
+        "value": 11
+      },
+      {
+        "label": "Technology",
+        "value": 11
       },
       {
         "label": "Manufacturing",
-        "value": 7
+        "value": 10
+      },
+      {
+        "label": "Financial Services",
+        "value": 8
       },
       {
         "label": "Other",
         "value": 7
       },
       {
-        "label": "Financial Services",
-        "value": 6
-      },
-      {
         "label": "Transportation",
-        "value": 6
+        "value": 7
       },
       {
-        "label": "Agriculture and Food Production",
-        "value": 2
+        "label": "Not Found",
+        "value": 5
+      },
+      {
+        "label": "Government & Defense",
+        "value": 3
       }
     ]
   },
@@ -372,16 +376,16 @@
   "breaches": {
     "ok": true,
     "source": "https://haveibeenpwned.com/api/v3/breaches",
-    "breaches": 1061,
-    "accounts": 18140660786,
+    "breaches": 1062,
+    "accounts": 18140930513,
     "top_data_classes": [
       {
         "label": "Email addresses",
-        "value": 1054
+        "value": 1055
       },
       {
         "label": "Passwords",
-        "value": 678
+        "value": 679
       },
       {
         "label": "Names",
@@ -389,7 +393,7 @@
       },
       {
         "label": "Usernames",
-        "value": 489
+        "value": 490
       },
       {
         "label": "IP addresses",
@@ -405,7 +409,7 @@
       },
       {
         "label": "Dates of birth",
-        "value": 291
+        "value": 292
       },
       {
         "label": "Genders",
@@ -413,10 +417,18 @@
       },
       {
         "label": "Geographic locations",
-        "value": 152
+        "value": 153
       }
     ],
     "latest": [
+      {
+        "title": "Fnatic",
+        "domain": "fnatic.com",
+        "breach_date": "2026-12-11",
+        "added": "2026-12-12",
+        "accounts": 269727,
+        "verified": true
+      },
       {
         "title": "BreachForums (breached.st)",
         "domain": "breached.st",
@@ -487,14 +499,6 @@
         "breach_date": "2026-11-14",
         "added": "2026-11-20",
         "accounts": 3609421,
-        "verified": true
-      },
-      {
-        "title": "CastleRAT",
-        "domain": "",
-        "breach_date": "2026-11-12",
-        "added": "2026-11-13",
-        "accounts": 430557,
         "verified": true
       }
     ]
