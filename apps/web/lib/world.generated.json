@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-16T02:21:57+00:00",
+  "as_of": "2026-12-16T17:16:41+00:00",
   "kev": {
     "ok": true,
     "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
@@ -209,11 +209,15 @@
     "by_day": [
       {
         "label": "2026-12-14",
-        "value": 48
+        "value": 32
       },
       {
         "label": "2026-12-15",
-        "value": 52
+        "value": 53
+      },
+      {
+        "label": "2026-12-16",
+        "value": 15
       }
     ],
     "by_group": [
@@ -227,22 +231,18 @@
       },
       {
         "label": "Gorgona",
-        "value": 6
+        "value": 7
+      },
+      {
+        "label": "Vortex",
+        "value": 5
       },
       {
         "label": "emperador",
         "value": 5
       },
       {
-        "label": "qilin",
-        "value": 5
-      },
-      {
         "label": "ven0m",
-        "value": 5
-      },
-      {
-        "label": "metaencryptor",
         "value": 5
       },
       {
@@ -254,22 +254,26 @@
         "value": 4
       },
       {
-        "label": "EndZone",
+        "label": "qilin",
+        "value": 3
+      },
+      {
+        "label": "aurora",
         "value": 3
       }
     ],
     "by_country": [
       {
         "label": "US",
-        "value": 38
+        "value": 43
       },
       {
         "label": "CH",
         "value": 5
       },
       {
-        "label": "KR",
-        "value": 5
+        "label": "BR",
+        "value": 4
       },
       {
         "label": "RU",
@@ -284,53 +288,53 @@
         "value": 3
       },
       {
-        "label": "BR",
-        "value": 3
+        "label": "MX",
+        "value": 2
+      },
+      {
+        "label": "GB",
+        "value": 2
       },
       {
         "label": "FR",
-        "value": 3
-      },
-      {
-        "label": "MX",
         "value": 2
       }
     ],
     "by_sector": [
       {
         "label": "Professional Services",
-        "value": 18
+        "value": 20
       },
       {
-        "label": "Technology",
-        "value": 12
+        "label": "Not Found",
+        "value": 13
       },
       {
         "label": "Retail & E-Commerce",
         "value": 12
       },
       {
-        "label": "Not Found",
-        "value": 10
+        "label": "Healthcare",
+        "value": 11
       },
       {
         "label": "Manufacturing",
-        "value": 10
-      },
-      {
-        "label": "Other",
         "value": 9
       },
       {
-        "label": "Healthcare",
-        "value": 8
+        "label": "Financial Services",
+        "value": 7
+      },
+      {
+        "label": "Technology",
+        "value": 7
+      },
+      {
+        "label": "Other",
+        "value": 6
       },
       {
         "label": "Transportation",
-        "value": 5
-      },
-      {
-        "label": "Financial Services",
         "value": 5
       },
       {
