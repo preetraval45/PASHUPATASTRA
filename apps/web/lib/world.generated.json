@@ -1,16 +1,16 @@
 {
-  "as_of": "2026-12-15T01:51:07+00:00",
+  "as_of": "2026-12-16T02:21:57+00:00",
   "kev": {
     "ok": true,
     "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-    "catalog_version": "2026.12.11",
-    "total": 1826,
-    "added_last_30_days": 45,
-    "known_ransomware_use": 364,
+    "catalog_version": "2026.12.15",
+    "total": 1828,
+    "added_last_30_days": 47,
+    "known_ransomware_use": 366,
     "by_month": [
       {
         "label": "2025-12",
-        "value": 9
+        "value": 7
       },
       {
         "label": "2026-01",
@@ -58,7 +58,7 @@
       },
       {
         "label": "2026-12",
-        "value": 16
+        "value": 18
       }
     ],
     "top_vendors": [
@@ -104,6 +104,22 @@
       }
     ],
     "latest": [
+      {
+        "cve": "CVE-2026-142119",
+        "vendor": "ONLYOFFICE",
+        "product": "Workspace",
+        "name": "ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability",
+        "added": "2026-12-15",
+        "ransomware": false
+      },
+      {
+        "cve": "CVE-2026-123903",
+        "vendor": "Broadcom",
+        "product": "VMware vCenter Server",
+        "name": "Broadcom VMware vCenter Server Improper Authentication Vulnerability",
+        "added": "2026-12-15",
+        "ransomware": false
+      },
       {
         "cve": "CVE-2026-140097",
         "vendor": "Vite",
@@ -183,22 +199,6 @@
         "name": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
         "added": "2026-12-09",
         "ransomware": false
-      },
-      {
-        "cve": "CVE-2026-131530",
-        "vendor": "Cisco",
-        "product": "Secure Email Gateway",
-        "name": "Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability",
-        "added": "2026-12-09",
-        "ransomware": false
-      },
-      {
-        "cve": "CVE-2026-145693",
-        "vendor": "Microsoft",
-        "product": "Exchange Server",
-        "name": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
-        "added": "2026-12-07",
-        "ransomware": false
       }
     ]
   },
@@ -208,137 +208,133 @@
     "victims": 100,
     "by_day": [
       {
-        "label": "2026-12-12",
-        "value": 21
-      },
-      {
-        "label": "2026-12-13",
-        "value": 30
-      },
-      {
         "label": "2026-12-14",
-        "value": 49
+        "value": 48
+      },
+      {
+        "label": "2026-12-15",
+        "value": 52
       }
     ],
     "by_group": [
       {
+        "label": "BrainCipher",
+        "value": 22
+      },
+      {
         "label": "2027 Dataleaks",
-        "value": 13
+        "value": 15
       },
       {
         "label": "Gorgona",
-        "value": 11
+        "value": 6
       },
       {
-        "label": "Shard",
-        "value": 11
-      },
-      {
-        "label": "ven0m",
-        "value": 9
+        "label": "emperador",
+        "value": 5
       },
       {
         "label": "qilin",
-        "value": 8
+        "value": 5
       },
       {
-        "label": "akira",
-        "value": 6
+        "label": "ven0m",
+        "value": 5
       },
       {
         "label": "metaencryptor",
         "value": 5
       },
       {
-        "label": "osiris",
-        "value": 3
-      },
-      {
         "label": "play",
-        "value": 3
+        "value": 4
       },
       {
-        "label": "lockbit5",
-        "value": 2
+        "label": "Handsome Boy Hacking Club",
+        "value": 4
+      },
+      {
+        "label": "EndZone",
+        "value": 3
       }
     ],
     "by_country": [
       {
         "label": "US",
-        "value": 34
-      },
-      {
-        "label": "RU",
-        "value": 11
+        "value": 38
       },
       {
         "label": "CH",
-        "value": 10
+        "value": 5
       },
       {
         "label": "KR",
         "value": 5
       },
       {
+        "label": "RU",
+        "value": 4
+      },
+      {
+        "label": "IT",
+        "value": 4
+      },
+      {
         "label": "CA",
-        "value": 5
+        "value": 3
       },
       {
-        "label": "AE",
-        "value": 4
-      },
-      {
-        "label": "DE",
-        "value": 4
+        "label": "BR",
+        "value": 3
       },
       {
         "label": "FR",
-        "value": 2
+        "value": 3
       },
       {
-        "label": "GB",
+        "label": "MX",
         "value": 2
       }
     ],
     "by_sector": [
       {
         "label": "Professional Services",
-        "value": 17
+        "value": 18
       },
       {
         "label": "Technology",
-        "value": 16
-      },
-      {
-        "label": "Manufacturing",
-        "value": 14
-      },
-      {
-        "label": "Not Found",
         "value": 12
       },
       {
-        "label": "Other",
+        "label": "Retail & E-Commerce",
+        "value": 12
+      },
+      {
+        "label": "Not Found",
         "value": 10
       },
       {
-        "label": "Transportation",
-        "value": 7
+        "label": "Manufacturing",
+        "value": 10
+      },
+      {
+        "label": "Other",
+        "value": 9
       },
       {
         "label": "Healthcare",
-        "value": 6
+        "value": 8
       },
       {
-        "label": "Agriculture and Food Production",
-        "value": 4
+        "label": "Transportation",
+        "value": 5
       },
       {
         "label": "Financial Services",
-        "value": 3
+        "value": 5
       },
       {
-        "label": "Energy & Utilities",
+        "label": "Hospitality",
         "value": 3
       }
     ]
