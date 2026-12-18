@@ -1,16 +1,16 @@
 {
-  "as_of": "2026-12-17T13:10:25+00:00",
+  "as_of": "2026-12-18T12:50:33+00:00",
   "kev": {
     "ok": true,
     "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-    "catalog_version": "2026.12.16",
-    "total": 1850,
-    "added_last_30_days": 69,
+    "catalog_version": "2026.12.17",
+    "total": 1853,
+    "added_last_30_days": 71,
     "known_ransomware_use": 366,
     "by_month": [
       {
         "label": "2025-12",
-        "value": 6
+        "value": 3
       },
       {
         "label": "2026-01",
@@ -58,7 +58,7 @@
       },
       {
         "label": "2026-12",
-        "value": 40
+        "value": 43
       }
     ],
     "top_vendors": [
@@ -104,6 +104,30 @@
       }
     ],
     "latest": [
+      {
+        "cve": "CVE-2026-151754",
+        "vendor": "Barracuda Networks",
+        "product": "Email Security Gateway (ESG)",
+        "name": "Barracuda Email Security Gateway OS Command Injection Vulnerability",
+        "added": "2026-12-17",
+        "ransomware": false
+      },
+      {
+        "cve": "CVE-2026-154269",
+        "vendor": "Drupal",
+        "product": "Core",
+        "name": "Drupal Core Missing Authorization Vulnerability",
+        "added": "2026-12-17",
+        "ransomware": false
+      },
+      {
+        "cve": "CVE-2026-133146",
+        "vendor": "Ping Identity",
+        "product": "PingAM",
+        "name": "Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
+        "added": "2026-12-17",
+        "ransomware": false
+      },
       {
         "cve": "CVE-2022-32793",
         "vendor": "Apple",
@@ -175,30 +199,6 @@
         "name": "F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
         "added": "2026-12-16",
         "ransomware": false
-      },
-      {
-        "cve": "CVE-2025-54249",
-        "vendor": "Adobe",
-        "product": "Experience Manager",
-        "name": "Adobe Experience Manager Server-Side Request Forgery Vulnerability",
-        "added": "2026-12-16",
-        "ransomware": false
-      },
-      {
-        "cve": "CVE-2025-4576",
-        "vendor": "Liferay",
-        "product": "Portal and DXP",
-        "name": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
-        "added": "2026-12-16",
-        "ransomware": false
-      },
-      {
-        "cve": "CVE-2025-4123",
-        "vendor": "Grafana",
-        "product": "Grafana",
-        "name": "Grafana Cross-Site Scripting and Open Redirect Vulnerability",
-        "added": "2026-12-16",
-        "ransomware": false
       }
     ]
   },
@@ -208,134 +208,142 @@
     "victims": 100,
     "by_day": [
       {
+        "label": "2026-12-12",
+        "value": 1
+      },
+      {
         "label": "2026-12-16",
-        "value": 89
+        "value": 40
       },
       {
         "label": "2026-12-17",
-        "value": 11
+        "value": 41
+      },
+      {
+        "label": "2026-12-18",
+        "value": 18
       }
     ],
     "by_group": [
       {
         "label": "2027 Dataleaks",
-        "value": 52
+        "value": 35
       },
       {
-        "label": "N0n",
-        "value": 24
+        "label": "medusalocker",
+        "value": 15
       },
       {
-        "label": "Memory Hole",
-        "value": 7
+        "label": "play",
+        "value": 5
+      },
+      {
+        "label": "Vortex",
+        "value": 4
+      },
+      {
+        "label": "emperador",
+        "value": 4
+      },
+      {
+        "label": "qilin",
+        "value": 4
+      },
+      {
+        "label": "rhysida",
+        "value": 3
+      },
+      {
+        "label": "lockbit5",
+        "value": 3
       },
       {
         "label": "thegentlemen",
-        "value": 5
+        "value": 3
       },
       {
         "label": "anubis",
         "value": 3
-      },
-      {
-        "label": "EndZone",
-        "value": 2
-      },
-      {
-        "label": "rhysida",
-        "value": 2
-      },
-      {
-        "label": "Vortex",
-        "value": 2
-      },
-      {
-        "label": "Gorgona",
-        "value": 1
-      },
-      {
-        "label": "play",
-        "value": 1
       }
     ],
     "by_country": [
       {
         "label": "US",
-        "value": 49
+        "value": 35
       },
       {
         "label": "GB",
-        "value": 9
-      },
-      {
-        "label": "AU",
-        "value": 6
+        "value": 8
       },
       {
         "label": "BR",
+        "value": 5
+      },
+      {
+        "label": "AU",
+        "value": 4
+      },
+      {
+        "label": "ES",
         "value": 3
       },
       {
-        "label": "FR",
+        "label": "DE",
         "value": 3
       },
       {
         "label": "CA",
-        "value": 3
-      },
-      {
-        "label": "FI",
         "value": 2
       },
       {
-        "label": "MX",
+        "label": "FR",
         "value": 2
       },
       {
-        "label": "DE",
+        "label": "IN",
         "value": 2
       }
     ],
     "by_sector": [
-      {
-        "label": "Not Found",
-        "value": 29
-      },
       {
         "label": "Professional Services",
         "value": 24
       },
       {
         "label": "Healthcare",
-        "value": 21
+        "value": 13
+      },
+      {
+        "label": "Not Found",
+        "value": 12
       },
       {
         "label": "Technology",
-        "value": 8
+        "value": 11
       },
       {
         "label": "Financial Services",
-        "value": 5
-      },
-      {
-        "label": "Retail & E-Commerce",
-        "value": 5
+        "value": 9
       },
       {
         "label": "Government & Defense",
+        "value": 8
+      },
+      {
+        "label": "Retail & E-Commerce",
+        "value": 7
+      },
+      {
+        "label": "Education",
+        "value": 4
+      },
+      {
+        "label": "Manufacturing",
         "value": 4
       },
       {
         "label": "Other",
-        "value": 2
-      },
-      {
-        "label": "Agriculture and Food Production",
-        "value": 1
-      },
-      {
-        "label": "Education",
-        "value": 1
+        "value": 3
       }
     ]
   },
