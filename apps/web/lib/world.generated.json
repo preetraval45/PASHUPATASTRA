@@ -1,11 +1,11 @@
 {
-  "as_of": "2026-12-18T12:50:33+00:00",
+  "as_of": "2026-12-19T12:13:59+00:00",
   "kev": {
     "ok": true,
     "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-    "catalog_version": "2026.12.17",
-    "total": 1853,
-    "added_last_30_days": 71,
+    "catalog_version": "2026.12.18",
+    "total": 1861,
+    "added_last_30_days": 75,
     "known_ransomware_use": 366,
     "by_month": [
       {
@@ -58,7 +58,7 @@
       },
       {
         "label": "2026-12",
-        "value": 43
+        "value": 51
       }
     ],
     "top_vendors": [
@@ -105,6 +105,86 @@
     ],
     "latest": [
       {
+        "cve": "CVE-2026-152070",
+        "vendor": "Acronis",
+        "product": "Acronis Backup",
+        "name": "Acronis Backup Improper Authorization Vulnerability",
+        "added": "2026-12-18",
+        "ransomware": false
+      },
+      {
+        "cve": "CVE-2026-152079",
+        "vendor": "Acronis",
+        "product": "Acronis Backup",
+        "name": "Acronis Backup OS Command Injection Vulnerability",
+        "added": "2026-12-18",
+        "ransomware": false
+      },
+      {
+        "cve": "CVE-2026-146888",
+        "vendor": "Mitel",
+        "product": "MiCollab",
+        "name": "Mitel MiCollab OS Command Injection Vulnerability",
+        "added": "2026-12-18",
+        "ransomware": false
+      },
+      {
+        "cve": "CVE-2026-146879",
+        "vendor": "Mitel",
+        "product": "MiCollab",
+        "name": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
+        "added": "2026-12-18",
+        "ransomware": false
+      },
+      {
+        "cve": "CVE-2026-146868",
+        "vendor": "Mitel",
+        "product": "MiCollab and MiVoice",
+        "name": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
+        "added": "2026-12-18",
+        "ransomware": false
+      },
+      {
+        "cve": "CVE-2026-146859",
+        "vendor": "Mitel",
+        "product": "MiCollab",
+        "name": "Mitel MiCollab OS Command Injection Vulnerability",
+        "added": "2026-12-18",
+        "ransomware": false
+      },
+      {
+        "cve": "CVE-2026-146857",
+        "vendor": "Mitel",
+        "product": "MiCollab",
+        "name": "Mitel MiCollab SQL Injection Vulnerability",
+        "added": "2026-12-18",
+        "ransomware": false
+      },
+      {
+        "cve": "CVE-2026-155117",
+        "vendor": "Mitel",
+        "product": "MiCollab",
+        "name": "Mitel MiCollab Untrusted Search Path Vulnerability",
+        "added": "2026-12-18",
+        "ransomware": false
+      },
+      {
+        "cve": "CVE-2026-155111",
+        "vendor": "Mitel",
+        "product": "MiCollab",
+        "name": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
+        "added": "2026-12-18",
+        "ransomware": false
+      },
+      {
+        "cve": "CVE-2026-155112",
+        "vendor": "Mitel",
+        "product": "MiCollab",
+        "name": "Mitel MiCollab OS Command Injection Vulnerability",
+        "added": "2026-12-18",
+        "ransomware": false
+      },
+      {
         "cve": "CVE-2026-151754",
         "vendor": "Barracuda Networks",
         "product": "Email Security Gateway (ESG)",
@@ -118,86 +198,6 @@
         "product": "Core",
         "name": "Drupal Core Missing Authorization Vulnerability",
         "added": "2026-12-17",
-        "ransomware": false
-      },
-      {
-        "cve": "CVE-2026-133146",
-        "vendor": "Ping Identity",
-        "product": "PingAM",
-        "name": "Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
-        "added": "2026-12-17",
-        "ransomware": false
-      },
-      {
-        "cve": "CVE-2022-32793",
-        "vendor": "Apple",
-        "product": "Multiple Products",
-        "name": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
-        "added": "2026-12-16",
-        "ransomware": false
-      },
-      {
-        "cve": "CVE-2022-26771",
-        "vendor": "Apple",
-        "product": "Multiple Products",
-        "name": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
-        "added": "2026-12-16",
-        "ransomware": false
-      },
-      {
-        "cve": "CVE-2024-3157",
-        "vendor": "Google",
-        "product": "Chromium",
-        "name": "Google Chromium Out-of-Bounds Write Vulnerability",
-        "added": "2026-12-16",
-        "ransomware": false
-      },
-      {
-        "cve": "CVE-2026-120017",
-        "vendor": "SAP",
-        "product": "NetWeaver AS ABAP and ABAP Platform",
-        "name": "SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability",
-        "added": "2026-12-16",
-        "ransomware": false
-      },
-      {
-        "cve": "CVE-2025-29927",
-        "vendor": "Vercel",
-        "product": "Next.js",
-        "name": "Vercel Next.js Improper Authorization Vulnerability",
-        "added": "2026-12-16",
-        "ransomware": false
-      },
-      {
-        "cve": "CVE-2026-86934",
-        "vendor": "Claris",
-        "product": "FileMaker Server",
-        "name": "Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability",
-        "added": "2026-12-16",
-        "ransomware": false
-      },
-      {
-        "cve": "CVE-2026-58072",
-        "vendor": "Veeam",
-        "product": "Service Provider Console",
-        "name": "Veeam Service Provider Console Path Traversal Vulnerability",
-        "added": "2026-12-16",
-        "ransomware": false
-      },
-      {
-        "cve": "CVE-2026-58073",
-        "vendor": "Veeam",
-        "product": "Service Provider Console",
-        "name": "Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-        "added": "2026-12-16",
-        "ransomware": false
-      },
-      {
-        "cve": "CVE-2026-41225",
-        "vendor": "F5",
-        "product": "BIG-IP",
-        "name": "F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
-        "added": "2026-12-16",
         "ransomware": false
       }
     ]
@@ -213,29 +213,41 @@
       },
       {
         "label": "2026-12-16",
-        "value": 40
+        "value": 28
       },
       {
         "label": "2026-12-17",
-        "value": 41
+        "value": 40
       },
       {
         "label": "2026-12-18",
-        "value": 18
+        "value": 27
+      },
+      {
+        "label": "2026-12-19",
+        "value": 4
       }
     ],
     "by_group": [
       {
         "label": "2027 Dataleaks",
-        "value": 35
+        "value": 27
       },
       {
         "label": "medusalocker",
-        "value": 15
+        "value": 14
+      },
+      {
+        "label": "rhysida",
+        "value": 6
       },
       {
         "label": "play",
         "value": 5
+      },
+      {
+        "label": "EndZone",
+        "value": 4
       },
       {
         "label": "Vortex",
@@ -250,30 +262,22 @@
         "value": 4
       },
       {
-        "label": "rhysida",
-        "value": 3
-      },
-      {
         "label": "lockbit5",
         "value": 3
       },
       {
-        "label": "thegentlemen",
-        "value": 3
-      },
-      {
-        "label": "anubis",
-        "value": 3
+        "label": "Handsome Boy Hacking Club",
+        "value": 2
       }
     ],
     "by_country": [
       {
         "label": "US",
-        "value": 35
+        "value": 34
       },
       {
         "label": "GB",
-        "value": 8
+        "value": 6
       },
       {
         "label": "BR",
@@ -284,11 +288,11 @@
         "value": 4
       },
       {
-        "label": "ES",
+        "label": "PH",
         "value": 3
       },
       {
-        "label": "DE",
+        "label": "ES",
         "value": 3
       },
       {
@@ -296,54 +300,54 @@
         "value": 2
       },
       {
-        "label": "FR",
+        "label": "IT",
         "value": 2
       },
       {
-        "label": "IN",
+        "label": "IL",
         "value": 2
       }
     ],
     "by_sector": [
       {
         "label": "Professional Services",
-        "value": 24
-      },
-      {
-        "label": "Healthcare",
-        "value": 13
+        "value": 23
       },
       {
         "label": "Not Found",
         "value": 12
       },
       {
-        "label": "Technology",
+        "label": "Financial Services",
         "value": 11
       },
       {
-        "label": "Financial Services",
+        "label": "Government & Defense",
+        "value": 11
+      },
+      {
+        "label": "Healthcare",
+        "value": 11
+      },
+      {
+        "label": "Technology",
         "value": 9
       },
       {
-        "label": "Government & Defense",
+        "label": "Retail & E-Commerce",
         "value": 8
       },
       {
-        "label": "Retail & E-Commerce",
-        "value": 7
+        "label": "Manufacturing",
+        "value": 5
       },
       {
         "label": "Education",
-        "value": 4
+        "value": 2
       },
       {
-        "label": "Manufacturing",
-        "value": 4
-      },
-      {
-        "label": "Other",
-        "value": 3
+        "label": "Agriculture and Food Production",
+        "value": 2
       }
     ]
   },
