@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-19T12:13:59+00:00",
+  "as_of": "2026-12-20T12:22:31+00:00",
   "kev": {
     "ok": true,
     "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
@@ -10,7 +10,7 @@
     "by_month": [
       {
         "label": "2025-12",
-        "value": 3
+        "value": 2
       },
       {
         "label": "2026-01",
@@ -213,11 +213,11 @@
       },
       {
         "label": "2026-12-16",
-        "value": 28
+        "value": 8
       },
       {
         "label": "2026-12-17",
-        "value": 40
+        "value": 37
       },
       {
         "label": "2026-12-18",
@@ -225,24 +225,36 @@
       },
       {
         "label": "2026-12-19",
+        "value": 23
+      },
+      {
+        "label": "2026-12-20",
         "value": 4
       }
     ],
     "by_group": [
       {
-        "label": "2027 Dataleaks",
-        "value": 27
-      },
-      {
         "label": "medusalocker",
         "value": 14
       },
       {
-        "label": "rhysida",
+        "label": "2027 Dataleaks",
+        "value": 11
+      },
+      {
+        "label": "ven0m",
+        "value": 7
+      },
+      {
+        "label": "qilin",
         "value": 6
       },
       {
-        "label": "play",
+        "label": "emperador",
+        "value": 5
+      },
+      {
+        "label": "rhysida",
         "value": 5
       },
       {
@@ -254,37 +266,33 @@
         "value": 4
       },
       {
-        "label": "emperador",
+        "label": "play",
         "value": 4
       },
       {
-        "label": "qilin",
-        "value": 4
-      },
-      {
-        "label": "lockbit5",
+        "label": "Sub-Rosa",
         "value": 3
-      },
-      {
-        "label": "Handsome Boy Hacking Club",
-        "value": 2
       }
     ],
     "by_country": [
       {
         "label": "US",
-        "value": 34
+        "value": 29
+      },
+      {
+        "label": "CH",
+        "value": 9
       },
       {
         "label": "GB",
-        "value": 6
-      },
-      {
-        "label": "BR",
         "value": 5
       },
       {
-        "label": "AU",
+        "label": "BR",
+        "value": 4
+      },
+      {
+        "label": "ES",
         "value": 4
       },
       {
@@ -292,26 +300,22 @@
         "value": 3
       },
       {
-        "label": "ES",
-        "value": 3
+        "label": "SG",
+        "value": 2
+      },
+      {
+        "label": "AU",
+        "value": 2
       },
       {
         "label": "CA",
-        "value": 2
-      },
-      {
-        "label": "IT",
-        "value": 2
-      },
-      {
-        "label": "IL",
         "value": 2
       }
     ],
     "by_sector": [
       {
         "label": "Professional Services",
-        "value": 23
+        "value": 15
       },
       {
         "label": "Not Found",
@@ -322,32 +326,32 @@
         "value": 11
       },
       {
+        "label": "Technology",
+        "value": 11
+      },
+      {
         "label": "Government & Defense",
         "value": 11
       },
       {
         "label": "Healthcare",
-        "value": 11
-      },
-      {
-        "label": "Technology",
-        "value": 9
-      },
-      {
-        "label": "Retail & E-Commerce",
         "value": 8
       },
       {
         "label": "Manufacturing",
-        "value": 5
+        "value": 7
       },
       {
-        "label": "Education",
-        "value": 2
+        "label": "Other",
+        "value": 6
       },
       {
-        "label": "Agriculture and Food Production",
-        "value": 2
+        "label": "Energy & Utilities",
+        "value": 4
+      },
+      {
+        "label": "Retail & E-Commerce",
+        "value": 4
       }
     ]
   },
@@ -384,12 +388,12 @@
   "breaches": {
     "ok": true,
     "source": "https://haveibeenpwned.com/api/v3/breaches",
-    "breaches": 1062,
-    "accounts": 18140930513,
+    "breaches": 1063,
+    "accounts": 18141978800,
     "top_data_classes": [
       {
         "label": "Email addresses",
-        "value": 1055
+        "value": 1056
       },
       {
         "label": "Passwords",
@@ -397,18 +401,18 @@
       },
       {
         "label": "Names",
-        "value": 573
+        "value": 574
       },
       {
         "label": "Usernames",
         "value": 490
       },
       {
-        "label": "IP addresses",
-        "value": 389
+        "label": "Phone numbers",
+        "value": 390
       },
       {
-        "label": "Phone numbers",
+        "label": "IP addresses",
         "value": 389
       },
       {
@@ -425,10 +429,18 @@
       },
       {
         "label": "Geographic locations",
-        "value": 153
+        "value": 154
       }
     ],
     "latest": [
+      {
+        "title": "Nestlé",
+        "domain": "nestle.com",
+        "breach_date": "2026-12-07",
+        "added": "2026-12-20",
+        "accounts": 1048287,
+        "verified": true
+      },
       {
         "title": "Fnatic",
         "domain": "fnatic.com",
@@ -499,14 +511,6 @@
         "breach_date": "2026-11-02",
         "added": "2026-11-20",
         "accounts": 724323,
-        "verified": true
-      },
-      {
-        "title": "Careers360",
-        "domain": "careers360.com",
-        "breach_date": "2026-11-14",
-        "added": "2026-11-20",
-        "accounts": 3609421,
         "verified": true
       }
     ]
