@@ -1,11 +1,11 @@
 {
-  "as_of": "2026-12-20T12:22:31+00:00",
+  "as_of": "2026-12-21T15:28:45+00:00",
   "kev": {
     "ok": true,
     "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
     "catalog_version": "2026.12.18",
     "total": 1861,
-    "added_last_30_days": 75,
+    "added_last_30_days": 71,
     "known_ransomware_use": 366,
     "by_month": [
       {
@@ -208,16 +208,12 @@
     "victims": 100,
     "by_day": [
       {
-        "label": "2026-12-12",
+        "label": "2025-12-01",
         "value": 1
       },
       {
-        "label": "2026-12-16",
-        "value": 8
-      },
-      {
         "label": "2026-12-17",
-        "value": 37
+        "value": 9
       },
       {
         "label": "2026-12-18",
@@ -225,86 +221,90 @@
       },
       {
         "label": "2026-12-19",
-        "value": 23
+        "value": 21
       },
       {
         "label": "2026-12-20",
-        "value": 4
+        "value": 18
+      },
+      {
+        "label": "2026-12-21",
+        "value": 24
       }
     ],
     "by_group": [
       {
+        "label": "N0n",
+        "value": 20
+      },
+      {
         "label": "medusalocker",
-        "value": 14
-      },
-      {
-        "label": "2027 Dataleaks",
-        "value": 11
-      },
-      {
-        "label": "ven0m",
-        "value": 7
-      },
-      {
-        "label": "qilin",
-        "value": 6
-      },
-      {
-        "label": "emperador",
-        "value": 5
+        "value": 12
       },
       {
         "label": "rhysida",
-        "value": 5
+        "value": 9
       },
       {
-        "label": "EndZone",
+        "label": "ven0m",
+        "value": 6
+      },
+      {
+        "label": "Barracuda",
         "value": 4
       },
       {
-        "label": "Vortex",
+        "label": "emperador",
         "value": 4
       },
       {
-        "label": "play",
-        "value": 4
+        "label": "qilin",
+        "value": 3
       },
       {
         "label": "Sub-Rosa",
+        "value": 3
+      },
+      {
+        "label": "2027 Dataleaks",
+        "value": 3
+      },
+      {
+        "label": "metaencryptor",
         "value": 3
       }
     ],
     "by_country": [
       {
         "label": "US",
-        "value": 29
+        "value": 37
       },
       {
         "label": "CH",
-        "value": 9
-      },
-      {
-        "label": "GB",
-        "value": 5
+        "value": 7
       },
       {
         "label": "BR",
-        "value": 4
+        "value": 5
+      },
+      {
+        "label": "BE",
+        "value": 3
       },
       {
         "label": "ES",
-        "value": 4
+        "value": 3
       },
       {
         "label": "PH",
         "value": 3
       },
       {
-        "label": "SG",
+        "label": "DE",
         "value": 2
       },
       {
-        "label": "AU",
+        "label": "PL",
         "value": 2
       },
       {
@@ -314,43 +314,43 @@
     ],
     "by_sector": [
       {
-        "label": "Professional Services",
-        "value": 15
-      },
-      {
-        "label": "Not Found",
-        "value": 12
+        "label": "Healthcare",
+        "value": 20
       },
       {
         "label": "Financial Services",
         "value": 11
       },
       {
-        "label": "Technology",
-        "value": 11
-      },
-      {
         "label": "Government & Defense",
-        "value": 11
+        "value": 10
       },
       {
-        "label": "Healthcare",
+        "label": "Not Found",
+        "value": 10
+      },
+      {
+        "label": "Technology",
+        "value": 10
+      },
+      {
+        "label": "Professional Services",
         "value": 8
       },
       {
         "label": "Manufacturing",
-        "value": 7
-      },
-      {
-        "label": "Other",
         "value": 6
       },
       {
-        "label": "Energy & Utilities",
-        "value": 4
+        "label": "Other",
+        "value": 5
       },
       {
-        "label": "Retail & E-Commerce",
+        "label": "Education",
+        "value": 5
+      },
+      {
+        "label": "Hospitality",
         "value": 4
       }
     ]
