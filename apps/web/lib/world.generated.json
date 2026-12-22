@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-21T15:28:45+00:00",
+  "as_of": "2026-12-22T14:06:27+00:00",
   "kev": {
     "ok": true,
     "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
@@ -208,142 +208,126 @@
     "victims": 100,
     "by_day": [
       {
-        "label": "2025-12-01",
-        "value": 1
-      },
-      {
-        "label": "2026-12-17",
-        "value": 9
-      },
-      {
-        "label": "2026-12-18",
-        "value": 27
-      },
-      {
-        "label": "2026-12-19",
-        "value": 21
-      },
-      {
         "label": "2026-12-20",
-        "value": 18
+        "value": 10
       },
       {
         "label": "2026-12-21",
-        "value": 24
+        "value": 78
+      },
+      {
+        "label": "2026-12-22",
+        "value": 12
       }
     ],
     "by_group": [
+      {
+        "label": "2027 Dataleaks",
+        "value": 30
+      },
       {
         "label": "N0n",
         "value": 20
       },
       {
-        "label": "medusalocker",
-        "value": 12
-      },
-      {
         "label": "rhysida",
-        "value": 9
-      },
-      {
-        "label": "ven0m",
         "value": 6
       },
       {
+        "label": "spacebears",
+        "value": 6
+      },
+      {
+        "label": "Dark Project",
+        "value": 5
+      },
+      {
+        "label": "Global Secret Group",
+        "value": 3
+      },
+      {
         "label": "Barracuda",
-        "value": 4
-      },
-      {
-        "label": "emperador",
-        "value": 4
-      },
-      {
-        "label": "qilin",
         "value": 3
       },
       {
-        "label": "Sub-Rosa",
-        "value": 3
+        "label": "Spirals",
+        "value": 2
       },
       {
-        "label": "2027 Dataleaks",
-        "value": 3
+        "label": "Redwire",
+        "value": 2
       },
       {
-        "label": "metaencryptor",
-        "value": 3
+        "label": "Vortex",
+        "value": 2
       }
     ],
     "by_country": [
       {
         "label": "US",
-        "value": 37
-      },
-      {
-        "label": "CH",
-        "value": 7
-      },
-      {
-        "label": "BR",
-        "value": 5
-      },
-      {
-        "label": "BE",
-        "value": 3
-      },
-      {
-        "label": "ES",
-        "value": 3
-      },
-      {
-        "label": "PH",
-        "value": 3
+        "value": 45
       },
       {
         "label": "DE",
+        "value": 8
+      },
+      {
+        "label": "AU",
+        "value": 5
+      },
+      {
+        "label": "NZ",
+        "value": 5
+      },
+      {
+        "label": "GB",
+        "value": 3
+      },
+      {
+        "label": "CH",
         "value": 2
       },
       {
-        "label": "PL",
+        "label": "BE",
         "value": 2
       },
       {
-        "label": "CA",
+        "label": "IN",
+        "value": 2
+      },
+      {
+        "label": "ES",
         "value": 2
       }
     ],
     "by_sector": [
       {
         "label": "Healthcare",
-        "value": 20
-      },
-      {
-        "label": "Financial Services",
-        "value": 11
-      },
-      {
-        "label": "Government & Defense",
-        "value": 10
-      },
-      {
-        "label": "Not Found",
-        "value": 10
-      },
-      {
-        "label": "Technology",
-        "value": 10
+        "value": 32
       },
       {
         "label": "Professional Services",
+        "value": 14
+      },
+      {
+        "label": "Not Found",
+        "value": 8
+      },
+      {
+        "label": "Technology",
         "value": 8
       },
       {
         "label": "Manufacturing",
-        "value": 6
+        "value": 7
       },
       {
         "label": "Other",
-        "value": 5
+        "value": 6
+      },
+      {
+        "label": "Financial Services",
+        "value": 6
       },
       {
         "label": "Education",
@@ -351,6 +335,10 @@
       },
       {
         "label": "Hospitality",
+        "value": 4
+      },
+      {
+        "label": "Government & Defense",
         "value": 4
       }
     ]
