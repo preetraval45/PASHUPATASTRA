@@ -1,16 +1,16 @@
 {
-  "as_of": "2026-12-22T14:06:27+00:00",
+  "as_of": "2026-12-23T13:52:28+00:00",
   "kev": {
     "ok": true,
     "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-    "catalog_version": "2026.12.18",
-    "total": 1861,
-    "added_last_30_days": 71,
+    "catalog_version": "2026.12.22",
+    "total": 1863,
+    "added_last_30_days": 73,
     "known_ransomware_use": 366,
     "by_month": [
       {
         "label": "2025-12",
-        "value": 2
+        "value": 1
       },
       {
         "label": "2026-01",
@@ -58,7 +58,7 @@
       },
       {
         "label": "2026-12",
-        "value": 51
+        "value": 53
       }
     ],
     "top_vendors": [
@@ -72,7 +72,7 @@
       },
       {
         "label": "Apple",
-        "value": 98
+        "value": 99
       },
       {
         "label": "Adobe",
@@ -104,6 +104,22 @@
       }
     ],
     "latest": [
+      {
+        "cve": "CVE-2026-138442",
+        "vendor": "ServiceNow",
+        "product": "ServiceNow AI Platform",
+        "name": "ServiceNow AI Platform Unsafe Reflection Vulnerability",
+        "added": "2026-12-22",
+        "ransomware": false
+      },
+      {
+        "cve": "CVE-2026-145459",
+        "vendor": "Apple",
+        "product": "iOS and iPadOS",
+        "name": "Apple iOS and iPadOS SQL Injection Vulnerability",
+        "added": "2026-12-22",
+        "ransomware": false
+      },
       {
         "cve": "CVE-2026-152070",
         "vendor": "Acronis",
@@ -183,22 +199,6 @@
         "name": "Mitel MiCollab OS Command Injection Vulnerability",
         "added": "2026-12-18",
         "ransomware": false
-      },
-      {
-        "cve": "CVE-2026-151754",
-        "vendor": "Barracuda Networks",
-        "product": "Email Security Gateway (ESG)",
-        "name": "Barracuda Email Security Gateway OS Command Injection Vulnerability",
-        "added": "2026-12-17",
-        "ransomware": false
-      },
-      {
-        "cve": "CVE-2026-154269",
-        "vendor": "Drupal",
-        "product": "Core",
-        "name": "Drupal Core Missing Authorization Vulnerability",
-        "added": "2026-12-17",
-        "ransomware": false
       }
     ]
   },
@@ -208,64 +208,64 @@
     "victims": 100,
     "by_day": [
       {
-        "label": "2026-12-20",
-        "value": 10
-      },
-      {
         "label": "2026-12-21",
-        "value": 78
+        "value": 45
       },
       {
         "label": "2026-12-22",
-        "value": 12
+        "value": 49
+      },
+      {
+        "label": "2026-12-23",
+        "value": 6
       }
     ],
     "by_group": [
       {
         "label": "2027 Dataleaks",
-        "value": 30
+        "value": 28
       },
       {
-        "label": "N0n",
-        "value": 20
+        "label": "Redwire",
+        "value": 15
       },
       {
-        "label": "rhysida",
+        "label": "safepay",
+        "value": 8
+      },
+      {
+        "label": "Global Secret Group",
         "value": 6
       },
       {
         "label": "spacebears",
-        "value": 6
+        "value": 5
       },
       {
         "label": "Dark Project",
         "value": 5
       },
       {
-        "label": "Global Secret Group",
+        "label": "BrainCipher",
+        "value": 4
+      },
+      {
+        "label": "Aoqin",
+        "value": 4
+      },
+      {
+        "label": "play",
         "value": 3
       },
       {
-        "label": "Barracuda",
+        "label": "incransom",
         "value": 3
-      },
-      {
-        "label": "Spirals",
-        "value": 2
-      },
-      {
-        "label": "Redwire",
-        "value": 2
-      },
-      {
-        "label": "Vortex",
-        "value": 2
       }
     ],
     "by_country": [
       {
         "label": "US",
-        "value": 45
+        "value": 43
       },
       {
         "label": "DE",
@@ -273,7 +273,7 @@
       },
       {
         "label": "AU",
-        "value": 5
+        "value": 6
       },
       {
         "label": "NZ",
@@ -281,65 +281,65 @@
       },
       {
         "label": "GB",
-        "value": 3
+        "value": 4
       },
       {
         "label": "CH",
-        "value": 2
+        "value": 3
       },
       {
-        "label": "BE",
-        "value": 2
+        "label": "ES",
+        "value": 3
       },
       {
         "label": "IN",
         "value": 2
       },
       {
-        "label": "ES",
+        "label": "CO",
         "value": 2
       }
     ],
     "by_sector": [
       {
         "label": "Healthcare",
-        "value": 32
+        "value": 22
       },
       {
         "label": "Professional Services",
-        "value": 14
-      },
-      {
-        "label": "Not Found",
-        "value": 8
-      },
-      {
-        "label": "Technology",
-        "value": 8
+        "value": 19
       },
       {
         "label": "Manufacturing",
-        "value": 7
+        "value": 12
+      },
+      {
+        "label": "Technology",
+        "value": 9
       },
       {
         "label": "Other",
-        "value": 6
+        "value": 7
+      },
+      {
+        "label": "Not Found",
+        "value": 7
       },
       {
         "label": "Financial Services",
         "value": 6
       },
       {
-        "label": "Education",
+        "label": "Transportation",
         "value": 5
       },
       {
-        "label": "Hospitality",
+        "label": "Energy & Utilities",
         "value": 4
       },
       {
-        "label": "Government & Defense",
-        "value": 4
+        "label": "Retail & E-Commerce",
+        "value": 2
       }
     ]
   },
