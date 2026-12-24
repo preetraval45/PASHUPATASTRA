@@ -1,11 +1,11 @@
 {
-  "as_of": "2026-12-23T13:52:28+00:00",
+  "as_of": "2026-12-24T13:56:25+00:00",
   "kev": {
     "ok": true,
     "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-    "catalog_version": "2026.12.22",
-    "total": 1863,
-    "added_last_30_days": 73,
+    "catalog_version": "2026.12.23",
+    "total": 1867,
+    "added_last_30_days": 75,
     "known_ransomware_use": 366,
     "by_month": [
       {
@@ -58,7 +58,7 @@
       },
       {
         "label": "2026-12",
-        "value": 53
+        "value": 57
       }
     ],
     "top_vendors": [
@@ -104,6 +104,38 @@
       }
     ],
     "latest": [
+      {
+        "cve": "CVE-2026-156442",
+        "vendor": "Quantum",
+        "product": "CatDV",
+        "name": "Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
+        "added": "2026-12-23",
+        "ransomware": false
+      },
+      {
+        "cve": "CVE-2026-156441",
+        "vendor": "Quantum",
+        "product": "CatDV",
+        "name": "Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
+        "added": "2026-12-23",
+        "ransomware": false
+      },
+      {
+        "cve": "CVE-2026-125615",
+        "vendor": "Six Apart",
+        "product": "Movable Type",
+        "name": "Six Apart Movable Type OS Command Injection Vulnerability",
+        "added": "2026-12-23",
+        "ransomware": false
+      },
+      {
+        "cve": "CVE-2026-144980",
+        "vendor": "Six Apart",
+        "product": "Movable Type",
+        "name": "Six Apart Movable Type Observable Discrepancy Vulnerability",
+        "added": "2026-12-23",
+        "ransomware": false
+      },
       {
         "cve": "CVE-2026-138442",
         "vendor": "ServiceNow",
@@ -167,38 +199,6 @@
         "name": "Mitel MiCollab OS Command Injection Vulnerability",
         "added": "2026-12-18",
         "ransomware": false
-      },
-      {
-        "cve": "CVE-2026-146857",
-        "vendor": "Mitel",
-        "product": "MiCollab",
-        "name": "Mitel MiCollab SQL Injection Vulnerability",
-        "added": "2026-12-18",
-        "ransomware": false
-      },
-      {
-        "cve": "CVE-2026-155117",
-        "vendor": "Mitel",
-        "product": "MiCollab",
-        "name": "Mitel MiCollab Untrusted Search Path Vulnerability",
-        "added": "2026-12-18",
-        "ransomware": false
-      },
-      {
-        "cve": "CVE-2026-155111",
-        "vendor": "Mitel",
-        "product": "MiCollab",
-        "name": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
-        "added": "2026-12-18",
-        "ransomware": false
-      },
-      {
-        "cve": "CVE-2026-155112",
-        "vendor": "Mitel",
-        "product": "MiCollab",
-        "name": "Mitel MiCollab OS Command Injection Vulnerability",
-        "added": "2026-12-18",
-        "ransomware": false
       }
     ]
   },
@@ -209,21 +209,25 @@
     "by_day": [
       {
         "label": "2026-12-21",
-        "value": 45
+        "value": 3
       },
       {
         "label": "2026-12-22",
-        "value": 49
+        "value": 48
       },
       {
         "label": "2026-12-23",
-        "value": 6
+        "value": 31
+      },
+      {
+        "label": "2026-12-24",
+        "value": 18
       }
     ],
     "by_group": [
       {
-        "label": "2027 Dataleaks",
-        "value": 28
+        "label": "everest",
+        "value": 16
       },
       {
         "label": "Redwire",
@@ -234,27 +238,27 @@
         "value": 8
       },
       {
-        "label": "Global Secret Group",
-        "value": 6
-      },
-      {
-        "label": "spacebears",
-        "value": 5
-      },
-      {
-        "label": "Dark Project",
-        "value": 5
+        "label": "play",
+        "value": 7
       },
       {
         "label": "BrainCipher",
+        "value": 5
+      },
+      {
+        "label": "qilin",
+        "value": 5
+      },
+      {
+        "label": "Global Secret Group",
         "value": 4
       },
       {
-        "label": "Aoqin",
-        "value": 4
+        "label": "rhysida",
+        "value": 3
       },
       {
-        "label": "play",
+        "label": "Vexy Ransomware",
         "value": 3
       },
       {
@@ -265,18 +269,14 @@
     "by_country": [
       {
         "label": "US",
-        "value": 43
+        "value": 37
+      },
+      {
+        "label": "CA",
+        "value": 5
       },
       {
         "label": "DE",
-        "value": 8
-      },
-      {
-        "label": "AU",
-        "value": 6
-      },
-      {
-        "label": "NZ",
         "value": 5
       },
       {
@@ -284,62 +284,66 @@
         "value": 4
       },
       {
-        "label": "CH",
-        "value": 3
+        "label": "ES",
+        "value": 4
       },
       {
-        "label": "ES",
-        "value": 3
+        "label": "MY",
+        "value": 2
+      },
+      {
+        "label": "NL",
+        "value": 2
       },
       {
         "label": "IN",
         "value": 2
       },
       {
-        "label": "CO",
+        "label": "FR",
         "value": 2
       }
     ],
     "by_sector": [
       {
-        "label": "Healthcare",
-        "value": 22
+        "label": "Professional Services",
+        "value": 20
       },
       {
-        "label": "Professional Services",
-        "value": 19
+        "label": "Healthcare",
+        "value": 15
       },
       {
         "label": "Manufacturing",
         "value": 12
       },
       {
-        "label": "Technology",
-        "value": 9
+        "label": "Financial Services",
+        "value": 11
+      },
+      {
+        "label": "Not Found",
+        "value": 10
       },
       {
         "label": "Other",
         "value": 7
       },
       {
-        "label": "Not Found",
-        "value": 7
-      },
-      {
-        "label": "Financial Services",
-        "value": 6
+        "label": "Technology",
+        "value": 5
       },
       {
         "label": "Transportation",
         "value": 5
       },
       {
-        "label": "Energy & Utilities",
+        "label": "Government & Defense",
         "value": 4
       },
       {
         "label": "Retail & E-Commerce",
-        "value": 2
+        "value": 3
       }
     ]
   },
@@ -376,12 +380,12 @@
   "breaches": {
     "ok": true,
     "source": "https://haveibeenpwned.com/api/v3/breaches",
-    "breaches": 1063,
-    "accounts": 18141978800,
+    "breaches": 1064,
+    "accounts": 18146550003,
     "top_data_classes": [
       {
         "label": "Email addresses",
-        "value": 1056
+        "value": 1057
       },
       {
         "label": "Passwords",
@@ -389,7 +393,7 @@
       },
       {
         "label": "Names",
-        "value": 574
+        "value": 575
       },
       {
         "label": "Usernames",
@@ -397,7 +401,7 @@
       },
       {
         "label": "Phone numbers",
-        "value": 390
+        "value": 391
       },
       {
         "label": "IP addresses",
@@ -405,7 +409,7 @@
       },
       {
         "label": "Physical addresses",
-        "value": 313
+        "value": 314
       },
       {
         "label": "Dates of birth",
@@ -421,6 +425,14 @@
       }
     ],
     "latest": [
+      {
+        "title": "Stanley Black & Decker",
+        "domain": "stanleyblackanddecker.com",
+        "breach_date": "2026-12-17",
+        "added": "2026-12-23",
+        "accounts": 4571203,
+        "verified": true
+      },
       {
         "title": "Nestlé",
         "domain": "nestle.com",
@@ -491,14 +503,6 @@
         "breach_date": "2026-09-06",
         "added": "2026-11-23",
         "accounts": 355051,
-        "verified": true
-      },
-      {
-        "title": "Too Lost",
-        "domain": "toolost.com",
-        "breach_date": "2026-11-02",
-        "added": "2026-11-20",
-        "accounts": 724323,
         "verified": true
       }
     ]
