@@ -1,11 +1,11 @@
 {
-  "as_of": "2026-12-24T13:56:25+00:00",
+  "as_of": "2026-12-25T13:51:49+00:00",
   "kev": {
     "ok": true,
     "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
     "catalog_version": "2026.12.23",
     "total": 1867,
-    "added_last_30_days": 75,
+    "added_last_30_days": 72,
     "known_ransomware_use": 366,
     "by_month": [
       {
@@ -208,68 +208,68 @@
     "victims": 100,
     "by_day": [
       {
-        "label": "2026-12-21",
-        "value": 3
-      },
-      {
         "label": "2026-12-22",
-        "value": 48
+        "value": 21
       },
       {
         "label": "2026-12-23",
-        "value": 31
+        "value": 29
       },
       {
         "label": "2026-12-24",
-        "value": 18
+        "value": 44
+      },
+      {
+        "label": "2026-12-25",
+        "value": 6
       }
     ],
     "by_group": [
+      {
+        "label": "Redwire",
+        "value": 16
+      },
       {
         "label": "everest",
         "value": 16
       },
       {
-        "label": "Redwire",
-        "value": 15
+        "label": "qilin",
+        "value": 6
       },
       {
-        "label": "safepay",
-        "value": 8
+        "label": "Vexy Ransomware",
+        "value": 5
       },
       {
-        "label": "play",
-        "value": 7
+        "label": "Eclipse",
+        "value": 5
       },
       {
         "label": "BrainCipher",
         "value": 5
       },
       {
-        "label": "qilin",
-        "value": 5
-      },
-      {
-        "label": "Global Secret Group",
+        "label": "rhysida",
         "value": 4
       },
       {
-        "label": "rhysida",
-        "value": 3
+        "label": "Falcon",
+        "value": 4
       },
       {
-        "label": "Vexy Ransomware",
-        "value": 3
+        "label": "Booba Project",
+        "value": 4
       },
       {
-        "label": "incransom",
-        "value": 3
+        "label": "play",
+        "value": 4
       }
     ],
     "by_country": [
       {
         "label": "US",
-        "value": 37
+        "value": 40
       },
       {
         "label": "CA",
@@ -280,34 +280,34 @@
         "value": 5
       },
       {
-        "label": "GB",
-        "value": 4
-      },
-      {
-        "label": "ES",
-        "value": 4
-      },
-      {
-        "label": "MY",
-        "value": 2
-      },
-      {
         "label": "NL",
-        "value": 2
-      },
-      {
-        "label": "IN",
-        "value": 2
+        "value": 4
       },
       {
         "label": "FR",
+        "value": 3
+      },
+      {
+        "label": "AU",
+        "value": 2
+      },
+      {
+        "label": "ID",
+        "value": 2
+      },
+      {
+        "label": "GB",
+        "value": 2
+      },
+      {
+        "label": "CN",
         "value": 2
       }
     ],
     "by_sector": [
       {
         "label": "Professional Services",
-        "value": 20
+        "value": 18
       },
       {
         "label": "Healthcare",
@@ -315,7 +315,7 @@
       },
       {
         "label": "Manufacturing",
-        "value": 12
+        "value": 13
       },
       {
         "label": "Financial Services",
@@ -326,23 +326,23 @@
         "value": 10
       },
       {
-        "label": "Other",
-        "value": 7
-      },
-      {
         "label": "Technology",
-        "value": 5
+        "value": 7
       },
       {
         "label": "Transportation",
         "value": 5
       },
       {
-        "label": "Government & Defense",
-        "value": 4
+        "label": "Other",
+        "value": 5
       },
       {
         "label": "Retail & E-Commerce",
+        "value": 4
+      },
+      {
+        "label": "Government & Defense",
         "value": 3
       }
     ]
@@ -380,12 +380,12 @@
   "breaches": {
     "ok": true,
     "source": "https://haveibeenpwned.com/api/v3/breaches",
-    "breaches": 1064,
-    "accounts": 18146550003,
+    "breaches": 1065,
+    "accounts": 18146634947,
     "top_data_classes": [
       {
         "label": "Email addresses",
-        "value": 1057
+        "value": 1058
       },
       {
         "label": "Passwords",
@@ -393,7 +393,7 @@
       },
       {
         "label": "Names",
-        "value": 575
+        "value": 576
       },
       {
         "label": "Usernames",
@@ -401,7 +401,7 @@
       },
       {
         "label": "Phone numbers",
-        "value": 391
+        "value": 392
       },
       {
         "label": "IP addresses",
@@ -409,15 +409,15 @@
       },
       {
         "label": "Physical addresses",
-        "value": 314
+        "value": 315
       },
       {
         "label": "Dates of birth",
-        "value": 292
+        "value": 293
       },
       {
         "label": "Genders",
-        "value": 200
+        "value": 201
       },
       {
         "label": "Geographic locations",
@@ -425,6 +425,14 @@
       }
     ],
     "latest": [
+      {
+        "title": "CCIJP",
+        "domain": "ccijp.fr",
+        "breach_date": "2026-12-21",
+        "added": "2026-12-24",
+        "accounts": 84944,
+        "verified": true
+      },
       {
         "title": "Stanley Black & Decker",
         "domain": "stanleyblackanddecker.com",
@@ -495,14 +503,6 @@
         "breach_date": "2026-11-22",
         "added": "2026-11-29",
         "accounts": 137535,
-        "verified": true
-      },
-      {
-        "title": "Bromcom",
-        "domain": "bromcom.com",
-        "breach_date": "2026-09-06",
-        "added": "2026-11-23",
-        "accounts": 355051,
         "verified": true
       }
     ]
