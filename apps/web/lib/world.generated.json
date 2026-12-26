@@ -1,11 +1,11 @@
 {
-  "as_of": "2026-12-25T13:51:49+00:00",
+  "as_of": "2026-12-26T13:09:47+00:00",
   "kev": {
     "ok": true,
     "source": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
     "catalog_version": "2026.12.23",
     "total": 1867,
-    "added_last_30_days": 72,
+    "added_last_30_days": 62,
     "known_ransomware_use": 366,
     "by_month": [
       {
@@ -208,12 +208,16 @@
     "victims": 100,
     "by_day": [
       {
-        "label": "2026-12-22",
-        "value": 21
+        "label": "2026-09-29",
+        "value": 1
+      },
+      {
+        "label": "2026-12-17",
+        "value": 1
       },
       {
         "label": "2026-12-23",
-        "value": 29
+        "value": 27
       },
       {
         "label": "2026-12-24",
@@ -221,36 +225,40 @@
       },
       {
         "label": "2026-12-25",
+        "value": 21
+      },
+      {
+        "label": "2026-12-26",
         "value": 6
       }
     ],
     "by_group": [
       {
-        "label": "Redwire",
-        "value": 16
-      },
-      {
         "label": "everest",
-        "value": 16
+        "value": 17
       },
       {
         "label": "qilin",
+        "value": 12
+      },
+      {
+        "label": "rhysida",
         "value": 6
       },
       {
-        "label": "Vexy Ransomware",
-        "value": 5
+        "label": "thegentlemen",
+        "value": 6
       },
       {
         "label": "Eclipse",
         "value": 5
       },
       {
-        "label": "BrainCipher",
-        "value": 5
+        "label": "lockbit5",
+        "value": 4
       },
       {
-        "label": "rhysida",
+        "label": "incransom",
         "value": 4
       },
       {
@@ -269,22 +277,22 @@
     "by_country": [
       {
         "label": "US",
-        "value": 40
+        "value": 38
+      },
+      {
+        "label": "DE",
+        "value": 6
+      },
+      {
+        "label": "TW",
+        "value": 5
       },
       {
         "label": "CA",
         "value": 5
       },
       {
-        "label": "DE",
-        "value": 5
-      },
-      {
         "label": "NL",
-        "value": 4
-      },
-      {
-        "label": "FR",
         "value": 3
       },
       {
@@ -300,8 +308,8 @@
         "value": 2
       },
       {
-        "label": "CN",
-        "value": 2
+        "label": "IN",
+        "value": 1
       }
     ],
     "by_sector": [
@@ -310,12 +318,12 @@
         "value": 18
       },
       {
-        "label": "Healthcare",
+        "label": "Manufacturing",
         "value": 15
       },
       {
-        "label": "Manufacturing",
-        "value": 13
+        "label": "Healthcare",
+        "value": 14
       },
       {
         "label": "Financial Services",
@@ -323,27 +331,27 @@
       },
       {
         "label": "Not Found",
-        "value": 10
-      },
-      {
-        "label": "Technology",
-        "value": 7
-      },
-      {
-        "label": "Transportation",
-        "value": 5
-      },
-      {
-        "label": "Other",
-        "value": 5
+        "value": 9
       },
       {
         "label": "Retail & E-Commerce",
-        "value": 4
+        "value": 6
+      },
+      {
+        "label": "Other",
+        "value": 6
+      },
+      {
+        "label": "Education",
+        "value": 5
+      },
+      {
+        "label": "Technology",
+        "value": 5
       },
       {
         "label": "Government & Defense",
-        "value": 3
+        "value": 4
       }
     ]
   },
